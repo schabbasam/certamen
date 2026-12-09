@@ -11,12 +11,25 @@ import androidx.compose.ui.Modifier
 import com.example.certamen.ui.theme.CertamenTheme
 
 class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+
+    }
+}
+
+/*
+class MainActivity : ComponentActivity() {
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
 
     enableEdgeToEdge()
     setContent {
-      CertamenTheme { Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { MainNavigation() } }
+      CertamenTheme { 
+        Surface(modifier = Modifier.fillMaxSize(), 
+        color = MaterialTheme.colorScheme.background) { MainNavigation() }
+      }
     }
   }
 }
+*/
