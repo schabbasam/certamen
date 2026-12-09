@@ -9,7 +9,7 @@ android {
     compileSdk = 36
     defaultConfig {
         applicationId = "com.example.certamen"
-        minSdk = 24
+        minSdk = 26 // 26 or higher so we can use java.time
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
