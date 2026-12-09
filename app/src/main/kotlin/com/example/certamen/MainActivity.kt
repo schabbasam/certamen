@@ -20,16 +20,16 @@ class MainActivity : ComponentActivity() {
 
 /*
 class MainActivity : ComponentActivity() {
-  override fun onCreate(savedInstanceState: Bundle?) {
-    super.onCreate(savedInstanceState)
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
 
-    enableEdgeToEdge()
-    setContent {
-      CertamenTheme { 
-        Surface(modifier = Modifier.fillMaxSize(), 
-        color = MaterialTheme.colorScheme.background) { MainNavigation() }
-      }
+        enableEdgeToEdge()
+        setContent {
+            CertamenTheme { 
+                Surface(modifier = Modifier.fillMaxSize(), 
+                color = MaterialTheme.colorScheme.background) { MainNavigation() }
+            }
+        }
     }
-  }
 }
 */
