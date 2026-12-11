@@ -1,4 +1,7 @@
 
+package com.example.certamen.domain
+
+import java.time.LocalDate
 
 data class DayRecord (
     val date: LocalDate,

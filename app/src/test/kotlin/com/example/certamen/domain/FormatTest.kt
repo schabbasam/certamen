@@ -1,9 +1,16 @@
 
-import java.time.LocalDate
-import java.util.Locale
-import java.time.format.DateTimeFormatter
-import kotlin.math.roundToInt
+package com.example.certamen.domain
 
+import org.junit.Test
+
+class DomainTest {
+    @Test
+    fun test() {
+        println("the test started")
+    }
+}
+
+/*
 fun createTestData() {
     val records = listOf(
         DayRecord(LocalDate.of(2026, 12, 1), "alpha", "Kotlin", 120),
@@ -19,11 +26,10 @@ fun createTestData() {
 
     val total = records.sumOf { it.minutes }
     println("total minutes: ${total} min")
-
     val perDate = records
         .groupBy { it.date }
         .mapValue { (_, a) -> a.sumOf { it.minutes } }
     println("total per ")
 }
-
+*/
 

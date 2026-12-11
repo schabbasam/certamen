@@ -1,4 +1,9 @@
 
+package com.example.certamen.domain
+
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+
 // minutes -> HH:MM / HHh MMm (first one is compact)
 fun formatDuration(duration: Int, compact: Boolean = false) : String {
     val hours = duration / 60

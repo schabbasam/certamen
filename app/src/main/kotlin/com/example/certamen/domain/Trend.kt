@@ -1,4 +1,8 @@
 
+package com.example.certamen.domain
+
+import kotlin.math.roundToInt
+
 sealed interface Trend {
     data class Up(val percent: Int) : Trend
     data class Down(val percent: Int) : Trend
