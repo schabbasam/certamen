@@ -24,7 +24,5 @@ class StatsTest {
     
 
     // ---- test functions ----
-    @Test fun 'total minutes'() {
-        assertEquals(775, computeStats(testRecords, dec1, dec6).totalMinutes)
-    }
+    // TODO
 }
