@@ -41,27 +41,43 @@ fun computeStats(records: List<DayRecords>, from: LocalDate, to: LocalDate) : St
         0.0
     }
 
+    // streak
+    val longestStreak = 0
+    val currentStreak = 0
+    val yesterday: LocalDate? = null
 
-    val streak = 0 // idk how to do that rn
+    for (date in minutesByDay.keys.sorted()) {
+        // '!!' tells kotlin that I'm sure this isn't null
+        if (yesterday != null && date == yesterday!!.plusDays(1)) {
+            currentStreak++
+        } else {
+            currentStreak = 1
+        }
+
+        longestStreak = maxOf(longestStreak, currentStreak)
+        yesterday = date
+    }
 
     val minutesByLanguage = records
         .groupBy { it.language }
         .map { (language, record) -> {
             language to record.sumOf { it.minutes }
         }
+        .sortedByDescending { it.minutes }
 
     val minutesByProject = records
         .groupBy { it.project }
         .map { (project, record) -> {
             project to record.sumOf { it.minutes }
         }
+        .sortedByDescending { it.minutes }
 
     return Stats {
         totalMinutes = totalMinutes,
         minutesByDay = minutesByDay,
         bestDay = bestDay,
         averagePerDay = average,
-        streak = streak,
+        streak = currentStreak,
         minutesByLanguage = minutesByLanguage,
         minutesByProject = minutesByProject,
     }
