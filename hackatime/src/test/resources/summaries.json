@@ -1,0 +1,161 @@
+{
+  "data": [
+    {
+      "grand_total": {
+        "total_seconds": 22712,
+        "hours": 6,
+        "minutes": 18,
+        "seconds": 32,
+        "digital": "06:18:32",
+        "decimal": "6.31",
+        "text": "6h 18m 32s"
+      },
+      "branches": [],
+      "categories": [],
+      "dependencies": [],
+      "editors": [],
+      "entities": [],
+      "languages": [],
+      "machines": [],
+      "operating_systems": [],
+      "projects": [
+        {
+          "total_seconds": 22257,
+          "hours": 6,
+          "minutes": 10,
+          "seconds": 57,
+          "digital": "06:10:57",
+          "decimal": "6.18",
+          "text": "6h 10m 57s",
+          "name": "aevum",
+          "percent": 98.0
+        },
+        {
+          "total_seconds": 455,
+          "hours": 0,
+          "minutes": 7,
+          "seconds": 35,
+          "digital": "00:07:35",
+          "decimal": "0.13",
+          "text": "7m 35s",
+          "name": "schabbasam",
+          "percent": 2.0
+        }
+      ],
+      "range": {
+        "date": "2026-11-15",
+        "start": "2026-11-14T23:00:00Z",
+        "end": "2026-11-15T22:59:59Z",
+        "text": "November 15, 2026",
+        "timezone": "Europe/Berlin"
+      }
+    },
+    {
+      "grand_total": {
+        "total_seconds": 6906,
+        "hours": 1,
+        "minutes": 55,
+        "seconds": 6,
+        "digital": "01:55:06",
+        "decimal": "1.92",
+        "text": "1h 55m 6s"
+      },
+      "branches": [],
+      "categories": [],
+      "dependencies": [],
+      "editors": [],
+      "entities": [],
+      "languages": [],
+      "machines": [],
+      "operating_systems": [],
+      "projects": [
+        {
+          "total_seconds": 6479,
+          "hours": 1,
+          "minutes": 47,
+          "seconds": 59,
+          "digital": "01:47:59",
+          "decimal": "1.80",
+          "text": "1h 47m 59s",
+          "name": "aevum",
+          "percent": 93.82
+        },
+        {
+          "total_seconds": 410,
+          "hours": 0,
+          "minutes": 6,
+          "seconds": 50,
+          "digital": "00:06:50",
+          "decimal": "0.11",
+          "text": "6m 50s",
+          "name": "schabbasam",
+          "percent": 5.94
+        },
+        {
+          "total_seconds": 17,
+          "hours": 0,
+          "minutes": 0,
+          "seconds": 17,
+          "digital": "00:00:17",
+          "decimal": "0.00",
+          "text": "17s",
+          "name": "pkg",
+          "percent": 0.25
+        }
+      ],
+      "range": {
+        "date": "2026-11-16",
+        "start": "2026-11-15T23:00:00Z",
+        "end": "2026-11-16T22:59:59Z",
+        "text": "November 16, 2026",
+        "timezone": "Europe/Berlin"
+      }
+    },
+    {
+      "grand_total": {
+        "total_seconds": 0,
+        "hours": 0,
+        "minutes": 0,
+        "seconds": 0,
+        "digital": "00:00:00",
+        "decimal": "0.00",
+        "text": "0s"
+      },
+      "branches": [],
+      "categories": [],
+      "dependencies": [],
+      "editors": [],
+      "entities": [],
+      "languages": [],
+      "machines": [],
+      "operating_systems": [],
+      "projects": [],
+      "range": {
+        "date": "2026-12-10",
+        "start": "2026-12-09T23:00:00Z",
+        "end": "2026-12-10T22:59:59Z",
+        "text": "December 10, 2026",
+        "timezone": "Europe/Berlin"
+      }
+    }
+  ],
+  "cumulative_total": {
+    "hours": 85,
+    "minutes": 19,
+    "seconds": 307170,
+    "digital": "85:19:30",
+    "decimal": "85.32",
+    "text": "85h 19m 30s"
+  },
+  "daily_average": {
+    "holidays": 1,
+    "days_including_holidays": 28,
+    "days_minus_holidays": 27,
+    "seconds": 10970,
+    "seconds_including_other_language": 10970,
+    "text": "3h 2m 50s",
+    "text_including_other_language": "3h 2m 50s"
+  },
+  "start": "2026-11-15",
+  "end": "2026-12-12"
+}

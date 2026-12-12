@@ -1,0 +1,58 @@
+{
+  "total_seconds": 66635,
+  "daily_average": 9519.3,
+  "languages": [
+    {
+      "name": "Slint",
+      "total_seconds": 18307,
+      "percent": 24.06,
+      "digital": "5:05:07",
+      "text": "5 hrs 5 mins",
+      "hours": 5,
+      "minutes": 5,
+      "seconds": 7
+    },
+    {
+      "name": "Rust",
+      "total_seconds": 17934,
+      "percent": 23.57,
+      "digital": "4:58:54",
+      "text": "4 hrs 58 mins",
+      "hours": 4,
+      "minutes": 58,
+      "seconds": 54
+    },
+    {
+      "name": "unknown",
+      "total_seconds": 16327,
+      "percent": 21.46,
+      "digital": "4:32:07",
+      "text": "4 hrs 32 mins",
+      "hours": 4,
+      "minutes": 32,
+      "seconds": 7
+    }
+  ],
+  "projects": [
+    {
+      "name": "schraubim",
+      "total_seconds": 40279,
+      "percent": 58.21,
+      "digital": "11:11:19",
+      "text": "11 hrs 11 mins",
+      "hours": 11,
+      "minutes": 11,
+      "seconds": 19
+    },
+    {
+      "name": "certamen",
+      "total_seconds": 20954,
+      "percent": 30.28,
+      "digital": "5:49:14",
+      "text": "5 hrs 49 mins",
+      "hours": 5,
+      "minutes": 49,
+      "seconds": 14
+    }
+  ]
+}
