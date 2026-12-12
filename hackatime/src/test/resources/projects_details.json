@@ -1,0 +1,41 @@
+[
+  {
+    "name": "aevum",
+    "total_seconds": 196244,
+    "languages": [
+      "gitignore",
+      "HTML",
+      "Markdown",
+      "Rust",
+      "slint",
+      "Slint",
+      "text",
+      "TOML"
+    ],
+    "repo_url": "https://github.com/schabbasam/aevum",
+    "total_heartbeats": 3393,
+    "first_heartbeat": "2026-11-02T17:17:10Z",
+    "last_heartbeat": "2026-11-23T18:48:59Z",
+    "most_recent_heartbeat": "2026-11-23T18:48:59Z",
+    "archived": false
+  },
+  {
+    "name": "schraubim",
+    "total_seconds": 174510,
+    "languages": [
+      "HTML",
+      "Markdown",
+      "Rust",
+      "Slint",
+      "TOML",
+      "XML",
+      "YAML"
+    ],
+    "repo_url": "https://github.com/schabbasam/schraubim",
+    "total_heartbeats": 2964,
+    "first_heartbeat": "2026-11-23T18:49:41Z",
+    "last_heartbeat": "2026-12-07T15:19:14Z",
+    "most_recent_heartbeat": "2026-12-07T15:19:14Z",
+    "archived": false
+  }
+]
