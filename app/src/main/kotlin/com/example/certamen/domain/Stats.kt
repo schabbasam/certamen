@@ -2,6 +2,7 @@
 package com.example.certamen.domain
 
 import java.time.LocalDate
+import java.time.temporal.ChronoUnit
 
 data class Stats(
     val totalMinutes: Int,
@@ -16,6 +17,7 @@ data class Stats(
 )
 
 fun computeStats(records: List<DayRecords>, from: LocalDate, to: LocalDate) : Stats {
+    
     val totalMinutes = records.sumOf { it.minutes }
 
     // this is better than 'associate' because multiple
@@ -28,6 +30,17 @@ fun computeStats(records: List<DayRecords>, from: LocalDate, to: LocalDate) : St
 
     val bestDay = minutesByDay.maxByOrNull { it.value }
         ?.let { it.key to it.value }
+
+    // for the average
+    // between() counts the day changes, but because we are including both
+    // start and end, we need to add one
+    val dayCount = ChronoUnit.DAYS.between(from, to) + 1
+    val average = if (dayCount > 0) {
+        totalMinutes.toDouble() / dayCount
+    } else {
+        0.0
+    }
+
 
     val streak = 0 // idk how to do that rn
 
@@ -42,4 +55,14 @@ fun computeStats(records: List<DayRecords>, from: LocalDate, to: LocalDate) : St
         .map { (project, record) -> {
             project to record.sumOf { it.minutes }
         }
+
+    return Stats {
+        totalMinutes = totalMinutes,
+        minutesByDay = minutesByDay,
+        bestDay = bestDay,
+        averagePerDay = average,
+        streak = streak,
+        minutesByLanguage = minutesByLanguage,
+        minutesByProject = minutesByProject,
+    }
 }
