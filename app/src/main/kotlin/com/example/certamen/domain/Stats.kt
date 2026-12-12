@@ -24,7 +24,7 @@ fun computeStats(records: List<DayRecords>, from: LocalDate, to: LocalDate) : St
     // records with the same date don't overwrite each other
     val minutesByDay = records
         .groupBy { it.date }
-        .mapValues { (_, dayRecord) -> {
+        .mapValues { (_, dayRecord) -> 
             dayRecord.sumOf { it.minutes }
         }
 
@@ -41,22 +41,21 @@ fun computeStats(records: List<DayRecords>, from: LocalDate, to: LocalDate) : St
         0.0
     }
 
-    // streak
-    val longestStreak = 0
-    val currentStreak = 0
-    val yesterday: LocalDate? = null
+    // current streak
+    // im not getting anywhere :(
+    val sortedDays = minutesByDay
+        .filter { it.value > 0 }
 
-    for (date in minutesByDay.keys.sorted()) {
-        // '!!' tells kotlin that I'm sure this isn't null
-        if (yesterday != null && date == yesterday!!.plusDays(1)) {
-            currentStreak++
+    val streak = 0
+    var yesterday: LocalDate? = null
+    for (i in sortedDays) {
+        if (i.value > 0 && yesterday != null) {
+            streak++
         } else {
-            currentStreak = 1
+            break
         }
-
-        longestStreak = maxOf(longestStreak, currentStreak)
-        yesterday = date
     }
+
 
     val minutesByLanguage = records
         .groupBy { it.language }
@@ -77,7 +76,7 @@ fun computeStats(records: List<DayRecords>, from: LocalDate, to: LocalDate) : St
         minutesByDay = minutesByDay,
         bestDay = bestDay,
         averagePerDay = average,
-        streak = currentStreak,
+        streak = streak,
         minutesByLanguage = minutesByLanguage,
         minutesByProject = minutesByProject,
     }
