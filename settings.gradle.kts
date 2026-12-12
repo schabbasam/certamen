@@ -33,3 +33,5 @@ plugins {
 rootProject.name = "certamen"
 
 include(":app")
+include(":hackatime")
+include(":cli")

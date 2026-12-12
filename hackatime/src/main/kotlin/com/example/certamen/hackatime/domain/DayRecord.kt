@@ -1,5 +1,5 @@
 
-package com.example.certamen.domain
+package com.example.certamen.hackatime.domain
 
 import java.time.LocalDate
 
