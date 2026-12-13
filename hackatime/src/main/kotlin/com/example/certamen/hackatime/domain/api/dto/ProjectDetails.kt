@@ -1,2 +1,2 @@
 
-package com.example.certamen.domain.api.dto
+package com.example.certamen.hackatime.domain.api.dto
