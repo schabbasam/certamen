@@ -7,8 +7,8 @@ import kotlinx.serialization.decodeFromString
 
 import com.example.certamen.hackatime.domain.api.HackatimeJson as HJ
 import com.example.certamen.hackatime.domain.api.dto.ErrorDto
-import com.example.certamen.hackatime.domain.api.dto.Last7Envelope
-import com.example.certamen.hackatime.domain.api.dto.ProjectsEnvelope
+import com.example.certamen.hackatime.domain.api.dto.Last7Dto
+import com.example.certamen.hackatime.domain.api.dto.ProjectDetailsDto
 import com.example.certamen.hackatime.domain.api.dto.SummaryEnvelope
 import com.example.certamen.hackatime.domain.api.dto.TodayEnvelope
 import com.example.certamen.hackatime.domain.api.dto.UserEnvelope
@@ -26,23 +26,24 @@ class dtoTest {
 
     @Test
     fun last7Test() {
-        val d = HJ.decodeFromString<Last7Envelope>(
+        val d = HJ.decodeFromString<Last7Dto>(
             fixture("last7.json")
         )
 
         assertEquals(66635L, d.seconds)
-        assertEquals(9519.3, d.dailyAverage)
+        assertEquals(9519.3, d.dailyAverage, 0.0001)
         assertEquals(3, d.languages.size)
         assertEquals("Slint", d.languages[0].name)
-        assertEquals(18307L, d.languages[0].seconds)
+        assertEquals(7, d.languages[0].seconds)
+        assertEquals(5, d.languages[0].minutes)
         assertEquals("schraubim", d.projects[0].name)
     }
 
     @Test
     fun projectDetailsTest() {
-        val p = HJ.decodeFromString<ProjectsEnvelope>(
-            fixture("project_details.json")
-        ).projects
+        val p = HJ.decodeFromString<List<ProjectDetailsDto>>(
+            fixture("projects_details.json")
+        )
 
         assertEquals(2, p.size)
         assertEquals("aevum", p[0].name)
@@ -66,7 +67,7 @@ class dtoTest {
     fun todayTest() {
         val t = HJ.decodeFromString<TodayEnvelope>(
             fixture("today.json")
-        )
+        ).data
 
         assertEquals(10414, t.total.seconds)
         assertEquals("2h 53m", t.total.text)
@@ -76,9 +77,9 @@ class dtoTest {
     fun userTest() {
         val u = HJ.decodeFromString<UserEnvelope>(
             fixture("user.json")
-        )
+        ).data
 
-        assertEquals("testUser", u.username)
+        assertEquals("testuser", u.username)
         assertEquals("Europe/Berlin", u.timezone)
         assertEquals("schabbasäm", u.displayName)
     }

@@ -5,11 +5,6 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
 
 @Serializable
-data class ProjectEnvelope(
-    val projects: List<ProjectDetailsDto> = emptyList()
-)
-
-@Serializable
 data class ProjectDetailsDto(
     val name: String,
     @SerialName("total_seconds") val total: Long,
