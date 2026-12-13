@@ -6,7 +6,7 @@ import kotlinx.serialization.SerialName
 
 @Serializable
 data class Last7Envelope(
-    data: Last7Dto
+    val data: Last7Dto
 )
 
 @Serializable
