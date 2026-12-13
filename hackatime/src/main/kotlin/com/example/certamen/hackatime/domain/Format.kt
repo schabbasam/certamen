@@ -4,15 +4,19 @@ package com.example.certamen.hackatime.domain
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-// minutes -> HH:MM / HHh MMm (first one is compact)
-fun formatDuration(duration: Int, compact: Boolean = false) : String {
-    val hours = duration / 60
-    val minutes = (duration % 60).toString().padStart(2, '0')
+// seconds -> HH:MM / HHh MMm (first one is compact)
+fun formatDuration(seconds: Int, compact: Boolean = false) : String {
+    val hours = seconds / 3600
+    val minutes = (seconds % 3600) / 60
     
     return if (compact) {
-        "${hours}:${minutes}"
+        "${hours}:${minutes.toString().padStart(2, '0')}"
     } else {
-        "${hours}h ${minutes}m"
+        if (hours == 0L) {
+            "${minutes}m"
+        } else {
+            "${hours}h ${minutes}m"
+        }
     }
 }
 
