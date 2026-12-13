@@ -12,7 +12,7 @@ fun formatDuration(seconds: Int, compact: Boolean = false) : String {
     return if (compact) {
         "${hours}:${minutes.toString().padStart(2, '0')}"
     } else {
-        if (hours == 0L) {
+        if (hours == 0) {
             "${minutes}m"
         } else {
             "${hours}h ${minutes}m"

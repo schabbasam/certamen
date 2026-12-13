@@ -1,10 +1,12 @@
 
 package com.example.certamen.hackatime.domain.model
 
+import java.time.LocalDate
+
 data class RangeStats(
     val totalSeconds: Long,
     val activeDays: Int,
-    val aveargeSecondsPerActiveDay: Long,
+    val averageSecondsPerActiveDay: Long,
     val bestDay: DaySummary?,
 )
 
@@ -54,4 +56,9 @@ fun projectTotals(days: List<DaySummary>): List<ProjectTime> =
         .map { (name, group) -> ProjectTime(name, group.sumOf { it.seconds }) }
         .sortedByDescending { it.seconds }
 
+fun lastDays(days: List<DaySummary>, n: Int, today: LocalDate): List<DaySummary> =
+    days
+        .filter { it.date <= today }
+        .sortedBy { it.date }
+        .takeLast(n)
 

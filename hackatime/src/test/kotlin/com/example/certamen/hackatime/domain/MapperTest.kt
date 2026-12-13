@@ -15,7 +15,7 @@ import com.example.certamen.hackatime.domain.api.dto.SummaryEnvelope
 import com.example.certamen.hackatime.domain.api.dto.TodayEnvelope
 import com.example.certamen.hackatime.domain.api.dto.UserEnvelope
 
-class mapperTest {
+class MapperTest {
 
     @Test
     fun last7Test() {
