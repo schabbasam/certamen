@@ -6,6 +6,7 @@ import com.example.certamen.hackatime.domain.model.fillDays
 import com.example.certamen.hackatime.domain.model.rangeStats
 import com.example.certamen.hackatime.domain.model.projectTotals
 import com.example.certamen.hackatime.domain.model.lastDays
+import com.example.certamen.hackatime.domain.model.currentStreak
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -75,5 +76,30 @@ class StatsTest {
         val days = (1..5).map { day("2026-12-0$it", it.toLong()) }
         val last = lastDays(days, 2, LocalDate.parse("2026-12-05"))
         assertEquals(listOf("2026-12-04", "2026-12-05"), last.map { it.date.toString() })
+    }
+
+    @Test
+    fun `streak stops at first gap, ignores later active days`() {
+        val days = listOf(
+            day("2026-12-01", 100),  // active but after the gap -> must NOT count
+            day("2026-12-02", 0),    // gap -> stops here
+            day("2026-12-03", 100),  // active
+            day("2026-12-04", 100),  // active (today)
+        )
+        assertEquals(2, currentStreak(days, LocalDate.parse("2026-12-04")))
+    }
+
+    @Test
+    fun `streak today zero starts from yesterday`() {
+        val days = listOf(
+            day("2026-12-01", 100), day("2026-12-02", 100), day("2026-12-03", 100),
+            day("2026-12-04", 0),   // today, zero
+        )
+        assertEquals(3, currentStreak(days, LocalDate.parse("2026-12-04")))
+    }
+
+    @Test
+    fun `streak empty list is zero`() {
+        assertEquals(0, currentStreak(emptyList(), LocalDate.parse("2026-12-04")))
     }
 }
