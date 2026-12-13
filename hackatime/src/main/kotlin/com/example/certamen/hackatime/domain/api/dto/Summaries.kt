@@ -1,8 +1,8 @@
 
-package com.example.certamen.hackatime.api.dto
+package com.example.certamen.hackatime.domain.api.dto
 
-import kotlin.io.Serializable
-import kotlin.io.SerialName
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerialName
 
 @Serializable
 data class SummaryEnvelope(
