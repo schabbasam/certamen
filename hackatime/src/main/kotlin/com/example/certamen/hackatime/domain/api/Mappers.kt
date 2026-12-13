@@ -1,21 +1,19 @@
 
-package com.example.certamen.hackatime.api
+package com.example.certamen.hackatime.domain.api
 
 import java.time.LocalDate
 import java.time.Instant
 import java.time.ZoneId
 
 import com.example.certamen.hackatime.domain.api.dto.*
-import com.example.certamen.hackatime.domain.model.DaySummary
-import com.example.certamen.hackatime.domain.model.ProjectTime
-import com.example.certamen.hackatime.domain.model.TodayStatus
+import com.example.certamen.hackatime.domain.model.*
 
 // create a sorted list of DaySummarys 
 fun SummaryEnvelope.toDays(): List<DaySummary> =
     data.map { day ->
         DaySummary(
             date = LocalDate.parse(day.range.date),
-            totalSeconds = day.totalSeconds,
+            totalSeconds = day.grandTotal.seconds,
             projects = day.projects
                 // same projects get unified
                 .groupBy { it.name }
@@ -30,7 +28,7 @@ fun SummaryEnvelope.toDays(): List<DaySummary> =
     }.sortedBy { it.date }
 
 fun TodayDto.toDomain(): TodayStatus = TodayStatus(
-    totalSeconds = Total.seconds.toLong()
+    totalSeconds = total.seconds.toLong()
 )
 
 fun UserDto.toDomain(): UserInfo = UserInfo(
@@ -40,20 +38,18 @@ fun UserDto.toDomain(): UserInfo = UserInfo(
 )
 
 fun Last7Dto.toLanguages(): List<LanguageTime> =
-    languages.map { lang ->
-        LanguageTime(
-            name = lang.name,
-            seconds = lang.total,
-        )
-    }
+    languages
+        .map { LanguageTime(name = it.name, seconds = it.total) }
+        .sortedByDesc { it.seconds }
 
 fun ProjectDetailsDto.toDomain(): ProjectDetails = ProjectDetails(
     name = name,
     totalSeconds = total,
     languages = languages,
     repoUrl = repoUrl,
-    firstHeartbeat = firstHeartbeat?.let(Instant::parse),
-    lastHeartbeat = lastHeartbeat?.let(Instant::parse),
+    // filter out blank heartbeats
+    firstHeartbeat = firstHeartbeat?.takeIf { it.isNotBlank() }?.let(Instant::parse),
+    lastHeartbeat = lastHeartbeat?.takeIf { it.isNotBlank() }?.let(Instant::parse),
     archived = archived,
 )
 
