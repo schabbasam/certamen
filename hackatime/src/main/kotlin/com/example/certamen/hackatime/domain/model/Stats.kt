@@ -32,3 +32,18 @@ fun fillDays(days: List<DaySummary>, from: LocalDate, to: LocalDate): List<DaySu
         .toList()
 }
 
+fun rangeStats(days: List<DaySummary>): RangeStats {
+    val total = days.sumOf { it.totalSeconds }
+    val active = days.filter { it.totalSeconds > 0 }
+    val best = days.maxByOrNull { it.totalSeconds }
+        ?.takeIf { it.totalSeconds > 0 }
+    val average = if (active.isEmpty()) 0L else total / active.size
+
+    return RangeStats(
+        totalSeconds = total,
+        activeDays = active.size,
+        averageSecondsPerActiveDay = average,
+        bestDay = best,
+    )
+}
+
