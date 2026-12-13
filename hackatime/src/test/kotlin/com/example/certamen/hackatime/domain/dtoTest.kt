@@ -50,11 +50,9 @@ class dtoTest {
         assertEquals(false, p[1].archived)
     }
 
-
-
     @Test
     fun summariesTest() {
-        val s = HackatimeJson.decodeFromString<SummaryEnvelope>(
+        val s = HJ.decodeFromString<SummaryEnvelope>(
             fixture("summaries.json")
         )
 
@@ -62,6 +60,27 @@ class dtoTest {
         assertEquals(3, s.data.size)
         assertEquals("2026-11-15", s.data.first().range.date)
         assertEquals(22712L, s.data.first().grandTotal.seconds)
+    }
+
+    @Test
+    fun todayTest() {
+        val t = HJ.decodeFromString<TodayEnvelope>(
+            fixture("today.json")
+        )
+
+        assertEquals(10414, t.total.seconds)
+        assertEquals("2h 53m", t.total.text)
+    }
+
+    @Test
+    fun userTest() {
+        val u = HJ.decodeFromString<UserEnvelope>(
+            fixture("user.json")
+        )
+
+        assertEquals("testUser", u.username)
+        assertEquals("Europe/Berlin", u.timezone)
+        assertEquals("schabbasäm", u.displayName)
     }
 
 }

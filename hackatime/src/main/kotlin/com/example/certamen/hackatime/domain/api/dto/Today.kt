@@ -17,5 +17,6 @@ data class TodayDto(
 @Serializable
 data class Total(
     val text: String,
-    @SerialName("total_seconds") val seconds: Long,
+    // 86k seconds in a day is still way below the max Int size
+    @SerialName("total_seconds") val seconds: Int,
 )
