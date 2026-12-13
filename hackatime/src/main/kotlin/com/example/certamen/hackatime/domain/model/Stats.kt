@@ -47,3 +47,11 @@ fun rangeStats(days: List<DaySummary>): RangeStats {
     )
 }
 
+fun projectTotals(days: List<DaySummary>): List<ProjectTime> =
+    days
+        .flatMap { it.projects }
+        .groupBy { it.name }
+        .map { (name, group) -> ProjectTime(name, group.sumOf { it.seconds }) }
+        .sortedByDescending { it.seconds }
+
+
