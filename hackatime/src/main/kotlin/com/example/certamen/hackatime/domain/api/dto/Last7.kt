@@ -8,13 +8,13 @@ import kotlinx.serialization.SerialName
 data class Last7Dto(
     @SerialName("total_seconds") val seconds: Long,
     @SerialName("daily_average") val dailyAverage: Double,
-    val languages: List<LanguageProjectDto> = emptyList(),
-    val projects: List<LanguageProjectDto> = emptyList(),
+    val languages: List<SliceDto> = emptyList(),
+    val projects: List<SliceDto> = emptyList(),
 )
 
 // the values for Languages and Projects are the same
 @Serializable
-data class LanguageProjectDto(
+data class SliceDto(
     val name: String,
     val percent: Float,
 
