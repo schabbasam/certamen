@@ -18,5 +18,7 @@ class SummaryDtoTest {
 
         // the test file has 3 days
         assertEquals(3, s.data.size)
+        assertEquals("2026-11-15", s.data.first().range.date)
+        assertEquals(22712L, s.data.first().grandTotal.seconds)
     }
 }
