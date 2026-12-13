@@ -1,7 +1,8 @@
 
 package com.example.certamen.hackatime.api.dto
 
-// convert into data transfer objects (DTOs) for summaries
+import kotlin.io.Serializable
+import kotlin.io.SerialName
 
 @Serializable
 data class SummaryEnvelope(
@@ -17,15 +18,19 @@ data class DayDto(
 
 @Serializable
 data class RangeDto(
-    
+    // no default since a day without date is unusable
+    val date: String,    
 )
 
 @Serializable
 data class GrandTotalDto(
-
+    @SerialName("total_seconds") val seconds: Long = 0,
+    val text: String = "",
 )
 
 @Serializable
 data class SliceDto(
-
+    val name: String = "",
+    @SerialName("total_seconds") val seconds: Long = 0,
+    val percent: Double = 0.0,
 )
