@@ -11,7 +11,7 @@ data class TodayEnvelope(
 
 @Serializable
 data class TodayDto(
-    @SerialName("grand_total") val total: Total
+    @SerialName("grand_total") val total: Total,
 )
 
 @Serializable
