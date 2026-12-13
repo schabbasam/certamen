@@ -12,6 +12,7 @@ data class SummaryEnvelope(
 @Serializable
 data class DayDto(
     @SerialName("grand_total") val grandTotal: GrandTotalDto = GrandTotalDto(),
+    // SliceDto is defined in ProjectDetails.kt
     val projects: List<SliceDto> = emptyList(),
     val range: RangeDto,
 )
@@ -28,9 +29,3 @@ data class GrandTotalDto(
     val text: String = "",
 )
 
-@Serializable
-data class SliceDto(
-    val name: String = "",
-    @SerialName("total_seconds") val seconds: Long = 0,
-    val percent: Double = 0.0,
-)

@@ -4,8 +4,10 @@ package com.example.certamen.hackatime.domain.api.dto
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
 
-// im not sure if it would work like that
-// since there are multiple project entries
+@Serializable
+data class ProjectEnvelope(
+    val projects: List<ProjectDetailsDto> = emptyList()
+)
 
 @Serializable
 data class ProjectDetailsDto(

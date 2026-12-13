@@ -5,6 +5,11 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
 
 @Serializable
+data class Last7Envelope(
+    data: Last7Dto
+)
+
+@Serializable
 data class Last7Dto(
     @SerialName("total_seconds") val seconds: Long,
     @SerialName("daily_average") val dailyAverage: Double,
