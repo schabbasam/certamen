@@ -17,6 +17,7 @@ data class Last7Dto(
 data class SliceDto(
     val name: String,
     val percent: Float,
+    @SerialName("total_seconds") val total: Long,
 
     val hours: Int,
     val minutes: Int,
