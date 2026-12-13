@@ -20,7 +20,7 @@ fun SummaryEnvelope.toDays(): List<DaySummary> =
                 .map { (name, slices) ->
                     ProjectTime(
                         name,
-                        slices.sumOf { it.totalSeconds }
+                        slices.sumOf { it.total }
                     )
                 }
                 .sortedByDescending { it.seconds }
@@ -40,12 +40,12 @@ fun UserDto.toDomain(): UserInfo = UserInfo(
 fun Last7Dto.toLanguages(): List<LanguageTime> =
     languages
         .map { LanguageTime(name = it.name, seconds = it.total) }
-        .sortedByDesc { it.seconds }
+        .sortedByDescending { it.seconds }
 
 fun ProjectDetailsDto.toDomain(): ProjectDetails = ProjectDetails(
     name = name,
     totalSeconds = total,
-    languages = languages,
+    languages = languages.distinctBy { it.lowercase() },
     repoUrl = repoUrl,
     // filter out blank heartbeats
     firstHeartbeat = firstHeartbeat?.takeIf { it.isNotBlank() }?.let(Instant::parse),

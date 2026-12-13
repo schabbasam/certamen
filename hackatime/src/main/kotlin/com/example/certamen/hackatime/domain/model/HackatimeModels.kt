@@ -1,5 +1,5 @@
 
-package com.example.certamen.hackatime.model
+package com.example.certamen.hackatime.domain.model
 
 import java.time.ZoneId
 import java.time.Instant

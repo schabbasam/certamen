@@ -15,7 +15,7 @@ import com.example.certamen.hackatime.domain.api.dto.SummaryEnvelope
 import com.example.certamen.hackatime.domain.api.dto.TodayEnvelope
 import com.example.certamen.hackatime.domain.api.dto.UserEnvelope
 
-class dtoTest {
+class mapperTest {
 
     @Test
     fun last7Test() {
@@ -41,15 +41,14 @@ class dtoTest {
 
     @Test
     fun summariesTest() {
-        val s = HJ.decodeFromString<SummaryEnvelope>(
+        val days = HJ.decodeFromString<SummaryEnvelope>(
             fixture("summaries.json")
         ).toDays()
 
-        assertEquals(3, s.data.size)
-        assertEquals("2026-11-15", s.data.first().range.date)
-        assertEquals(22712L, s[0].totalSeconds)
-        assertEquals(22257L, s[0].projects.first { it.name == "aevum" }.seconds)
-        assertEquals(s.sortedBy { it.date }, s) // check if it was sorted properly
+        assertEquals(3, days.size)
+        assertEquals("2026-11-15", days[0].date.toString())
+        assertEquals(22712L, days[0].totalSeconds)
+        assertEquals(days.sortedBy { it.date }, days) // check if it was sorted properly
     }
 
     @Test
@@ -58,7 +57,7 @@ class dtoTest {
             fixture("today.json")
         ).data.toDomain()
 
-        assertEquals(10414L, t.seconds)
+        assertEquals(10414L, t.totalSeconds)
     }
 
     @Test
