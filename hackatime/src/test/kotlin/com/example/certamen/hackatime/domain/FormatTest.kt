@@ -1,5 +1,5 @@
 
-package com.example.certamen.hackatime.domain
+package com.example.certamen.hackatime
 
 import org.junit.Test
 
