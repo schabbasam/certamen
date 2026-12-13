@@ -62,3 +62,14 @@ fun lastDays(days: List<DaySummary>, n: Int, today: LocalDate): List<DaySummary>
         .sortedBy { it.date }
         .takeLast(n)
 
+fun currentStreak(days: List<DaySummary>, today: LocalDate): Int {
+    val byDate = days.associateBy { it.date }
+    val start = if ((byDate[today]?.totalSeconds ?: 0L) > 0) today else today.minusDays(1)
+
+    return generateSequence(start) { it.minusDays(1) }
+        .map { byDate[it] }
+        // the moment a condition is false, takeWhile moves on
+        // it stops when a today isn't in days or if everything is 0
+        .takeWhile { (it?.totalSeconds ?: 0L) > 0 }
+        .count()
+}
