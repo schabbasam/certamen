@@ -39,11 +39,31 @@ fun main(args: Array<String>) = runBlocking {
 }
 
 private suspend fun today(client: HackatimeClient) {
+    val user = client.currentUser()
+    if (user is HackatimeResult.Failure) return fail(user.error)
 
+    val today = client.today()
+    if (today is HackatimeResult.Failure) return fail(today.error)
+    
+    val status = today.value.toDomain()
+    val info = user.value.toDomain()
+    val date = Localdate.now(info.zone)
+
+    println("${date}  ${formatDuration(status.totalSeconds)}")
 }
 
 private suspend fun board(client: HackatimeClient) {
 
 }
 
-
+private fun fail(error: HackatimeError): Nothing {
+    System.err.println(
+        when (error) {
+            is HackatimeError.Unauthorized -> "Key rejected"
+            is HackatimeError.Http -> "HTTP ${error.code}: ${error.message}"
+            is HackatimeError.Network -> "Network: ${error.cause.message}"
+            is HackatimeError.Parse -> "Parse: ${error.cause.message}"
+        }
+    )
+    exitProcess(1)
+}
