@@ -40,7 +40,7 @@ class HackatimeClient(
     ): HackatimeResult<T> = try {
         
         // try to connect and get the response
-        val response = http.get("${baseUrl}") {
+        val response = http.get("$baseUrl$path") {
             params.forEach { (k, v) -> parameter(k, v) }
             if (needsKey && apiKey != null) {
                 header(HttpHeaders.Authorization, "Bearer ${apiKey}")

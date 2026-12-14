@@ -5,14 +5,14 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 // seconds -> HH:MM / HHh MMm (first one is compact)
-fun formatDuration(seconds: Int, compact: Boolean = false) : String {
+fun formatDuration(seconds: Long, compact: Boolean = false) : String {
     val hours = seconds / 3600
     val minutes = (seconds % 3600) / 60
     
     return if (compact) {
         "${hours}:${minutes.toString().padStart(2, '0')}"
     } else {
-        if (hours == 0) {
+        if (hours == 0L) {
             "${minutes}m"
         } else {
             "${hours}h ${minutes}m"
