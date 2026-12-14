@@ -17,6 +17,10 @@ Since the foundation is set, all thats left is the UI for the android app.
 - Java 21 or newer
 - A Hackatime API key
 
+## Builds
+
+The builds for all three major operating systems can be found in the [Releases](https://github.com/schabbasam/certamen/releases) page.
+
 ## Set your key
 
 The tool reads your key from the `HACKATIME_API_KEY` environment variable. It never reads a key from a file.
