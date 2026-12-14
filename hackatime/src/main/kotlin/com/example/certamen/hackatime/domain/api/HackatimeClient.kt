@@ -3,6 +3,9 @@ package com.example.certamen.hackatime.domain.api
 
 import com.example.certamen.hackatime.domain.api.dto.LeaderboardDto
 import com.example.certamen.hackatime.domain.api.dto.TotalSecondsDto
+import com.example.certamen.hackatime.domain.api.dto.UserEnvelope
+import com.example.certamen.hackatime.domain.api.dto.TodayEnvelope
+import com.example.certamen.hackatime.domain.api.dto.SummaryEnvelope
 
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
@@ -13,6 +16,9 @@ import io.ktor.client.statement.bodyAsText
 import io.ktor.http.HttpHeaders
 import io.ktor.http.isSuccess
 
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerializationException
 
 import java.time.Instant
@@ -34,7 +40,7 @@ class HackatimeClient(
     ): HackatimeResult<T> = try {
         
         // try to connect and get the response
-        val response = http.get("${baseUrlPath}") {
+        val response = http.get("${baseUrl}") {
             params.forEach { (k, v) -> parameter(k, v) }
             if (needsKey && apiKey != null) {
                 header(HttpHeaders.Authorization, "Bearer ${apiKey}")
@@ -42,13 +48,13 @@ class HackatimeClient(
         }
         
         // return the response result
-        if (repsonse.status.isSuccess()) {
+        if (response.status.isSuccess()) {
             HackatimeResult.Success(response.body<T>())
         } else if (response.status.value == 401) {
             HackatimeResult.Failure(HackatimeError.Unauthorized)
         } else {
             HackatimeResult.Failure(
-                HackatimeError.Http(response.status.value, response.bodyAsTest().take(200))
+                HackatimeError.Http(response.status.value, response.bodyAsText().take(200))
             )
         }
 
