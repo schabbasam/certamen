@@ -53,7 +53,39 @@ private suspend fun today(client: HackatimeClient) {
 }
 
 private suspend fun board(client: HackatimeClient) {
+    val me = client.currentUser()
+    if (me is HackatimeResult.Failure) return fail(me.error)
+    val meInfo = me.value.toDomain()
+    val myDisplayName = meInfo.displayName
 
+    val board = client.dailyLeaderboard()
+    if (board is HackatimeResult.Failure) return fail(board.error)
+    val entries = board.value.entries
+
+    entries.take(10).forEach {
+        println("${it.rank}. ${it.user.username} ${formatDuration(it.totalSeconds)} (${it.user.id})")
+    }
+
+    val myEntry = entries.firstOrNull { it.user.username.equals(myDisplayName, ignoreCase = true) }
+    
+    if (myEntry == null) {
+        println("You are not on today's board.")
+    } else {
+        println("You #${myEntry.rank} ${formatDuration(myEntry.totalSeconds.roundToLong())}")
+    }
+
+    if (friendId != null) {
+        val friend = entries.firstOrNull { it.user.id == friendId }
+        if (friend == null) {
+            println("id ${friendId} is not on today's board.")
+        } else {
+            println("#${friend.rank} ${friend.user.username} ${formatDuration(friend.totalSeconds.roundToLong())} (${friend.user.id})")
+            if (myEntry != null) {
+                val ahead = friend.totalSeconds > myEntry.totalSeconds
+                println(if (ahead) "Ahead of you" else "Behind you")
+            }
+        }
+    }
 }
 
 private fun fail(error: HackatimeError): Nothing {
