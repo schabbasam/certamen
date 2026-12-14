@@ -1,0 +1,98 @@
+{
+  "period": "last_7_days",
+  "start_date": "2026-12-14",
+  "date_range": "Dec 08 - Dec 14, 2026",
+  "generated_at": "2026-12-14T00:49:05Z",
+  "entries": [
+    {
+      "rank": 1,
+      "user": {
+        "id": 76003,
+        "username": "jayovv",
+        "avatar_url": "https://avatars.slack-edge.com/2026-12-06/12842858621712_2484f0bf9b7ac4d930e2_512.jpg"
+      },
+      "total_seconds": 185301
+    },
+    {
+      "rank": 2,
+      "user": {
+        "id": 81426,
+        "username": "KumaBeh",
+        "avatar_url": "https://secure.gravatar.com/avatar/3f02feb89c8b8a367bf57b95ae9016b0.jpg?s=512&d=https%3A%2F%2Fa.slack-edge.com%2Fdf10d%2Fimg%2Favatars%2Fava_0003-512.png"
+      },
+      "total_seconds": 159371
+    },
+    {
+      "rank": 3,
+      "user": {
+        "id": 79232,
+        "username": "hawkins.william145",
+        "avatar_url": "https://secure.gravatar.com/avatar/f8cb302dff1763e193645e643100c91e.jpg?s=512&d=https%3A%2F%2Fa.slack-edge.com%2Fdf10d%2Fimg%2Favatars%2Fava_0022-512.png"
+      },
+      "total_seconds": 159080
+    },
+    {
+      "rank": 4,
+      "user": {
+        "id": 32898,
+        "username": "elinapande08",
+        "avatar_url": "https://avatars.slack-edge.com/2026-12-11/12872648919713_e92bbdf0ea58bc9c4ada_512.png"
+      },
+      "total_seconds": 158694
+    },
+    {
+      "rank": 5,
+      "user": {
+        "id": 867,
+        "username": "semi-jolly vim",
+        "avatar_url": "https://avatars.slack-edge.com/2026-12-01/12758790318229_4073d937a2327b9897ec_512.png"
+      },
+      "total_seconds": 146553
+    },
+    {
+      "rank": 6,
+      "user": {
+        "id": 70300,
+        "username": "karanpandey0812",
+        "avatar_url": "https://avatars.slack-edge.com/2026-12-03/12791956886628_6bd4ff40b7cbc6580639_512.png"
+      },
+      "total_seconds": 144530
+    },
+    {
+      "rank": 7,
+      "user": {
+        "id": 80060,
+        "username": "losthread",
+        "avatar_url": "https://secure.gravatar.com/avatar/0f3fcdfd3ad89b76d410d48371bdfc45.jpg?s=512&d=https%3A%2F%2Fa.slack-edge.com%2Fdf10d%2Fimg%2Favatars%2Fava_0024-512.png"
+      },
+      "total_seconds": 135426
+    },
+    {
+      "rank": 8,
+      "user": {
+        "id": 75,
+        "username": "DJ_Laser (join djlaser-codes-unsafely)",
+        "avatar_url": "https://avatars.slack-edge.com/2026-11-08/12571302244144_7f84fe34fe8345352a8d_512.png"
+      },
+      "total_seconds": 130435
+    },
+    {
+      "rank": 9,
+      "user": {
+        "id": 76000,
+        "username": "Someone_Kawaii",
+        "avatar_url": "https://avatars.slack-edge.com/2026-10-22/12377424141955_71ae93ddec85353e8fa3_512.png"
+      },
+      "total_seconds": 124624
+    },
+    {
+      "rank": 10,
+      "user": {
+        "id": 79172,
+        "username": "jamal",
+        "avatar_url": "https://avatars.slack-edge.com/2026-12-03/12792012968070_7ef0157dd96007f8b16e_512.png"
+      },
+      "total_seconds": 122751
+    }
+  ]
+}

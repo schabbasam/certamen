@@ -1,0 +1,98 @@
+{
+  "period": "daily",
+  "start_date": "2026-12-14",
+  "date_range": "Last 24 hours",
+  "generated_at": "2026-12-14T00:52:03Z",
+  "entries": [
+    {
+      "rank": 1,
+      "user": {
+        "id": 76003,
+        "username": "jayovv",
+        "avatar_url": "https://avatars.slack-edge.com/2026-12-06/12842858621712_2484f0bf9b7ac4d930e2_512.jpg"
+      },
+      "total_seconds": 77852
+    },
+    {
+      "rank": 2,
+      "user": {
+        "id": 77134,
+        "username": "ZenxPrince",
+        "avatar_url": "https://avatars.slack-edge.com/2026-11-12/12586392435538_987c54b0f52011690268_512.png"
+      },
+      "total_seconds": 66208
+    },
+    {
+      "rank": 3,
+      "user": {
+        "id": 67368,
+        "username": "ayu.low",
+        "avatar_url": "https://avatars.slack-edge.com/2026-11-25/12699961033749_27c92a9934b6cbaabb39_512.png"
+      },
+      "total_seconds": 55234
+    },
+    {
+      "rank": 4,
+      "user": {
+        "id": 21409,
+        "username": "0xff",
+        "avatar_url": "https://avatars.slack-edge.com/2026-09-18/12094811861126_2beffa1210313e7c2f3c_512.png"
+      },
+      "total_seconds": 38448
+    },
+    {
+      "rank": 5,
+      "user": {
+        "id": 80954,
+        "username": "Shaurya Khari",
+        "avatar_url": "https://avatars.slack-edge.com/2026-12-08/12829243022341_05061c63d6fa3c4ab4dc_512.png"
+      },
+      "total_seconds": 37725
+    },
+    {
+      "rank": 6,
+      "user": {
+        "id": 81426,
+        "username": "KumaBeh",
+        "avatar_url": "https://secure.gravatar.com/avatar/3f02feb89c8b8a367bf57b95ae9016b0.jpg?s=512&d=https%3A%2F%2Fa.slack-edge.com%2Fdf10d%2Fimg%2Favatars%2Fava_0003-512.png"
+      },
+      "total_seconds": 36022
+    },
+    {
+      "rank": 7,
+      "user": {
+        "id": 80060,
+        "username": "losthread",
+        "avatar_url": "https://secure.gravatar.com/avatar/0f3fcdfd3ad89b76d410d48371bdfc45.jpg?s=512&d=https%3A%2F%2Fa.slack-edge.com%2Fdf10d%2Fimg%2Favatars%2Fava_0024-512.png"
+      },
+      "total_seconds": 35896
+    },
+    {
+      "rank": 8,
+      "user": {
+        "id": 78031,
+        "username": "Harshit",
+        "avatar_url": "https://avatars.slack-edge.com/2026-12-12/12884087681938_49d2e252e3cde71a65f2_512.jpg"
+      },
+      "total_seconds": 35555
+    },
+    {
+      "rank": 9,
+      "user": {
+        "id": 867,
+        "username": "semi-jolly vim",
+        "avatar_url": "https://avatars.slack-edge.com/2026-12-01/12758790318229_4073d937a2327b9897ec_512.png"
+      },
+      "total_seconds": 35405
+    },
+    {
+      "rank": 10,
+      "user": {
+        "id": 74123,
+        "username": "Bastion",
+        "avatar_url": "https://avatars.slack-edge.com/2026-12-11/12871285774435_dea6c99f3a84596f9305_512.jpg"
+      },
+      "total_seconds": 34568
+    }
+  ]
+}
