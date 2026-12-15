@@ -85,4 +85,9 @@ dependencies {
     
     // my modules
     implementation(project(":hackatime"))
+
+    implementation(libs.ktor.client.okhttp)
+    implementation(libs.androidx.dataStore.preferences)
+    implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.androidx.work.runtime)
 }
