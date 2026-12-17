@@ -87,7 +87,11 @@ dependencies {
     implementation(project(":hackatime"))
 
     implementation(libs.ktor.client.okhttp)
-    implementation(libs.androidx.dataStore.preferences)
+    implementation(libs.androidx.datastore.preferences)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.androidx.work.runtime)
+
+    implementation(libs.androidx.glance.appwidget)
+    implementation(libs.kotlinx.serialization.json)
+    implementation(libs.androidx.compose.material.icons.core)
 }

@@ -17,7 +17,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceSaved: Bundle?) {
         super.onCreate(savedInstanceSaved)
         setContent {
-            // stuff
+            
         }
     }
 }
