@@ -14,5 +14,10 @@ import androidx.compose.ui.Modifier
 enum class Tab { Today, Board, Settings }
 
 class MainActivity : ComponentActivity() {
-    // todo
+    override fun onCreate(savedInstanceSaved: Bundle?) {
+        super.onCreate(savedInstanceSaved)
+        setContent {
+            // stuff
+        }
+    }
 }
