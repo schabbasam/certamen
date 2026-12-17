@@ -28,7 +28,7 @@ import java.io.IOException
 class HackatimeClient(
     private val apiKey: String? = null,
     private val http: HttpClient,
-    private val baseUrl: String = "http://hackatime.hackclub.com",
+    private val baseUrl: String = "https://hackatime.hackclub.com",
 ) {
 
 
