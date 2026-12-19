@@ -18,6 +18,7 @@ object LightColors {
 
     val surface             = Color(0xFF_F7F9FD) // whole screen surface
     val surfaceRaised       = Color(0xFF_FFFFFF) // cards, bars and dialogs
+    val surfaceVariant      = Color(0xFF_E6E8EC)
     val onSurface           = Color(0xFF_191C1F) // primary text
     val onSurfaceVariant    = Color(0xFF_40484E) // labels and secondary text
     
@@ -25,6 +26,7 @@ object LightColors {
     val success = Color(0xFF_1F6B3B) // active status and positive change
     val warning = Color(0xFF_8A5A00)
     val danger  = Color(0xFF_BA1A1A) // actual errors
+    val onError = Color(0xFF_FFFFFF)
 
     // heatmap colors (github style widget)
     val heat0   = Color(0xFF_E6E8EC)
@@ -44,6 +46,7 @@ object DarkColors {
 
     val surface             = Color(0xFF_101416) // whole screen surface
     val surfaceRaised       = Color(0xFF_1D2023) // cards, bars and dialogs
+    val surfaceVariant      = Color(0xFF_272A2D)
     val onSurface           = Color(0xFF_E0E2E6) // primary text
     val onSurfaceVariant    = Color(0xFF_BFC8CF) // labels and secondary text
     
@@ -51,6 +54,7 @@ object DarkColors {
     val success = Color(0xFF_7ADB9B) // active status and positive change
     val warning = Color(0xFF_FFCF70)
     val danger  = Color(0xFF_FFB4AB) // actual errors
+    val onError = Color(0xFF_690005)
 
     // heatmap colors (github style widget)
     val heat0   = Color(0xFF_272A2D)
