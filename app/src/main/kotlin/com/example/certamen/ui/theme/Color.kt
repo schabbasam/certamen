@@ -64,4 +64,8 @@ object DarkColors {
     val heat4   = Color(0xFF_B7E3F7)
 }
 
-
+// colors for avatars
+// i will add more colors later if necessary
+object AvatarColors {
+    val c1  = Color(0xFF_00506E)
+}
