@@ -11,13 +11,16 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 
-enum class Tab { Today, Board, Settings }
-
 class MainActivity : ComponentActivity() {
-    override fun onCreate(savedInstanceSaved: Bundle?) {
-        super.onCreate(savedInstanceSaved)
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge() // fullscreen
+
+        // setContent is the compose entry point
         setContent {
-            
+            CertamenTheme {
+                AppRoot()
+            }
         }
     }
 }
