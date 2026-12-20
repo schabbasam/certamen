@@ -7,6 +7,7 @@ import java.security.KeyStore
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
+import javax.crypto.spec.GCMParameterSpec
 
 class ApiKeyCipher {
 
@@ -50,6 +51,7 @@ class ApiKeyCipher {
         val cipher = Cipher.getInstance("AES/GCM/NoPadding")
         cipher.init(Cipher.ENCRYPT_MODE, key)
 
+        // encode the data
         val cipherText = cipher.doFinal(plain.toByteArray(Charsets.UTF_8))
         val ivBase64 = Base64.encodeToString(cipher.iv, Base64.NO_WRAP)
         val cipherTextBase64 = Base64.encodeToString(cipherText, Base64.NO_WRAP)
@@ -57,5 +59,14 @@ class ApiKeyCipher {
         return "${ivBase64}:${cipherTextBase64}"
     }
 
-    fun decrypt(blob: String): String? {}
+    fun decrypt(blob: String): String? = runCatching {
+        val (iv, cipherText) = blob.split(":").map { Base64.decode(it, Base64.NO_WRAP) }
+
+        val key = getOrCreateKey()
+        val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+        cipher.init(Cipher.ENCRYPT_MODE, key, GCMParameterSpec(128, iv))
+
+        cipher.doFinal(cipherText).toString(Charsets.UTF_8)
+    }
+        .getOrNull()
 }
