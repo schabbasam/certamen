@@ -56,8 +56,9 @@ fun CertamenTheme(
 
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = Typography,
-        content = content
+        typography = CertamenTypography,
+        shapes = CertamenShapes,
+        content = content,
     )
 }
 
