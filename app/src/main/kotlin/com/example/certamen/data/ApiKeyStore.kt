@@ -33,4 +33,10 @@ class ApiKeyStore(context: Context) {
 
         return plain
     }
+
+    suspend fun save(key: String) {
+        require(key.isNotBlank())
+        val blob = cipher.encrypt(key)
+        appContext.apiKeyDataStore.edit { it[apiKeyBlob] = blob }
+    }
 }
