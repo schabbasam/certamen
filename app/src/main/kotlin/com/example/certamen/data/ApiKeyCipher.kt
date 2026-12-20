@@ -9,12 +9,12 @@ import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
-class ApiKeyCipher {
+private const val KEY_ALIAS = "certamen_api_key"
+// without this provider name, android creates
+// a normal software key istead of a Keystore key
+private const val PROV_NAME = "AndroidKeyStore"
 
-    val KEY_ALIAS = "certamen_api_key"
-    // without this provider name, android creates
-    // a normal software key istead of a Keystore key
-    val PROV_NAME = "AndroidKeyStore"
+class ApiKeyCipher {
 
     // helper function for the key
     private fun getOrCreateKey(): SecretKey {
@@ -64,7 +64,7 @@ class ApiKeyCipher {
 
         val key = getOrCreateKey()
         val cipher = Cipher.getInstance("AES/GCM/NoPadding")
-        cipher.init(Cipher.ENCRYPT_MODE, key, GCMParameterSpec(128, iv))
+        cipher.init(Cipher.DECRYPT_MODE, key, GCMParameterSpec(128, iv))
 
         cipher.doFinal(cipherText).toString(Charsets.UTF_8)
     }
