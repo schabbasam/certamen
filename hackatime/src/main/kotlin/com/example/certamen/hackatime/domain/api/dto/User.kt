@@ -1,13 +1,9 @@
-
 package com.example.certamen.hackatime.domain.api.dto
 
-import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
-@Serializable
-data class UserEnvelope(
-    val data: UserDto    
-)
+@Serializable data class UserEnvelope(val data: UserDto)
 
 @Serializable
 data class UserDto(
@@ -15,4 +11,5 @@ data class UserDto(
     val username: String,
     @SerialName("display_name") val displayName: String,
     val timezone: String,
+    val photo: String? = null,
 )

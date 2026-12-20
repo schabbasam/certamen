@@ -1,8 +1,7 @@
-
 package com.example.certamen.hackatime.domain.api.dto
 
-import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
 @Serializable
 data class LeaderboardDto(

@@ -1,13 +1,9 @@
-
 package com.example.certamen.hackatime.domain.api.dto
 
-import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
-@Serializable
-data class SummaryEnvelope(
-    val data: List<DayDto> = emptyList()
-)
+@Serializable data class SummaryEnvelope(val data: List<DayDto> = emptyList())
 
 @Serializable
 data class DayDto(
@@ -20,7 +16,7 @@ data class DayDto(
 @Serializable
 data class RangeDto(
     // no default since a day without date is unusable
-    val date: String,    
+    val date: String
 )
 
 @Serializable
@@ -28,4 +24,3 @@ data class GrandTotalDto(
     @SerialName("total_seconds") val seconds: Long = 0,
     val text: String = "",
 )
-
