@@ -39,4 +39,8 @@ class ApiKeyStore(context: Context) {
         val blob = cipher.encrypt(key)
         appContext.apiKeyDataStore.edit { it[apiKeyBlob] = blob }
     }
+
+    suspend fun clear() {
+        appContext.apiKeyDataStore.edit { it.remove(apiKeyBlob) }
+    }
 }
