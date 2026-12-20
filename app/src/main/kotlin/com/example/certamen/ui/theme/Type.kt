@@ -19,13 +19,47 @@ val Typography = Typography(
 )
 
 // custom text styles as extension properties
-val Typography.metric: TextStyle
-    get() = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Bold,
-        fontSize = 34.sp,
-        lineHeight = 40.sp,
-        // tnum = tabular numer = monospace
-        fontFeatureSettings = "tnum",
-    )
+val Typography.metric: TextStyle get() = TextStyle(
+    fontFamily = FontFamily.Default,
+    fontWeight = FontWeight.Bold,
+    fontSize = 34.sp,
+    lineHeight = 40.sp,
+    // tnum = tabular numer = monospace
+    fontFeatureSettings = "tnum",
+)
+
+val Typography.title: TextStyle get() = TextStyle(
+    fontFamily = FontFamily.Default,
+    fontWeight = FontWeight.SemiBold,
+    fontSize = 22.sp,
+    lineHeight = 28.sp,
+)
+
+val Typography.section: TextStyle get() = TextStyle(
+    fontFamily = FontFamily.Default,
+    fontWeight = FontWeight.SemiBold,
+    fontSize = 16.sp,
+    lineHeight = 22.sp,
+)
+
+val Typography.body: TextStyle get() = TextStyle(
+    fontFamily = FontFamily.Default,
+    fontWeight = FontWeight.Normal,
+    fontSize = 15.sp,
+    lineHeight = 22.sp,
+)
+
+val Typography.label: TextStyle get() = TextStyle(
+    fontFamily = FontFamily.Default,
+    fontWeight = FontWeight.Medium,
+    fontSize = 12.sp,
+    lineHeight = 16.sp,
+)
+
+val Typography.button: TextStyle get() = TextStyle(
+    fontFamily = FontFamily.Default,
+    fontWeight = FontWeight.SemiBold,
+    fontSize = 14.sp,
+    lineHeight = 20.sp,
+)
 
