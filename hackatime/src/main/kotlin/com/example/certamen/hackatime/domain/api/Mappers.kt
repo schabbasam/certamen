@@ -32,9 +32,11 @@ fun TodayDto.toDomain(): TodayStatus = TodayStatus(totalSeconds = total.seconds.
 
 fun UserDto.toDomain(): UserInfo =
     UserInfo(
+        id = id,
+        avatarUrl = photo?.takeIf { it.isNotBlank() },
+        zone = runCatching { ZoneId.of(timezone) }.getOrDefault(ZoneId.systemDefault()),
         displayName = displayName,
         username = username,
-        zone = ZoneId.of(timezone),
     )
 
 fun Last7Dto.toLanguages(): List<LanguageTime> =

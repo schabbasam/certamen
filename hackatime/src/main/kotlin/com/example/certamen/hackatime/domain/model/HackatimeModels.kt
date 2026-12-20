@@ -1,9 +1,8 @@
-
 package com.example.certamen.hackatime.domain.model
 
-import java.time.ZoneId
 import java.time.Instant
 import java.time.LocalDate
+import java.time.ZoneId
 
 // these are the data objects actually used be the app
 // completly seperate from the json and stuff
@@ -18,14 +17,14 @@ data class LanguageTime(
     val seconds: Long,
 )
 
-data class TodayStatus(
-    val totalSeconds: Long
-)
+data class TodayStatus(val totalSeconds: Long)
 
 data class UserInfo(
+    val id: String,
     val displayName: String,
     val username: String,
     val zone: java.time.ZoneId,
+    val avatarUrl: String? = null,
 )
 
 data class ProjectDetails(
@@ -43,5 +42,3 @@ data class DaySummary(
     val totalSeconds: Long,
     val projects: List<ProjectTime>,
 )
-
-
