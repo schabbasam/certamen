@@ -1,55 +1,55 @@
-
 package com.example.certamen.hackatime.domain.api
-
-import java.time.LocalDate
-import java.time.Instant
-import java.time.ZoneId
 
 import com.example.certamen.hackatime.domain.api.dto.*
 import com.example.certamen.hackatime.domain.model.*
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
 
-// create a sorted list of DaySummarys 
+// create a sorted list of DaySummarys
 fun SummaryEnvelope.toDays(): List<DaySummary> =
-    data.map { day ->
-        DaySummary(
-            date = LocalDate.parse(day.range.date),
-            totalSeconds = day.grandTotal.seconds,
-            projects = day.projects
-                // same projects get unified
-                .groupBy { it.name }
-                .map { (name, slices) ->
-                    ProjectTime(
-                        name,
-                        slices.sumOf { it.total }
-                    )
-                }
-                .sortedByDescending { it.seconds }
-        )
-    }.sortedBy { it.date }
+    data
+        .map { day ->
+            DaySummary(
+                date = LocalDate.parse(day.range.date),
+                totalSeconds = day.grandTotal.seconds,
+                projects =
+                    day.projects
+                        // same projects get unified
+                        .groupBy { it.name }
+                        .map { (name, slices) ->
+                            ProjectTime(
+                                name,
+                                slices.sumOf { it.total },
+                            )
+                        }
+                        .sortedByDescending { it.seconds },
+            )
+        }
+        .sortedBy { it.date }
 
-fun TodayDto.toDomain(): TodayStatus = TodayStatus(
-    totalSeconds = total.seconds.toLong()
-)
+fun TodayDto.toDomain(): TodayStatus = TodayStatus(totalSeconds = total.seconds.toLong())
 
-fun UserDto.toDomain(): UserInfo = UserInfo(
-    displayName = displayName,
-    username = username,
-    zone = ZoneId.of(timezone)
-)
+fun UserDto.toDomain(): UserInfo =
+    UserInfo(
+        displayName = displayName,
+        username = username,
+        zone = ZoneId.of(timezone),
+    )
 
 fun Last7Dto.toLanguages(): List<LanguageTime> =
     languages
         .map { LanguageTime(name = it.name, seconds = it.total) }
         .sortedByDescending { it.seconds }
 
-fun ProjectDetailsDto.toDomain(): ProjectDetails = ProjectDetails(
-    name = name,
-    totalSeconds = total,
-    languages = languages.distinctBy { it.lowercase() },
-    repoUrl = repoUrl,
-    // filter out blank heartbeats
-    firstHeartbeat = firstHeartbeat?.takeIf { it.isNotBlank() }?.let(Instant::parse),
-    lastHeartbeat = lastHeartbeat?.takeIf { it.isNotBlank() }?.let(Instant::parse),
-    archived = archived,
-)
-
+fun ProjectDetailsDto.toDomain(): ProjectDetails =
+    ProjectDetails(
+        name = name,
+        totalSeconds = total,
+        languages = languages.distinctBy { it.lowercase() },
+        repoUrl = repoUrl,
+        // filter out blank heartbeats
+        firstHeartbeat = firstHeartbeat?.takeIf { it.isNotBlank() }?.let(Instant::parse),
+        lastHeartbeat = lastHeartbeat?.takeIf { it.isNotBlank() }?.let(Instant::parse),
+        archived = archived,
+    )

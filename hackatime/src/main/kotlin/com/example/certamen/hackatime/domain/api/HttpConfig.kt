@@ -1,4 +1,3 @@
-
 package com.example.certamen.hackatime.domain.api
 
 import io.ktor.client.HttpClientConfig
