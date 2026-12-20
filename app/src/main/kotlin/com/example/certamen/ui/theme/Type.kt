@@ -8,7 +8,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
 // overriding existing bodyLarge style
-val Typography = Typography(
+val CertamenTypography = Typography(
+    // this thing was here by default
     bodyLarge = TextStyle(
         fontFamily = FontFamily.Default,
         fontWeight = FontWeight.Normal,
