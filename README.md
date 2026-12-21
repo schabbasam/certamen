@@ -5,7 +5,7 @@ It shows your coding time for today and today's leaderboard.
 
 <p align="center">
   <img src="screenshot.png" alt="cli tool screenshot" width="60%">
-  <img src="screenshot_phone.webp" alt="phone app screenshot" width="25%">
+  <img src="screenshot_phone.png" alt="phone app screenshot" width="25%">
 </p>
 
 ## Features
