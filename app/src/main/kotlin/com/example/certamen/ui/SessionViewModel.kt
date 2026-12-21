@@ -146,4 +146,12 @@ class SessionViewModel(private val container: AppContainer) : ViewModel() {
             }
         }
     }
+
+    fun signOut() {
+        viewModelScope.launch {
+            container.apiKeyStore.clear()
+            container.localStore.clearAllUserData()
+            _state.value = SessionState.SignedOut()
+        }
+    }
 }
