@@ -1,10 +1,12 @@
-
 # certamen
 
 For now it is a small command line tool for Hackatime.
 It shows your coding time for today and today's leaderboard.
 
-![cli tool screenshot](screenshot.png)
+<p align="center">
+  <img src="screenshot.png" alt="cli tool screenshot" width="60%">
+  <img src="screenshot_phone.webp" alt="phone app screenshot" width="25%">
+</p>
 
 ## Features
 
@@ -20,6 +22,8 @@ Since the foundation is set, all thats left is the UI for the android app.
 ## Builds
 
 The builds for all three major operating systems can be found in the [Releases](https://github.com/schabbasam/certamen/releases) page.
+The builds might not be up to date, but the CLI tool stays the same.
+The APK is currently not in the build, but that does not matter because it does nothing really.
 
 ## Set your key
 
