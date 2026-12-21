@@ -34,6 +34,8 @@ class SessionViewModel(private val container: AppContainer) : ViewModel() {
         // inside this viewModelScope so it cancels automatically
         // and a slow internet connection doesn't drag things
         viewModelScope.launch {
+
+            // read key and start fresh if empty
             val key = container.apiKeyStore.read()
             if (key == null) {
                 container.localStore.clearAllUserData()
@@ -43,15 +45,19 @@ class SessionViewModel(private val container: AppContainer) : ViewModel() {
 
             val cached = container.localStore.profile.first()
 
+            // immediatly give the "signed in" to the ui,
+            // even if it is still loading in the background
             if (cached != null) {
                 _state.value = SessionState.SignedIn(cached.toUserInfo())
 
                 when (val result = container.repository.currentUser()) {
                     is HackatimeResult.Success -> {
+                        // save and update because profile may have changed
                         container.localStore.profile.first()
                         _state.value = SessionState.SignedIn(result.value)
                     }
                     is HackatimeResult.Failure -> {
+                        // only if it is a 401 error it means the key is dead
                         if (result.error == HackatimeError.Unauthorized) {
                             container.apiKeyState.clear()
                             container.localStore.clearAllUserData()
@@ -60,9 +66,83 @@ class SessionViewModel(private val container: AppContainer) : ViewModel() {
                                     message = "Your key is no longer valid. Enter a new key."
                                 )
                         }
+                        // doesn't to anything at other failures
+                        // this way it will stay signed in without internet
                     }
                 }
                 return@launch
+            }
+
+            // if there is a key but no cached profile
+            when (val result = container.repository.currentUser()) {
+                is HackatimeResult.Success -> {
+                    // key is good, save and continue
+                    container.localStore.saveProfile(result.value.toCachedProfile())
+                    _state.value = SessionState.SignedIn(result.value)
+                }
+                is HackatimeResult.Failure -> {
+                    if (result.error == HackatimeError.Unauthorized) {
+                        container.apiKeyStore.clear()
+                        container.localStore.clearAllUserData()
+                        _state.value =
+                            SessionState.SignedOut(
+                                message = "Key doesn't work. Check it and try again."
+                            )
+                    } else {
+                        _state.value =
+                            SessionState.SignedOut(
+                                message =
+                                    "Could not reach Hackatime. Check your connection and try again."
+                            )
+                    }
+                }
+            }
+        }
+    }
+
+    // called when user tries to connect
+    fun submitKey(raw: String) {
+        val key = raw.trim()
+
+        if (key.isBlank()) {
+            _state.value = SessionState.SignedOut(message = "Enter your API key.")
+            return
+        }
+
+        // show status
+        _state.value = SessionState.SignedOut(isChecking = true)
+
+        viewModelScope.launch {
+            when (val result = container.repository.currentUser(keyOverride = key)) {
+                is HackatimeResult.Success -> {
+                    // key is valid, make it persistant
+                    try {
+                        container.apiKeyStore.save(key)
+                        container.localStore.saveProfile(result.value.toCachedProfile())
+                        _state.value = SessionState.SignedIn(result.value)
+                    } catch (e: Exception) {
+                        container.apiKeyStore.clear()
+                        _state.value =
+                            SessionState.SignedOut(message = "Could not save the key. Try again.")
+                    }
+                }
+
+                is HackatimeResult.Failure -> {
+                    _state.value =
+                        SessionState.SignedOut(
+                            message =
+                                when (val e = result.error) {
+                                    HackatimeError.Unauthorized ->
+                                        "Hackatime rejected this key. Check it and try again."
+                                    is HackatimeError.Network ->
+                                        "Could not reach Hackatime. Check your connection and try again."
+                                    is HackatimeError.Parse ->
+                                        "Hackatime sent data the app could not read. Try again."
+                                    is HackatimeError.Http ->
+                                        "Hackatime returned an error (${e.code}). Try again."
+                                }
+                        )
+                }
             }
         }
     }
