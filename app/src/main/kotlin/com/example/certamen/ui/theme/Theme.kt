@@ -8,7 +8,9 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -63,12 +65,18 @@ fun CertamenTheme(
             else -> LightColorScheme
         }
 
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = CertamenTypography,
-        shapes = CertamenShapes,
-        content = content,
-    )
+    // nesting the both providers like this allowes the content
+    // to see both LocalCertamenColors and MaterialTheme
+    CompositionLocalProvider(
+        LocalCertamenColors provides if (darkTheme) DarkCertamenColors else LightCertamenColors
+    ) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = CertamenTypography,
+            shapes = CertamenShapes,
+            content = content,
+        )
+    }
 }
 
 // this is a bundle of colors that aren't already in the material 3 ColorScheme
@@ -106,4 +114,14 @@ private val DarkCertamenColors =
         ),
     )
 
+// this is also how material 3 does their ColorScheme
+// static is for performance, because it only changes if the whole theme flips
+// default is the light variant
 private val LocalCertamenColors = staticCompositionLocalOf { LightCertamenColors }
+
+// this is the idiomatic way to do it
+// now we can access the colors with CertamenTheme.colors
+object CertamenTheme {
+    val colors: CertamenColors
+        @Composable @ReadOnlyComposable get() = LocalCertamenColors.current
+}
