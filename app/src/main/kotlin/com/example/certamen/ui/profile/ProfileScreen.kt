@@ -4,12 +4,16 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -117,7 +121,7 @@ fun ProfileContent(
                 )
                 Text(
                     state.todayError,
-                    style = MaterialTheme.typography.body,
+                    style = MaterialTheme.typography.label,
                     color = MaterialTheme.colorScheme.error,
                 )
                 TextButton(onClick = onRetryToday) {
@@ -129,6 +133,49 @@ fun ProfileContent(
             MetricCard(
                 label = "Today",
                 value = formatDuration(state.todaySeconds ?: 0L),
+            )
+        }
+
+        // sign out button
+        OutlinedButton(
+            onClick = { showDialog = true },
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+        ) {
+            Text("Sign out")
+        }
+
+        if (showDialog) {
+            AlertDialog(
+                onDismissRequest = { showDialog = false },
+                title = { Text("Sign out?") },
+                text = {
+                    Text(
+                        "This removes your API key, cached profile, and local data from this device. " +
+                            "Friends are cleared too."
+                    )
+                },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            showDialog = false
+                            onSignOut()
+                        }
+                    ) {
+                        Text(
+                            "Sign out",
+                            color = MaterialTheme.colorScheme.error,
+                        )
+                    }
+                },
+                dismissButton = {
+                    TextButton(
+                        onClick = {
+                            showDialog = false
+                        }
+                    ) {
+                        Text("Cancel")
+                    }
+                },
             )
         }
     }
