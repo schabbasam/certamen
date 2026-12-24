@@ -38,6 +38,7 @@ fun AppRoot() {
                     Text(
                         "certamen",
                         style = MaterialTheme.typography.title,
+                        color = MaterialTheme.colorScheme.onBackground,
                     )
                     CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
                 }
@@ -56,6 +57,7 @@ fun AppRoot() {
                     Text(
                         "certamen",
                         style = MaterialTheme.typography.title,
+                        color = MaterialTheme.colorScheme.onBackground,
                     )
                     Text(
                         "signed in as ${current.profile.displayName}",
