@@ -6,7 +6,12 @@ plugins {
 
 android {
     namespace = "com.example.certamen"
-    compileSdk = 37
+    compileSdk {
+        version =
+            release(37) {
+                minorApiLevel = 1
+            }
+    }
     defaultConfig {
         applicationId = "com.example.certamen"
         minSdk = 26 // 26 or higher so we can use java.time
