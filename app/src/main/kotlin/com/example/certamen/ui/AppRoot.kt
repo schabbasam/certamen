@@ -4,8 +4,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -16,7 +18,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.certamen.CertamenApp
 import com.example.certamen.ui.onboarding.OnboardingScreen
-import com.example.certamen.ui.theme.body
+import com.example.certamen.ui.profile.ProfileScreen
 import com.example.certamen.ui.theme.title
 
 @Composable
@@ -50,19 +52,12 @@ fun AppRoot() {
                 )
             }
             is SessionState.SignedIn -> {
-                Column(
-                    modifier = Modifier.align(Alignment.Center),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Text(
-                        "certamen",
-                        style = MaterialTheme.typography.title,
-                        color = MaterialTheme.colorScheme.onBackground,
-                    )
-                    Text(
-                        "signed in as ${current.profile.displayName}",
-                        style = MaterialTheme.typography.body,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                Scaffold { inner ->
+                    ProfileScreen(
+                        profile = current.profile,
+                        container = container,
+                        onSignOut = sessionViewModel::signOut,
+                        modifier = Modifier.padding(inner),
                     )
                 }
             }
