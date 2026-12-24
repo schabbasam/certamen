@@ -1,7 +1,6 @@
 package com.example.certamen.ui.onboarding
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Arrangement.Absolute.spacedBy
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -16,6 +15,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextObfuscationMode
 import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import com.example.certamen.ui.SessionState
 import com.example.certamen.ui.theme.Dimens
 import com.example.certamen.ui.theme.body
+import com.example.certamen.ui.theme.label
 import com.example.certamen.ui.theme.title
 
 @Composable
@@ -61,11 +62,14 @@ fun OnboardingContent(
     var showKey by rememberSaveable { mutableStateOf(false) }
     val canSubmit = fieldState.text.isNotBlank() && !isChecking
 
-    Scaffold {
+    // innerPadding = space consumed by Scaffold's frame (e. g. system bars)
+    // applying this makes the content start inside the visible area
+    Scaffold { innerPadding ->
         Column(
             verticalArrangement = Arrangement.spacedBy(Dimens.s),
             modifier =
                 Modifier.fillMaxSize()
+                    .padding(innerPadding)
                     .imePadding()
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = Dimens.xl, vertical = Dimens.l),
@@ -100,6 +104,7 @@ fun OnboardingContent(
                         imeAction = ImeAction.Done,
                         autoCorrectEnabled = false,
                     ),
+                onKeyboardAction = { if (canSubmit) onSubmitKey(fieldState.text.toString()) },
                 trailingIcon = {
                     TextButton(onClick = { showKey = !showKey }) {
                         Text(if (showKey) "hide" else "show")
@@ -134,9 +139,31 @@ fun OnboardingContent(
                             strokeWidth = 2.dp,
                             color = MaterialTheme.colorScheme.onPrimary,
                         )
+                        Text("Checking...")
                     }
+                } else {
+                    Text("Connect")
                 }
             }
+
+            Text(
+                "Get a key:",
+                style = MaterialTheme.typography.label,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            SelectionContainer {
+                Text(
+                    "https://hackatime.hackclub.com/api-key",
+                    style = MaterialTheme.typography.label,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+
+            Text(
+                "Your key is checked with Hackatime, then encrypted and stored only on this phone.",
+                style = MaterialTheme.typography.label,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }
