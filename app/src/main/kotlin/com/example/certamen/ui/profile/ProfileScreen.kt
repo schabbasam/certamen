@@ -5,10 +5,13 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -20,10 +23,14 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.certamen.AppContainer
+import com.example.certamen.hackatime.domain.formatDuration
 import com.example.certamen.hackatime.domain.model.UserInfo
 import com.example.certamen.ui.components.Avatar
+import com.example.certamen.ui.components.CertamenCard
+import com.example.certamen.ui.components.MetricCard
 import com.example.certamen.ui.theme.Dimens
 import com.example.certamen.ui.theme.body
+import com.example.certamen.ui.theme.label
 import com.example.certamen.ui.theme.title
 
 @Composable
@@ -85,6 +92,44 @@ fun ProfileContent(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+        }
+
+        // if it is still loading
+        if (state.isTodayLoading) {
+            CertamenCard {
+                Text(
+                    "Today",
+                    style = MaterialTheme.typography.body,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                CircularProgressIndicator(
+                    modifier = Modifier.size(24.dp),
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+            // if fetching failed
+        } else if (state.todayError != null) {
+            CertamenCard {
+                Text(
+                    "Today",
+                    style = MaterialTheme.typography.label,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Text(
+                    state.todayError,
+                    style = MaterialTheme.typography.body,
+                    color = MaterialTheme.colorScheme.error,
+                )
+                TextButton(onClick = onRetryToday) {
+                    Text("Retry")
+                }
+            }
+            // on success
+        } else {
+            MetricCard(
+                label = "Today",
+                value = formatDuration(state.todaySeconds ?: 0L),
+            )
         }
     }
 }
