@@ -57,7 +57,7 @@ class SessionViewModel(private val container: AppContainer) : ViewModel() {
                 when (val result = container.repository.currentUser()) {
                     is HackatimeResult.Success -> {
                         // save and update because profile may have changed
-                        container.localStore.profile.first()
+                        container.localStore.saveProfile(result.value.toCachedProfile())
                         _state.value = SessionState.SignedIn(result.value)
                     }
                     is HackatimeResult.Failure -> {
