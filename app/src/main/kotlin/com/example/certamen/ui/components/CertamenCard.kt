@@ -15,8 +15,6 @@ import com.example.certamen.ui.theme.Dimens
 fun CertamenCard(
     modifier: Modifier = Modifier,
     shape: Shape = CertamenShapes.medium,
-    // ColumnScope is the interface that holds Column specific modifiers
-    // this right here is a composable lamda with no parameters
     content: @Composable ColumnScope.() -> Unit,
 ) {
     // surface paints the background and clips the content
