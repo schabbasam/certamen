@@ -51,4 +51,19 @@ class LocalStore(context: Context) {
             prefs[boardKey(board.period)] = HJ.encodeToString(board)
         }
     }
+
+    private val FriendsKey = stringPreferencesKey("friends_json")
+
+    private fun decodeFriends(raw: String?): List<Friend> =
+        raw?.let {
+            runCatching {
+                HJ.decodeFromString<List<Friend>>(it)
+            }
+                .getOrNull()
+        } ?: emptyList()
+
+    val friends: Flow<List<Friend>> =
+        appContext.settingsDataStore.data.map { prefs ->
+            decodeFriends(prefs[FriendsKey])
+        }
 }
