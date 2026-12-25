@@ -6,7 +6,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
-import com.example.certamen.hackatime.domain.api.HackatimeJson
+import com.example.certamen.hackatime.domain.api.HackatimeJson as HJ
 import com.example.certamen.hackatime.domain.model.LeaderboardPeriod
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -23,23 +23,32 @@ class LocalStore(context: Context) {
     val profile: Flow<CachedProfile?> =
         appContext.settingsDataStore.data.map { prefs ->
             val raw = prefs[ProfileKey] ?: return@map null // exit early from a lambda
-            runCatching { HackatimeJson.decodeFromString<CachedProfile>(raw) }.getOrNull()
+            runCatching { HJ.decodeFromString<CachedProfile>(raw) }.getOrNull()
         }
 
     suspend fun saveProfile(profile: CachedProfile) {
-        appContext.settingsDataStore.edit { it[ProfileKey] = HackatimeJson.encodeToString(profile) }
+        appContext.settingsDataStore.edit { it[ProfileKey] = HJ.encodeToString(profile) }
     }
 
     suspend fun clearAllUserData() {
         appContext.settingsDataStore.edit { it.clear() }
     }
 
-    private fun boardKey(period: LeaderboardPeriod) =
-        stringPreferencesKey("board_${period.apiPath}_json")
+    // two helper functions
+    private fun boardKey(path: String) = stringPreferencesKey("board_${path}_json")
+
+    private fun periodFromApiPath(path: String): LeaderboardPeriod =
+        LeaderboardPeriod.entries.firstOrNull { it.apiPath == path } ?: LeaderboardPeriod.Daily
 
     fun cachedBoard(period: LeaderboardPeriod): Flow<CachedBoard?> =
         appContext.settingsDataStore.data.map { prefs ->
-            val raw = prefs[boardKey(period)] ?: return@map null
-            runCatching { HackatimeJson.decodeFromString<CachedBoard>(raw) }.getOrNull()
+            val raw = prefs[boardKey(period.apiPath)] ?: return@map null
+            runCatching { HJ.decodeFromString<CachedBoard>(raw) }.getOrNull()
         }
+
+    suspend fun saveCachedBoard(board: CachedBoard) {
+        appContext.settingsDataStore.edit { prefs ->
+            prefs[boardKey(board.period)] = HJ.encodeToString(board)
+        }
+    }
 }
