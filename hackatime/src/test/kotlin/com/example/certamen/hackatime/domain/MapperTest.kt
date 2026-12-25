@@ -2,6 +2,7 @@ package com.example.certamen.hackatime.domain
 
 import com.example.certamen.hackatime.domain.api.HackatimeJson as HJ
 import com.example.certamen.hackatime.domain.api.dto.Last7Dto
+import com.example.certamen.hackatime.domain.api.dto.LeaderboardDto
 import com.example.certamen.hackatime.domain.api.dto.ProjectDetailsDto
 import com.example.certamen.hackatime.domain.api.dto.SummaryEnvelope
 import com.example.certamen.hackatime.domain.api.dto.TodayEnvelope
@@ -71,15 +72,10 @@ class MapperTest {
                 .toDomain(LeaderboardPeriod.Daily)
 
         assertEquals(LeaderboardPeriod.Daily, lb.period)
-        assertEquals("Last 24 hours", lb.dataBoard)
         assertEquals(10, lb.entries.size)
-
-        val first = lb.entries.first()
-        assertEquals(1, first.rank)
-        assertEquals(76003L, first.user.id)
-        assertEquals("jayovv", first.user.username)
-        assertEquals(77852L, first.totalSeconds)
-
+        assertEquals("Dec 08 - Dec 14, 2026", lb.dateRange)
+        assertEquals("semi-jolly vim", lb.entries[4].user.username)
+        assertEquals(10, lb.entries.map { it.user.id }.distinct().size)
         assertNotNull(lb.generatedAt)
     }
 }
