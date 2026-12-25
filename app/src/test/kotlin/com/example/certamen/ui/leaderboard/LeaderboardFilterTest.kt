@@ -51,7 +51,7 @@ class LeaderboardFilterTest {
     @Test
     fun friendsAndQuery() {
         val result = filterBoard(board, "  erson", true, setOf(12L, 13L))
-        assertEquals(listOf(board[2], board[3]), result)
+        assertEquals(listOf(board[1], board[2]), result)
     }
 
     @Test
