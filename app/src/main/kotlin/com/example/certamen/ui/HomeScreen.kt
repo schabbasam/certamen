@@ -1,6 +1,8 @@
 package com.example.certamen.ui
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -76,35 +78,46 @@ fun HomeScreen(
                     )
                 }
             HomeTab.Friends -> {
-                Text(
-                    "placeholder",
-                    style = MaterialTheme.typography.body,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                TextButton(
-                    onClick = {
-                        onOpenPerson(
-                            PersonKey(
-                                userId = 1L,
-                                displayName = "Test Person",
-                                sourceRank = 3,
-                            )
-                        )
-                    }
+                Column(
+                    Modifier.fillMaxSize().padding(inner),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
                 ) {
                     Text(
-                        "Open test person",
-                        style = MaterialTheme.typography.label,
-                        color = MaterialTheme.colorScheme.primary,
+                        "placeholder",
+                        style = MaterialTheme.typography.body,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    TextButton(
+                        onClick = {
+                            onOpenPerson(
+                                PersonKey(
+                                    userId = 1L,
+                                    displayName = "Test Person",
+                                    sourceRank = 3,
+                                )
+                            )
+                        }
+                    ) {
+                        Text(
+                            "Open test person",
+                            style = MaterialTheme.typography.label,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                    }
                 }
             }
             HomeTab.Stats -> {
-                Text(
-                    "this is the home tab",
-                    style = MaterialTheme.typography.body,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                Box(
+                    Modifier.fillMaxSize().padding(inner),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        "this is the stats page",
+                        style = MaterialTheme.typography.body,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
             HomeTab.Profile -> {
                 ProfileScreen(
