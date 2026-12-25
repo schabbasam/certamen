@@ -1,6 +1,12 @@
 package com.example.certamen.data
 
+import com.example.certamen.hackatime.domain.model.LeaderboardBoard
+import com.example.certamen.hackatime.domain.model.LeaderboardEntry
+import com.example.certamen.hackatime.domain.model.LeaderboardPeriod
+import com.example.certamen.hackatime.domain.model.LeaderboardUser
 import com.example.certamen.hackatime.domain.model.UserInfo
+import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 import kotlinx.serialization.Serializable
 
@@ -49,3 +55,40 @@ data class CachedBoard(
     val fetchedAtEpochMillis: Long,
     val entries: List<CachedEntry>,
 )
+
+fun LeaderboardBoard.toCachedBoard(fetchedAtEpochMillis: Long): CachedBoard =
+    CachedBoard(
+        period = period.apiPath,
+        startDate = startDate.toString(),
+        dateRange = dateRange,
+        generatedAtEpochMillis = generatedAt?.toEpochMilli(),
+        fetchedAtEpochMillis = fetchedAtEpochMillis,
+        entries =
+            entries.map { e ->
+                CachedEntry(
+                    rank = e.rank,
+                    userId = e.user.id,
+                    displayName = e.user.username,
+                    totalSeconds = e.totalSeconds,
+                    avatarUrl = e.user.avatarUrl,
+                )
+            },
+    )
+
+fun CachedBoard.toBoard(): LeaderboardBoard =
+    LeaderboardBoard(
+        period =
+            LeaderboardPeriod.entries.firstOrNull { it.apiPath == period }
+                ?: LeaderboardPeriod.Daily,
+        startDate = runCatching { LocalDate.parse(startDate) }.getOrDefault(LocalDate.now()),
+        dateRange = dateRange,
+        generatedAt = generatedAtEpochMillis?.let { Instant.ofEpochMilli(it) },
+        entries =
+            entries.map { e ->
+                LeaderboardEntry(
+                    rank = e.rank,
+                    user = LeaderboardUser(e.userId, e.displayName, e.avatarUrl),
+                    totalSeconds = e.totalSeconds,
+                )
+            },
+    )
