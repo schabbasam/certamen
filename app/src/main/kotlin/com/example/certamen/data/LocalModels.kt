@@ -92,3 +92,19 @@ fun CachedBoard.toBoard(): LeaderboardBoard =
                 )
             },
     )
+
+@Serializable
+data class Friend(
+    val id: Long,
+    val displayName: String,
+    val avatarUrl: String? = null,
+)
+
+fun addFriend(current: List<Friend>, friend: Friend): List<Friend> {
+    if (friend in current) {
+        return current
+    }
+    return current + friend
+}
+
+fun removeFriend(current: List<Friend>, id: Long): List<Friend> = current.filterNot { it.id == id }
