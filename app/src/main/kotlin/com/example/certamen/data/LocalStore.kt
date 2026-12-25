@@ -62,8 +62,23 @@ class LocalStore(context: Context) {
                 .getOrNull()
         } ?: emptyList()
 
+    // read the friends list by accessing this
     val friends: Flow<List<Friend>> =
         appContext.settingsDataStore.data.map { prefs ->
             decodeFriends(prefs[FriendsKey])
         }
+
+    suspend fun addFriend(friend: Friend) {
+        appContext.settingsDataStore.edit { prefs ->
+            val next = addFriend(decodeFriends(prefs[FriendsKey]), friend)
+            prefs[FriendsKey] = HJ.encodeToString(next)
+        }
+    }
+
+    suspend fun removeFriend(id: Long) {
+        appContext.settingsDataStore.edit { prefs ->
+            val next = removeFriend(decodeFriends(prefs[FriendsKey]), id)
+            prefs[FriendsKey] = HJ.encodeToString(next)
+        }
+    }
 }
