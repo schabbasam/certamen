@@ -101,7 +101,7 @@ data class Friend(
 )
 
 fun addFriend(current: List<Friend>, friend: Friend): List<Friend> {
-    if (friend in current) {
+    if (current.any { it.id == friend.id }) {
         return current
     }
     return current + friend
