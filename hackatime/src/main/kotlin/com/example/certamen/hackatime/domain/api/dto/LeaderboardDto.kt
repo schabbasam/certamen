@@ -8,6 +8,7 @@ data class LeaderboardDto(
     val period: String,
     @SerialName("start_date") val startDate: String,
     @SerialName("generated_at") val generatedAt: String? = null,
+    @SerialName("date_range") val dateRange: String = "",
     val entries: List<LeaderboardEntryDto> = emptyList(),
 )
 
