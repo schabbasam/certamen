@@ -55,3 +55,22 @@ fun ProjectDetailsDto.toDomain(): ProjectDetails =
         lastHeartbeat = lastHeartbeat?.takeIf { it.isNotBlank() }?.let(Instant::parse),
         archived = archived,
     )
+
+fun LeaderboardDto.toDomain(period: LeaderboardPeriod): LeaderboardBoard {
+
+    val boardEntries: List<LeaderboardEntry> = entries.map { e ->
+        LeaderboardEntry(
+            rank = e.rank,
+            user = LeaderboardUser(e.user.id, e.user.username, e.user.avatarUrl),
+            totalSeconds = e.totalSeconds,
+        )
+    }
+
+    return LeaderboardBoard(
+        period = period,
+        startDate = runCatching { LocalDate.parse(startDate) }.getOrDefault(LocalDate.now()),
+        dateRange = dateRange,
+        generatedAt = generatedAt?.let { runCatching { Instant.parse(it) }.getOrNull() },
+        entries = boardEntries,
+    )
+}
