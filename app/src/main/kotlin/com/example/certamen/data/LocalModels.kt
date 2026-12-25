@@ -30,3 +30,22 @@ fun CachedProfile.toUserInfo(): UserInfo =
         zone = runCatching { ZoneId.of(timezone) }.getOrDefault(ZoneId.systemDefault()),
         avatarUrl = avatarUrl,
     )
+
+@Serializable
+data class CachedEntry(
+    val rank: Int,
+    val userId: Long,
+    val displayName: String,
+    val totalSeconds: Long,
+    val avatarUrl: String? = null,
+)
+
+@Serializable
+data class CachedBoard(
+    val period: String,
+    val startDate: String,
+    val dateRange: String,
+    val generatedAtEpochMillis: Long?,
+    val fetchedAtEpochMillis: Long,
+    val entries: List<CachedEntry>,
+)
