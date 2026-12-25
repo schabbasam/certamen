@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.example.certamen.hackatime.domain.api.HackatimeJson
+import com.example.certamen.hackatime.domain.model.LeaderboardPeriod
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -32,4 +33,13 @@ class LocalStore(context: Context) {
     suspend fun clearAllUserData() {
         appContext.settingsDataStore.edit { it.clear() }
     }
+
+    private fun boardKey(period: LeaderboardPeriod) =
+        stringPreferencesKey("board_${period.apiPath}_json")
+
+    fun cachedBoard(period: LeaderboardPeriod): Flow<CachedBoard?> =
+        appContext.settingsDataStore.data.map { prefs ->
+            val raw = prefs[boardKey(period)] ?: return@map null
+            runCatching { HackatimeJson.decodeFromString<CachedBoard>(raw) }.getOrNull()
+        }
 }
