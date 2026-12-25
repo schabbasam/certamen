@@ -78,4 +78,18 @@ class MapperTest {
         assertEquals(10, lb.entries.map { it.user.id }.distinct().size)
         assertNotNull(lb.generatedAt)
     }
+
+    @Test
+    fun weeklyLeaderboardTest() {
+        var lb =
+            HJ.decodeFromString<LeaderboardDto>(fixture("leaderboard_weekly.json"))
+                .toDomain(LeaderboardPeriod.Weekly)
+
+        assertEquals(LeaderboardPeriod.Daily, lb.period)
+        assertEquals(10, lb.entries.size)
+        assertEquals("Dec 08 - Dec 14, 2026", lb.dateRange)
+        assertEquals("semi-jolly vim", lb.entries[4].user.username)
+        assertEquals(10, lb.entries.map { it.user.id }.distinct().size)
+        assertNotNull(lb.generatedAt)
+    }
 }
