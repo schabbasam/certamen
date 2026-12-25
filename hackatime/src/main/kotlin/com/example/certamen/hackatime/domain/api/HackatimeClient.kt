@@ -109,4 +109,9 @@ class HackatimeClient(
             is HackatimeResult.Failure -> result
         }
     }
+
+    suspend fun weeklyLeaderboard(): HackatimeResult<LeaderboardDto> =
+        withContext(Dispatchers.IO) {
+            fetch("/api/v1/leaderboard/weekly")
+        }
 }
