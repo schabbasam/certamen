@@ -23,6 +23,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
@@ -85,7 +86,10 @@ fun LeaderboardContent(
     onRetry: () -> Unit,
 ) {
     Column(modifier.fillMaxSize()) {
-        Column(Modifier.padding(horizontal = Dimens.l)) {
+        Column(
+            Modifier.padding(horizontal = Dimens.l),
+            verticalArrangement = Arrangement.spacedBy(Dimens.m),
+        ) {
             // period selector buttons
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -172,6 +176,7 @@ fun LeaderboardContent(
                 state = fieldState,
                 modifier = Modifier.fillMaxWidth(),
                 placeholder = { Text("Search people") },
+                shape = CertamenShapes.medium,
                 lineLimits = TextFieldLineLimits.SingleLine,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 onKeyboardAction = { focusManager.clearFocus() },
@@ -195,6 +200,21 @@ fun LeaderboardContent(
                     } else {
                         null
                     },
+                colors =
+                    OutlinedTextFieldDefaults.colors(
+                        focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                        focusedBorderColor = MaterialTheme.colorScheme.primary,
+                        focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                        focusedLeadingIconColor = MaterialTheme.colorScheme.primary,
+                        focusedTrailingIconColor = MaterialTheme.colorScheme.onSurface,
+                        unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                        unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
+                        unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+                        unfocusedLeadingIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        unfocusedTrailingIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        cursorColor = MaterialTheme.colorScheme.primary,
+                        // there are lots of other colors, but i have to draw the line somewhere
+                    ),
             )
             // friends only filter
             FilterChip(
