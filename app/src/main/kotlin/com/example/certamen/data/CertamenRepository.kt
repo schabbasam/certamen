@@ -48,10 +48,27 @@ class CertamenRepository(
         }
     }
 
-    suspend fun leaderboard(period: LeaderboardPeriod): HackatimeResult<LeaderboardBoard> {
-        val key = apiKeyStore.read() ?: return HackatimeResult.Failure(HackatimeError.Unauthorized)
-        val client = HackatimeClient(key, http)
+    private val lbCache = mutableMapOf<LeaderboardPeriod, LeaderboardBoard>()
+    private val lbCacheLock = Any()
 
+    // every time a Map is read in a suspend function, it needs to be
+    // in a synchronized block because if multiple threads access it at once,
+    // there might be a problem. it is important to use the same lock every time
+
+    suspend fun leaderboard(
+        period: LeaderboardPeriod,
+        force: Boolean = false,
+    ): HackatimeResult<LeaderboardBoard> {
+
+        // skip reading the cached data if forced
+        if (!force) {
+            val cached = synchronized(lbCacheLock) { lbCache[period] }
+            if (cached != null) {
+                return HackatimeResult.Success(cached)
+            }
+        }
+
+        val client = HackatimeClient(null, http)
         val result =
             when (period) {
                 LeaderboardPeriod.Daily -> client.dailyLeaderboard()
@@ -59,7 +76,11 @@ class CertamenRepository(
             }
 
         return when (result) {
-            is HackatimeResult.Success -> HackatimeResult.Success(result.value.toDomain(period))
+            is HackatimeResult.Success -> {
+                val b = result.value.toDomain(period)
+                synchronized(lbCacheLock) { lbCache[period] = b }
+                HackatimeResult.Success(b)
+            }
             is HackatimeResult.Failure -> result
         }
     }
