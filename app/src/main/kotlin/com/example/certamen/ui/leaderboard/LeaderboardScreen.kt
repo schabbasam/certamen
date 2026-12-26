@@ -1,20 +1,29 @@
 package com.example.certamen.ui.leaderboard
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.ToggleButton
+import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.certamen.AppContainer
 import com.example.certamen.hackatime.domain.model.LeaderboardPeriod
 import com.example.certamen.ui.theme.Dimens
-import com.example.certamen.ui.theme.title
+import com.example.certamen.ui.theme.label
 
 @Composable
 fun LeaderboardScreen(
@@ -54,10 +63,40 @@ fun LeaderboardContent(
 ) {
     Column(modifier.fillMaxSize()) {
         Column(Modifier.padding(horizontal = Dimens.l)) {
-            Text(
-                "Header",
-                style = MaterialTheme.typography.title,
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement =
+                    Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+            ) {
+                val periods = LeaderboardPeriod.entries
+                LeaderboardPeriod.entries.forEachIndexed { index, period ->
+                    ToggleButton(
+                        checked = state.period == period,
+                        onCheckedChange = { onSelectPeriod(period) },
+                        shapes =
+                            // in this case there are only two elements, but lets do it like this
+                            when (index) {
+                                0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+                                periods.lastIndex ->
+                                    ButtonGroupDefaults.connectedTrailingButtonShapes()
+                                else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+                            },
+                        colors =
+                            ToggleButtonDefaults.colors(
+                                containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                checkedContainerColor = MaterialTheme.colorScheme.primary,
+                                checkedContentColor = MaterialTheme.colorScheme.onPrimary,
+                            ),
+                        modifier = Modifier.weight(1f).semantics { role = Role.RadioButton },
+                    ) {
+                        Text(
+                            period.label,
+                            style = MaterialTheme.typography.label,
+                        )
+                    }
+                }
+            }
         }
         Column(
             Modifier.weight(1f) // stretch to fill everything
