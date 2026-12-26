@@ -28,6 +28,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import com.example.certamen.AppContainer
 import com.example.certamen.hackatime.domain.model.UserInfo
 import com.example.certamen.navigation.PersonKey
+import com.example.certamen.ui.leaderboard.LeaderboardScreen
 import com.example.certamen.ui.profile.ProfileScreen
 import com.example.certamen.ui.theme.body
 import com.example.certamen.ui.theme.label
@@ -67,16 +68,11 @@ fun HomeScreen(
     ) { inner ->
         when (selectedTab) {
             HomeTab.Board ->
-                Box(
-                    Modifier.fillMaxSize().padding(inner),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        "boards will be added later",
-                        style = MaterialTheme.typography.body,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
+                LeaderboardScreen(
+                    container = container,
+                    meId = profile.id,
+                    modifier = Modifier.fillMaxSize().padding(inner),
+                )
             HomeTab.Friends -> {
                 Column(
                     Modifier.fillMaxSize().padding(inner),

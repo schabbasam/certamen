@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -13,6 +14,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.certamen.AppContainer
 import com.example.certamen.hackatime.domain.model.LeaderboardPeriod
 import com.example.certamen.ui.theme.Dimens
+import com.example.certamen.ui.theme.title
 
 @Composable
 fun LeaderboardScreen(
@@ -51,14 +53,17 @@ fun LeaderboardContent(
     onRetry: () -> Unit,
 ) {
     Column(modifier.fillMaxSize()) {
-        Column(modifier.padding(horizontal = Dimens.l)) {
-            Text("Header")
+        Column(Modifier.padding(horizontal = Dimens.l)) {
+            Text(
+                "Header",
+                style = MaterialTheme.typography.title,
+            )
         }
         Column(
-            modifier.weight(1f) // stretch to fill everything
+            Modifier.weight(1f) // stretch to fill everything
         ) {
             LazyColumn {
-                items(count = 20) { number ->
+                items(count = 80) { number ->
                     Text("element number $number")
                 }
             }
