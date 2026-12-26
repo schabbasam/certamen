@@ -17,6 +17,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.ButtonGroupDefaults
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -77,7 +79,7 @@ fun LeaderboardContent(
     onSelectPeriod: (LeaderboardPeriod) -> Unit,
     onRefresh: () -> Unit,
     onQueryChange: (String) -> Unit,
-    onToggleFriendsNotice: () -> Unit,
+    onToggleFriendsOnly: () -> Unit,
     onOpenCountryNotice: () -> Unit,
     onDismissCountryNotice: () -> Unit,
     onRetry: () -> Unit,
@@ -193,6 +195,21 @@ fun LeaderboardContent(
                     } else {
                         null
                     },
+            )
+            // friends only filter
+            FilterChip(
+                selected = state.friendsOnly,
+                onClick = onToggleFriendsOnly,
+                label = { Text("Friends only", style = MaterialTheme.typography.label) },
+                colors =
+                    FilterChipDefaults.filterChipColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                        labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        // icon color can be configured here too
+                        selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                        selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                    ),
+                // there is also a border styling option
             )
         }
         Column(
