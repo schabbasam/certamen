@@ -56,6 +56,9 @@ import com.example.certamen.ui.theme.Dimens
 import com.example.certamen.ui.theme.body
 import com.example.certamen.ui.theme.button
 import com.example.certamen.ui.theme.label
+import com.example.certamen.ui.theme.rank
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 import kotlinx.coroutines.flow.distinctUntilChanged
 
 @Composable
@@ -129,18 +132,28 @@ fun LeaderboardContent(
                     ) {
                         Text(
                             period.label,
-                            style = MaterialTheme.typography.label,
+                            style = MaterialTheme.typography.button,
                         )
                     }
                 }
             }
             // info line
-            val info =
-                if (state.lastUpdated != null) {
-                    "${state.dateRange}, ${state.totalCount} people, last updated ${state.lastUpdated}"
-                } else {
-                    "${state.dateRange}, ${state.totalCount} people"
+            val info = buildList {
+                if (state.dateRange.isNotBlank()) add(state.dateRange)
+                if (state.totalCount > 0) add("${state.totalCount} people")
+
+                // automatically skips if null with .let
+                state.lastUpdated?.let {
+                    add(
+                        "updated " +
+                            DateTimeFormatter.ofPattern("HH:mm")
+                                .withZone(ZoneId.systemDefault())
+                                .format(it)
+                    )
                 }
+            }
+                .joinToString(" · ")
+
             Text(
                 info,
                 style = MaterialTheme.typography.label,
@@ -164,7 +177,7 @@ fun LeaderboardContent(
                 ) {
                     val myEntryText =
                         if (state.myEntry != null) {
-                            "You · ${state.myEntry.rank} · ${formatDuration(state.myEntry.totalSeconds)}"
+                            "You are rank ${state.myEntry.rank} with ${formatDuration(state.myEntry.totalSeconds)}."
                         } else {
                             "You are not on this board yet."
                         }
