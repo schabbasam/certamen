@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.clearText
@@ -173,21 +172,26 @@ fun LeaderboardContent(
                 placeholder = { Text("Search people") },
                 lineLimits = TextFieldLineLimits.SingleLine,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
+                onKeyboardAction = { focusManager.clearFocus() },
                 leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                // trailingIcon needs a () -> Unit?, meaning null or a lambda in {}
                 trailingIcon =
                     if (fieldState.text.isNotEmpty()) {
-                        IconButton(
-                            onClick = {
-                                fieldState.clearText()
-                                onQueryChange("")
+                        {
+                            IconButton(
+                                onClick = {
+                                    fieldState.clearText()
+                                    onQueryChange("")
+                                }
+                            ) {
+                                Icon(
+                                    Icons.Default.Clear,
+                                    contentDescription = "clear search",
+                                )
                             }
-                        ) {
-                            Icon(
-                                Icons.Default.Clear,
-                                contentDescription = "clear search",
-                            )
                         }
+                    } else {
+                        null
                     },
             )
         }
