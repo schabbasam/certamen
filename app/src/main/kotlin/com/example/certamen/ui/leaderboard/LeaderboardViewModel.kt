@@ -95,6 +95,23 @@ class LeaderboardViewModel(
             )
         }
 
-        load(period, force = true)
+        load(period, true)
+    }
+
+    fun refresh() {
+        _uiState.update { current ->
+            current.copy(
+                isRefreshing = true,
+                errorMessage = null,
+            )
+        }
+        load(uiState.value.period, true)
+    }
+
+    fun setQuery(text: String) {
+        _uiState.update { current ->
+            current.copy(query = text)
+        }
+        applyFilter()
     }
 }
