@@ -63,6 +63,7 @@ fun LeaderboardContent(
 ) {
     Column(modifier.fillMaxSize()) {
         Column(Modifier.padding(horizontal = Dimens.l)) {
+            // period selector buttons
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement =
@@ -97,6 +98,18 @@ fun LeaderboardContent(
                     }
                 }
             }
+            // info line
+            val info =
+                if (state.lastUpdated != null) {
+                    "${state.dateRange}, ${state.totalCount} people, last updated ${state.lastUpdated}"
+                } else {
+                    "${state.dateRange}, ${state.totalCount} people"
+                }
+            Text(
+                info,
+                style = MaterialTheme.typography.label,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
         Column(
             Modifier.weight(1f) // stretch to fill everything
