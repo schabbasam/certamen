@@ -1,6 +1,8 @@
 package com.example.certamen.ui.leaderboard
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,6 +16,7 @@ import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
@@ -21,8 +24,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.certamen.AppContainer
+import com.example.certamen.hackatime.domain.formatDuration
 import com.example.certamen.hackatime.domain.model.LeaderboardPeriod
+import com.example.certamen.ui.theme.CertamenShapes
 import com.example.certamen.ui.theme.Dimens
+import com.example.certamen.ui.theme.button
 import com.example.certamen.ui.theme.label
 
 @Composable
@@ -110,6 +116,30 @@ fun LeaderboardContent(
                 style = MaterialTheme.typography.label,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            // my rank strip
+            Box(
+                modifier =
+                    Modifier.fillMaxWidth()
+                        .background(
+                            shape = CertamenShapes.medium,
+                            color = MaterialTheme.colorScheme.primaryContainer,
+                        )
+                        .padding(Dimens.m),
+                contentAlignment = Alignment.Center,
+            ) {
+                val myEntryText =
+                    if (state.myEntry != null) {
+                        "You · ${state.myEntry.rank} · ${formatDuration(state.myEntry.totalSeconds)}"
+                    } else {
+                        "You are not on this board yet."
+                    }
+
+                Text(
+                    myEntryText,
+                    style = MaterialTheme.typography.button,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+            }
         }
         Column(
             Modifier.weight(1f) // stretch to fill everything
