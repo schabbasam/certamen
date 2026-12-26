@@ -36,7 +36,25 @@ class LeaderboardViewModel(
         load(LeaderboardPeriod.Daily, keepContent = false)
     }
 
-    private fun applyFilter() {}
+    private fun applyFilter() {
+        // atomic update, same pattern as in PersonViewModel
+        _state.update { current ->
+            current.copy(
+                entries =
+                    filterBoard(
+                        fullEntries,
+                        current.query,
+                        current.friendsOnly,
+                        current.friendIds,
+                    ),
+                totalCount = fullEntries.size,
+                myEntry =
+                    fullEntries.firstOrNull { e ->
+                        e.user.id.toString() == meId
+                    },
+            )
+        }
+    }
 
     private fun load(period: LeaderboardPeriod, keepContent: Boolean) {}
 }
