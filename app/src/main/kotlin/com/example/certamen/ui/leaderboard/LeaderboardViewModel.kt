@@ -35,7 +35,7 @@ class LeaderboardViewModel(
             }
         }
 
-        load(LeaderboardPeriod.Daily, keepContent = false)
+        load(LeaderboardPeriod.Daily, force = false)
     }
 
     private fun applyFilter() {
@@ -58,27 +58,8 @@ class LeaderboardViewModel(
         }
     }
 
-    private fun load(period: LeaderboardPeriod, keepContent: Boolean) {
+    private fun load(period: LeaderboardPeriod, force: Boolean) {
         loadJob?.cancel()
-        if (!keepContent) {
-            fullEntries = emptyList()
-        }
-
-        _uiState.update { current ->
-            current.copy(
-                period = period,
-                isRefreshing = true,
-                isOffline = false,
-                errorMessage = null,
-                // unfortunately, a whole if block is not possible
-                isLoading = if (!keepContent) true else current.isLoading,
-                entries = if (!keepContent) emptyList() else current.entries,
-                myEntry = if (!keepContent) null else current.myEntry,
-                totalCount = if (!keepContent) 0 else current.totalCount,
-                dateRange = if (!keepContent) "" else current.dateRange,
-                lastUpdated = if (!keepContent) null else current.lastUpdated,
-            )
-        }
 
         loadJob = viewModelScope.launch {
             val cached = container.localStore.cachedBoard(period).first()
@@ -86,5 +67,34 @@ class LeaderboardViewModel(
                 fullEntries = cached.toBoard().entries
             }
         }
+    }
+
+    // public methods
+
+    fun selectPeriod(period: LeaderboardPeriod) {
+        if (period == uiState.value.period) {
+            return
+        }
+
+        loadJob?.cancel()
+        fullEntries = emptyList()
+        _uiState.update { current ->
+            current.copy(
+                // empty every value
+                period = period,
+                entries = emptyList(),
+                myEntry = null,
+                totalCount = 0,
+                errorMessage = null,
+                dateRange = "",
+                lastUpdated = null,
+                isOffline = false,
+                isLoading = true,
+                isRefreshing = false,
+                // the search queries and filters stay untouched
+            )
+        }
+
+        load(period, force = true)
     }
 }
