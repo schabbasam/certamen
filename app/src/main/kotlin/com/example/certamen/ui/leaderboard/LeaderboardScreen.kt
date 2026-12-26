@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -45,6 +46,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -56,10 +58,11 @@ import com.example.certamen.ui.components.Avatar
 import com.example.certamen.ui.components.RankBadge
 import com.example.certamen.ui.theme.CertamenShapes
 import com.example.certamen.ui.theme.Dimens
-import com.example.certamen.ui.theme.body
 import com.example.certamen.ui.theme.button
 import com.example.certamen.ui.theme.label
+import com.example.certamen.ui.theme.name
 import com.example.certamen.ui.theme.rank
+import com.example.certamen.ui.theme.time
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -339,18 +342,18 @@ fun LeaderboardContent(
                         Text(
                             entry.user.username,
                             modifier = Modifier.weight(1f), // always takes the space
-                            style = MaterialTheme.typography.body,
-                            color =
-                                if (isMe) MaterialTheme.colorScheme.onPrimaryContainer
-                                else MaterialTheme.colorScheme.onSurface,
+                            style = MaterialTheme.typography.name,
+                            color = textColor,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
                         // time
                         Text(
                             formatDuration(entry.totalSeconds, compact = false),
-                            style = MaterialTheme.typography.body,
-                            color = textColor,
+                            modifier = Modifier.width(100.dp),
+                            style = MaterialTheme.typography.time,
+                            color = textColor.copy(alpha = 0.85f),
+                            textAlign = TextAlign.End,
                             maxLines = 1,
                         )
                     }
