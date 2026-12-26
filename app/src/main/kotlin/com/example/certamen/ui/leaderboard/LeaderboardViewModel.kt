@@ -3,14 +3,12 @@ package com.example.certamen.ui.leaderboard
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.certamen.AppContainer
-import com.example.certamen.data.toBoard
 import com.example.certamen.hackatime.domain.model.LeaderboardEntry
 import com.example.certamen.hackatime.domain.model.LeaderboardPeriod
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -62,10 +60,7 @@ class LeaderboardViewModel(
         loadJob?.cancel()
 
         loadJob = viewModelScope.launch {
-            val cached = container.localStore.cachedBoard(period).first()
-            if (cached != null) {
-                fullEntries = cached.toBoard().entries
-            }
+            // todo
         }
     }
 
@@ -113,5 +108,24 @@ class LeaderboardViewModel(
             current.copy(query = text)
         }
         applyFilter()
+    }
+
+    fun toggleFriendsOnly() {
+        _uiState.update { current ->
+            current.copy(friendsOnly = !uiState.value.friendsOnly)
+        }
+        applyFilter()
+    }
+
+    fun openCountryNotice() {
+        _uiState.update { current ->
+            current.copy(showCountryNotice = true)
+        }
+    }
+
+    fun dismissCountryNotice() {
+        _uiState.update { current ->
+            current.copy(showCountryNotice = false)
+        }
     }
 }
