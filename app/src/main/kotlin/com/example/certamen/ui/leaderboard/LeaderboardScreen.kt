@@ -1,6 +1,7 @@
 package com.example.certamen.ui.leaderboard
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.clearText
@@ -33,6 +35,7 @@ import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -60,6 +63,7 @@ import com.example.certamen.ui.theme.rank
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.launch
 
 @Composable
 fun LeaderboardScreen(
@@ -97,6 +101,15 @@ fun LeaderboardContent(
     onDismissCountryNotice: () -> Unit,
     onRetry: () -> Unit,
 ) {
+
+    val listState = rememberLazyListState()
+    val coroutineScope = rememberCoroutineScope()
+
+    // instantly reset list when search query changes
+    LaunchedEffect(state.query) {
+        listState.scrollToItem(0)
+    }
+
     Column(modifier.fillMaxSize()) {
         Column(
             Modifier.padding(horizontal = Dimens.l),
@@ -165,6 +178,10 @@ fun LeaderboardContent(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 // my rank strip
+                val myEntryIndex =
+                    state.entries.indexOfFirst {
+                        it.user.id.toString() == meId
+                    }
                 Box(
                     modifier =
                         Modifier.weight(1f) // takes the remaining width
@@ -172,7 +189,13 @@ fun LeaderboardContent(
                                 shape = CertamenShapes.medium,
                                 color = MaterialTheme.colorScheme.primaryContainer,
                             )
-                            .padding(Dimens.m),
+                            .padding(Dimens.m)
+                            // animated scroll to your entry at tap
+                            .clickable(enabled = myEntryIndex >= 0) {
+                                coroutineScope.launch {
+                                    listState.animateScrollToItem(myEntryIndex)
+                                }
+                            },
                     contentAlignment = Alignment.Center,
                 ) {
                     val myEntryText =
@@ -264,7 +287,7 @@ fun LeaderboardContent(
         Column(
             Modifier.weight(1f) // stretch to fill everything
         ) {
-            LazyColumn(modifier = Modifier.weight(1f).fillMaxWidth()) {
+            LazyColumn(modifier = Modifier.weight(1f).fillMaxWidth(), state = listState) {
                 items(
                     items = state.entries,
                     key = { it.user.id },
