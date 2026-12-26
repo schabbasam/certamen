@@ -282,7 +282,7 @@ fun LeaderboardContent(
                             )
                             // time
                             Text(
-                                formatDuration(entry.totalSeconds, compact = true),
+                                formatDuration(entry.totalSeconds, compact = false),
                                 style = MaterialTheme.typography.body,
                                 color =
                                     if (isMe) MaterialTheme.colorScheme.onPrimaryContainer
