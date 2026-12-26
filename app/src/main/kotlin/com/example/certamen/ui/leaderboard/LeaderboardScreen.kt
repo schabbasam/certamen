@@ -23,8 +23,11 @@ import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.ButtonGroupDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
@@ -172,11 +175,31 @@ fun LeaderboardContent(
             }
                 .joinToString(" · ")
 
-            Text(
-                info,
-                style = MaterialTheme.typography.label,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    info,
+                    modifier = Modifier.weight(1f),
+                    style = MaterialTheme.typography.label,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                IconButton(onOpenCountryNotice) {
+                    Icon(
+                        Icons.Default.Info,
+                        contentDescription = "country filter unavailable",
+                    )
+                }
+                IconButton(onClick = onRefresh, enabled = !state.isRefreshing && !state.isLoading) {
+                    if (state.isRefreshing) {
+                        CircularProgressIndicator(
+                            strokeWidth = 2.dp,
+                            modifier = Modifier.size(20.dp),
+                        )
+                    } else {
+                        Icon(Icons.Default.Refresh, contentDescription = "refresh board")
+                    }
+                }
+            }
+
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(Dimens.m),
