@@ -146,28 +146,50 @@ fun LeaderboardContent(
                 style = MaterialTheme.typography.label,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            // my rank strip
-            Box(
-                modifier =
-                    Modifier.fillMaxWidth()
-                        .background(
-                            shape = CertamenShapes.medium,
-                            color = MaterialTheme.colorScheme.primaryContainer,
-                        )
-                        .padding(Dimens.m),
-                contentAlignment = Alignment.Center,
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(Dimens.m),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                val myEntryText =
-                    if (state.myEntry != null) {
-                        "You · ${state.myEntry.rank} · ${formatDuration(state.myEntry.totalSeconds)}"
-                    } else {
-                        "You are not on this board yet."
-                    }
+                // my rank strip
+                Box(
+                    modifier =
+                        Modifier.weight(1f) // takes the remaining width
+                            .background(
+                                shape = CertamenShapes.medium,
+                                color = MaterialTheme.colorScheme.primaryContainer,
+                            )
+                            .padding(Dimens.m),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    val myEntryText =
+                        if (state.myEntry != null) {
+                            "You · ${state.myEntry.rank} · ${formatDuration(state.myEntry.totalSeconds)}"
+                        } else {
+                            "You are not on this board yet."
+                        }
 
-                Text(
-                    myEntryText,
-                    style = MaterialTheme.typography.button,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    Text(
+                        myEntryText,
+                        style = MaterialTheme.typography.button,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    )
+                }
+
+                // friends only filter
+                FilterChip(
+                    selected = state.friendsOnly,
+                    onClick = onToggleFriendsOnly,
+                    label = { Text("Friends only", style = MaterialTheme.typography.label) },
+                    colors =
+                        FilterChipDefaults.filterChipColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                            labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            // icon color can be configured here too
+                            selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                            selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                        ),
+                    // there is also a border styling option
                 )
             }
             // search field
@@ -224,21 +246,6 @@ fun LeaderboardContent(
                         cursorColor = MaterialTheme.colorScheme.primary,
                         // there are lots of other colors, but i have to draw the line somewhere
                     ),
-            )
-            // friends only filter
-            FilterChip(
-                selected = state.friendsOnly,
-                onClick = onToggleFriendsOnly,
-                label = { Text("Friends only", style = MaterialTheme.typography.label) },
-                colors =
-                    FilterChipDefaults.filterChipColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                        labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                        // icon color can be configured here too
-                        selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                        selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                    ),
-                // there is also a border styling option
             )
         }
         Column(
