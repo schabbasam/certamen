@@ -1,5 +1,10 @@
 package com.example.certamen.ui.leaderboard
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -7,6 +12,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.certamen.AppContainer
 import com.example.certamen.hackatime.domain.model.LeaderboardPeriod
+import com.example.certamen.ui.theme.Dimens
 
 @Composable
 fun LeaderboardScreen(
@@ -33,7 +39,7 @@ fun LeaderboardScreen(
 
 @Composable
 fun LeaderboardContent(
-    modifier: Modifier,
+    modifier: Modifier = Modifier,
     state: LeaderboardUiState,
     meId: String,
     onSelectPeriod: (LeaderboardPeriod) -> Unit,
@@ -43,4 +49,19 @@ fun LeaderboardContent(
     onOpenCountryNotice: () -> Unit,
     onDismissCountryNotice: () -> Unit,
     onRetry: () -> Unit,
-) {}
+) {
+    Column(modifier.fillMaxSize()) {
+        Column(modifier.padding(horizontal = Dimens.l)) {
+            Text("Header")
+        }
+        Column(
+            modifier.weight(1f) // stretch to fill everything
+        ) {
+            LazyColumn {
+                items(count = 20) { number ->
+                    Text("element number $number")
+                }
+            }
+        }
+    }
+}
