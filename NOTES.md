@@ -1,7 +1,6 @@
 
 # personal notes
 
-- country doesnt matter, but maybe time zone is a nice addition
 - the square friend button can go, instead:
     - tapping on the whole row entry opens profile
     - in the person profile you can friend someone
