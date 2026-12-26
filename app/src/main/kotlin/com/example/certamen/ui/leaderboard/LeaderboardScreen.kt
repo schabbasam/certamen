@@ -304,14 +304,27 @@ fun LeaderboardContent(
                     contentType = { "board_row" },
                 ) { entry ->
                     val isMe = entry.user.id.toString() == meId
+                    val isFriend = false // todo do the logic later
+
+                    val rowColor =
+                        when {
+                            isMe -> MaterialTheme.colorScheme.primaryContainer
+                            isFriend -> MaterialTheme.colorScheme.secondaryContainer
+                            else -> Color.Transparent
+                        }
+
+                    val textColor =
+                        when {
+                            isMe -> MaterialTheme.colorScheme.onPrimaryContainer
+                            isFriend -> MaterialTheme.colorScheme.onSecondaryContainer
+                            else -> MaterialTheme.colorScheme.onSurface
+                        }
+
                     Row(
                         modifier =
                             Modifier.fillMaxWidth()
                                 .defaultMinSize(minHeight = 64.dp)
-                                .background(
-                                    if (isMe) MaterialTheme.colorScheme.primaryContainer
-                                    else Color.Transparent
-                                )
+                                .background(rowColor)
                                 .padding(horizontal = Dimens.l, vertical = Dimens.s),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(Dimens.m),
@@ -320,32 +333,25 @@ fun LeaderboardContent(
                         Avatar(
                             id = entry.user.id.toString(),
                             imageUrl = entry.user.avatarUrl,
-                            size = 40.dp,
+                            size = 45.dp,
                         )
-                        Column(Modifier.weight(1f)) {
-                            // name
-                            Text(
-                                entry.user.username,
-                                style = MaterialTheme.typography.body,
-                                color =
-                                    if (isMe) MaterialTheme.colorScheme.onPrimaryContainer
-                                    else MaterialTheme.colorScheme.onSurface,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                            // time
-                            Text(
-                                formatDuration(entry.totalSeconds, compact = false),
-                                style = MaterialTheme.typography.body,
-                                color =
-                                    if (isMe) MaterialTheme.colorScheme.onPrimaryContainer
-                                    else MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        // place for friend button (added later)
-                        Box(
-                            Modifier.size(48.dp)
-                                .background(color = MaterialTheme.colorScheme.primary)
+                        // name
+                        Text(
+                            entry.user.username,
+                            modifier = Modifier.weight(1f), // always takes the space
+                            style = MaterialTheme.typography.body,
+                            color =
+                                if (isMe) MaterialTheme.colorScheme.onPrimaryContainer
+                                else MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        // time
+                        Text(
+                            formatDuration(entry.totalSeconds, compact = false),
+                            style = MaterialTheme.typography.body,
+                            color = textColor,
+                            maxLines = 1,
                         )
                     }
                 }

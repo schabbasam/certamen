@@ -2,5 +2,8 @@
 # personal notes
 
 - country doesnt matter, but maybe time zone is a nice addition
-- the me strip is ugly (not the same height, text is ungood), it should fit better, share a row with friends only toggle and tapping on it should scroll to your entry if possible
-- when the search query changes, the list should scroll to the top because thats what makes the most sense
+- the square friend button can go, instead:
+    - tapping on the whole row entry opens profile
+    - in the person profile you can friend someone
+    - friends should be highlighted just like your own entry, but slightly different
+    - the name should be bigger, the time pinned to the right (but all of them with equal distance, you know)
