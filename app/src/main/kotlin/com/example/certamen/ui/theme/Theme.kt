@@ -30,6 +30,15 @@ private val DarkColorScheme =
         outline = DarkColors.outline,
         error = DarkColors.danger,
         onError = DarkColors.onError,
+        
+        // these values overwritten to to the navigation thing
+        surfaceContainerLow = DarkColors.surfaceRaised,
+        surfaceContainer = DarkColors.surfaceRaised,
+        surfaceContainerHigh = DarkColors.surfaceRaised,
+        surfaceContainerHighest = DarkColors.surfaceVariant,
+        secondaryContainer = DarkColors.primaryContainer,
+        onSecondaryContainer = DarkColors.onPrimaryContainer,
+        outlineVariant = DarkColors.outline,
     )
 
 private val LightColorScheme =
@@ -47,6 +56,15 @@ private val LightColorScheme =
         outline = LightColors.outline,
         error = LightColors.danger,
         onError = LightColors.onError,
+        
+        // these values overwritten to to the navigation thing
+        surfaceContainerLow = LightColors.surfaceRaised,
+        surfaceContainer = LightColors.surfaceRaised,
+        surfaceContainerHigh = LightColors.surfaceRaised,
+        surfaceContainerHighest = LightColors.surfaceVariant,
+        secondaryContainer = LightColors.primaryContainer,
+        onSecondaryContainer = LightColors.onPrimaryContainer,
+        outlineVariant = LightColors.outline,
     )
 
 @Composable
