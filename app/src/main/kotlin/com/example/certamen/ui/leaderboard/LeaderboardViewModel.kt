@@ -19,8 +19,8 @@ class LeaderboardViewModel(
     private val meId: String,
 ) : ViewModel() {
 
-    private val _state = MutableStateFlow(LeaderboardUiState())
-    val state: StateFlow<LeaderboardUiState> = _state.asStateFlow()
+    private val _uiState = MutableStateFlow(LeaderboardUiState())
+    val uiState: StateFlow<LeaderboardUiState> = _uiState.asStateFlow()
 
     private var fullEntries: List<LeaderboardEntry> = emptyList()
     private var loadJob: Job? = null // coroutine job
@@ -28,7 +28,7 @@ class LeaderboardViewModel(
     init {
         viewModelScope.launch {
             container.localStore.friends.collect { list ->
-                _state.update {
+                _uiState.update {
                     it.copy(friendIds = list.map { f -> f.id }.toSet())
                 }
                 applyFilter()
@@ -40,7 +40,7 @@ class LeaderboardViewModel(
 
     private fun applyFilter() {
         // atomic update, same pattern as in PersonViewModel
-        _state.update { current ->
+        _uiState.update { current ->
             current.copy(
                 entries =
                     filterBoard(
@@ -64,7 +64,7 @@ class LeaderboardViewModel(
             fullEntries = emptyList()
         }
 
-        _state.update { current ->
+        _uiState.update { current ->
             current.copy(
                 period = period,
                 isRefreshing = true,
@@ -85,7 +85,6 @@ class LeaderboardViewModel(
             if (cached != null) {
                 fullEntries = cached.toBoard().entries
             }
-            _state
         }
     }
 }
