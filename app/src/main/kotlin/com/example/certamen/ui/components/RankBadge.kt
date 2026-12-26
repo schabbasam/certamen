@@ -7,7 +7,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.example.certamen.ui.theme.button
 
 @Composable
 fun RankBadge(
@@ -16,7 +15,7 @@ fun RankBadge(
 ) {
     Text(
         "${rank}.",
-        style = MaterialTheme.typography.button,
+        style = MaterialTheme.typography.rank,
         textAlign = TextAlign.Center,
         maxLines = 1,
         modifier = modifier.width(40.dp),

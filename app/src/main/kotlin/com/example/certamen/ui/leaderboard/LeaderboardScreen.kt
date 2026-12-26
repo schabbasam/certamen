@@ -5,10 +5,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.clearText
@@ -33,18 +36,24 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.certamen.AppContainer
 import com.example.certamen.hackatime.domain.formatDuration
 import com.example.certamen.hackatime.domain.model.LeaderboardPeriod
+import com.example.certamen.ui.components.Avatar
+import com.example.certamen.ui.components.RankBadge
 import com.example.certamen.ui.theme.CertamenShapes
 import com.example.certamen.ui.theme.Dimens
+import com.example.certamen.ui.theme.body
 import com.example.certamen.ui.theme.button
 import com.example.certamen.ui.theme.label
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -235,9 +244,57 @@ fun LeaderboardContent(
         Column(
             Modifier.weight(1f) // stretch to fill everything
         ) {
-            LazyColumn {
-                items(count = 80) { number ->
-                    Text("element number $number")
+            LazyColumn(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                items(
+                    items = state.entries,
+                    key = { it.user.id },
+                    contentType = { "board_row" },
+                ) { entry ->
+                    val isMe = entry.user.id.toString() == meId
+                    Row(
+                        modifier =
+                            Modifier.fillMaxWidth()
+                                .defaultMinSize(minHeight = 64.dp)
+                                .background(
+                                    if (isMe) MaterialTheme.colorScheme.primaryContainer
+                                    else Color.Transparent
+                                )
+                                .padding(horizontal = Dimens.l, vertical = Dimens.s),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(Dimens.m),
+                    ) {
+                        RankBadge(rank = entry.rank)
+                        Avatar(
+                            id = entry.user.id.toString(),
+                            imageUrl = entry.user.avatarUrl,
+                            size = 40.dp,
+                        )
+                        Column(Modifier.weight(1f)) {
+                            // name
+                            Text(
+                                entry.user.username,
+                                style = MaterialTheme.typography.body,
+                                color =
+                                    if (isMe) MaterialTheme.colorScheme.onPrimaryContainer
+                                    else MaterialTheme.colorScheme.onSurface,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            // time
+                            Text(
+                                formatDuration(entry.totalSeconds, compact = true),
+                                style = MaterialTheme.typography.body,
+                                color =
+                                    if (isMe) MaterialTheme.colorScheme.onPrimaryContainer
+                                    else MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        // place for friend button (added later)
+                        Box(
+                            Modifier.size(48.dp)
+                                .background(color = MaterialTheme.colorScheme.primary)
+                        )
+                    }
                 }
             }
         }
