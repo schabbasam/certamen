@@ -9,18 +9,33 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.ButtonGroupDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.ImeAction
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.certamen.AppContainer
@@ -30,6 +45,7 @@ import com.example.certamen.ui.theme.CertamenShapes
 import com.example.certamen.ui.theme.Dimens
 import com.example.certamen.ui.theme.button
 import com.example.certamen.ui.theme.label
+import kotlinx.coroutines.flow.distinctUntilChanged
 
 @Composable
 fun LeaderboardScreen(
@@ -140,6 +156,40 @@ fun LeaderboardContent(
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
             }
+            // search field
+            val fieldState = rememberTextFieldState(initialText = state.query)
+            // starts a coroutine
+            LaunchedEffect(fieldState) {
+                // stream that emits the current text whenever it changes
+                snapshotFlow { fieldState.text.toString() }
+                    // filter out conscutive dupes and launch callback every time
+                    .distinctUntilChanged()
+                    .collect { onQueryChange(it) }
+            }
+            val focusManager = LocalFocusManager.current
+            OutlinedTextField(
+                state = fieldState,
+                modifier = Modifier.fillMaxWidth(),
+                placeholder = { Text("Search people") },
+                lineLimits = TextFieldLineLimits.SingleLine,
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
+                leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                trailingIcon =
+                    if (fieldState.text.isNotEmpty()) {
+                        IconButton(
+                            onClick = {
+                                fieldState.clearText()
+                                onQueryChange("")
+                            }
+                        ) {
+                            Icon(
+                                Icons.Default.Clear,
+                                contentDescription = "clear search",
+                            )
+                        }
+                    },
+            )
         }
         Column(
             Modifier.weight(1f) // stretch to fill everything
