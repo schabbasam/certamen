@@ -193,6 +193,16 @@ fun LeaderboardContent(
                             // animated scroll to your entry at tap
                             .clickable(enabled = myEntryIndex >= 0) {
                                 coroutineScope.launch {
+                                    // first teleports to the entry 5 on the path before yours
+                                    // then animates the thing
+                                    val preScrollIndex =
+                                        if (listState.firstVisibleItemIndex > myEntryIndex) {
+                                            (myEntryIndex + 4).coerceAtMost(state.entries.lastIndex)
+                                        } else {
+                                            (myEntryIndex - 4).coerceAtLeast(0)
+                                        }
+
+                                    listState.scrollToItem(preScrollIndex)
                                     listState.animateScrollToItem(myEntryIndex)
                                 }
                             },
