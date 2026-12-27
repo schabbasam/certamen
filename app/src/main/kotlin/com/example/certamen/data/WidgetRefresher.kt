@@ -54,12 +54,16 @@ class WidgetRefresher(
                     return WidgetRefreshOutcome.Failure(summaries.error.toBackgroundMessage())
             }
 
+        // top 10 project names across the entire 8 weeks
         val knownProjects = projectsTotal(filled).take(10).map { it.name }
 
+        // freshly fetched data
         val todayTotalResult = repository.todayTotal()
         val leaderboardResult = repository.leaderboard(LeaderboardPeriod.Daily, force = true)
 
+        // only the days from monday to today (this week)
         val weekDays = filled.filter { !it.date.isBefore(weekStart) }
+        // project totals for current week
         val weekProjects =
             projectsTotal(weekDays).map {
                 WidgetProject(
@@ -68,7 +72,10 @@ class WidgetRefresher(
                 )
             }
 
+        // locate today's entry in filled if present
         val todayDay = filled.firstOrNull { it.date == today }
+
+        // per project data for today only
         val todayProjects =
             todayDay?.projects.orEmpty().map {
                 WidgetProject(
@@ -83,6 +90,7 @@ class WidgetRefresher(
                 is HackatimeResult.Failure -> todayDay?.totalSeconds ?: 0
             }
 
+        // replace any existing entry of today with todayTotal
         val finalDays =
             filled
                 .filterNot { it.date == today }
@@ -94,6 +102,7 @@ class WidgetRefresher(
                 )
                 .sortedBy { it.date }
 
+        // note: A to B = Pair(A, B)
         val (rank, boardDate) =
             when (leaderboardResult) {
                 is HackatimeResult.Success -> {
@@ -116,5 +125,10 @@ class WidgetRefresher(
                 knownProjects = knownProjects,
                 weekProjects = weekProjects,
             )
+
+        localStore.saveWidgetSnapshot(snapshot)
+        refreshWidget()
+
+        WidgetRefreshOutcome.Refreshed(finalDays.size, rank)
     }
 }
