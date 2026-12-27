@@ -462,14 +462,14 @@ fun LeaderboardContent(
                         val rowColor =
                             when {
                                 isMe -> MaterialTheme.colorScheme.primaryContainer
-                                isFriend -> MaterialTheme.colorScheme.secondaryContainer
+                                isFriend -> MaterialTheme.colorScheme.surfaceVariant
                                 else -> Color.Transparent
                             }
 
                         val textColor =
                             when {
                                 isMe -> MaterialTheme.colorScheme.onPrimaryContainer
-                                isFriend -> MaterialTheme.colorScheme.onSecondaryContainer
+                                isFriend -> MaterialTheme.colorScheme.onSurfaceVariant
                                 else -> MaterialTheme.colorScheme.onSurface
                             }
 
