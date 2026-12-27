@@ -11,5 +11,6 @@ data class PersonKey(
     val userId: Long,
     val displayName: String,
     val avatarUrl: String? = null,
-    val sourceRank: Int?,
+    val sourceRank: Int? = null,
+    val sourcePeriodLabel: String? = null,
 ) : NavKey

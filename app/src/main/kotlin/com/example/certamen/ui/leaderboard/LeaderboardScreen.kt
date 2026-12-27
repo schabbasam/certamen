@@ -62,6 +62,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.certamen.AppContainer
 import com.example.certamen.hackatime.domain.formatDuration
 import com.example.certamen.hackatime.domain.model.LeaderboardPeriod
+import com.example.certamen.navigation.PersonKey
 import com.example.certamen.ui.components.Avatar
 import com.example.certamen.ui.components.RankBadge
 import com.example.certamen.ui.theme.CertamenShapes
@@ -80,6 +81,7 @@ import kotlinx.coroutines.launch
 fun LeaderboardScreen(
     container: AppContainer,
     meId: String,
+    onOpenScreen: (PersonKey) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val vm: LeaderboardViewModel = viewModel { LeaderboardViewModel(container, meId) }
@@ -364,7 +366,7 @@ fun LeaderboardContent(
                     contentType = { "board_row" },
                 ) { entry ->
                     val isMe = entry.user.id.toString() == meId
-                    val isFriend = false // todo do the logic later
+                    val isFriend = entry.user.id in state.friendIds
 
                     val rowColor =
                         when {
@@ -385,6 +387,17 @@ fun LeaderboardContent(
                             Modifier.fillMaxWidth()
                                 .defaultMinSize(minHeight = 64.dp)
                                 .background(rowColor)
+                                .clickable(onClickLabel = "open person", role = Role.Button) {
+                                    onOpenPerson(
+                                        PersonKey(
+                                            userId = entry.user.id,
+                                            displayName = entry.user.username,
+                                            avatarUrl = entry.user.avatarUrl,
+                                            sourceRank = entry.rank,
+                                            sourcePeriodLabel = state.period.label,
+                                        )
+                                    )
+                                }
                                 .padding(horizontal = Dimens.l, vertical = Dimens.s),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(Dimens.m),

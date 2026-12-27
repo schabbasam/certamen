@@ -71,6 +71,7 @@ fun HomeScreen(
                 LeaderboardScreen(
                     container = container,
                     meId = profile.id,
+                    onOpenPerson = onOpenPerson,
                     modifier = Modifier.fillMaxSize().padding(inner),
                 )
             HomeTab.Friends -> {
