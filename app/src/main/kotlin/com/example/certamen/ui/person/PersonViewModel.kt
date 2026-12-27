@@ -2,6 +2,7 @@ package com.example.certamen.ui.person
 
 import androidx.lifecycle.ViewModel
 import com.example.certamen.AppContainer
+import com.example.certamen.data.Friend
 import com.example.certamen.hackatime.domain.api.HackatimeError
 import com.example.certamen.hackatime.domain.api.HackatimeResult
 import com.example.certamen.navigation.PersonKey
@@ -43,7 +44,7 @@ class PersonViewModel(
                 is HackatimeResult.Success ->
                     _uiState.update {
                         it.copy(
-                            stats = value,
+                            stats = result.value,
                             isLoading = false,
                             isRefreshing = false,
                             errorMessage = null,
@@ -67,21 +68,39 @@ class PersonViewModel(
                 // there are only these two types
                 403 -> "This person has turned off public stats."
                 404 -> "This person could not be found."
+                else -> error.toMessage()
             }
         } else {
             error.toMessage()
         }
 
     fun retry() {
+        _uiState.update {
+            it.copy(
+                isLoading = it.stats == null,
+                isRefreshing = it.stats != null,
+                errorMessage = null,
+            )
+        }
+        load()
+    }
+
+    fun toggleFriend() {
+        // can't make yourself a friend
+        if (isYou) {
+            return
+        }
         viewModelScope.launch {
-            _uiState.update {
-                if (stats == null) {
-                    isLoading = true
-                } else {
-                    isRefreshing = true
-                }
-                errorMessage = null
-                load()
+            if (_uiState.value.isFriend) {
+                container.localStore.removeFriend(personKey.userId)
+            } else {
+                container.localStore.addFriend(
+                    Friend(
+                        id = personKey.userId,
+                        displayName = personKey.displayName,
+                        avatarUrl = personKey.avatarUrl,
+                    ),
+                )
             }
         }
     }
