@@ -119,4 +119,21 @@ fun PersonContent(
             }
         }
     }
+
+    if (state.isLoading && state.stats == null) {
+        Column(
+            modifier = Modifier.fillMaxSize(),
+            verticalArrangement = Arrangement.spacedBy(Dimens.m, Alignment.CenterVertically),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            CircularProgressIndicator(
+                Modifier.size(40.dp),
+            )
+            Text(
+                "Loading stats...",
+                style = MaterialTheme.typography.body,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
 }
