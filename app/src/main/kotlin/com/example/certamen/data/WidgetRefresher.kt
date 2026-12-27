@@ -4,10 +4,13 @@ import android.content.Context
 import com.example.certamen.hackatime.domain.api.HackatimeResult
 import com.example.certamen.hackatime.domain.model.LeaderboardPeriod
 import com.example.certamen.hackatime.domain.model.fillDays
+import com.example.certamen.hackatime.domain.model.projectTotals
 import com.example.certamen.widget.updateAllWidgets
 import java.time.LocalDate
 import java.time.ZoneId
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 class WidgetRefresher(
     private val context: Context,
@@ -55,7 +58,7 @@ class WidgetRefresher(
             }
 
         // top 10 project names across the entire 8 weeks
-        val knownProjects = projectsTotal(filled).take(10).map { it.name }
+        val knownProjects = projectTotals(filled).take(10).map { it.name }
 
         // freshly fetched data
         val todayTotalResult = repository.todayTotal()
@@ -65,7 +68,7 @@ class WidgetRefresher(
         val weekDays = filled.filter { !it.date.isBefore(weekStart) }
         // project totals for current week
         val weekProjects =
-            projectsTotal(weekDays).map {
+            projectTotals(weekDays).map {
                 WidgetProject(
                     name = it.name,
                     seconds = it.seconds,
@@ -94,9 +97,15 @@ class WidgetRefresher(
         val finalDays =
             filled
                 .filterNot { it.date == today }
+                .map {
+                    WidgetDay(
+                        date = it.date.toString(),
+                        totalSeconds = it.totalSeconds,
+                    )
+                }
                 .plus(
                     WidgetDay(
-                        date = today,
+                        date = today.toString(),
                         totalSeconds = todayTotal,
                     ),
                 )
@@ -127,7 +136,7 @@ class WidgetRefresher(
             )
 
         localStore.saveWidgetSnapshot(snapshot)
-        refreshWidget()
+        refreshWidgets()
 
         WidgetRefreshOutcome.Refreshed(finalDays.size, rank)
     }
