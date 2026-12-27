@@ -66,6 +66,7 @@ import com.example.certamen.hackatime.domain.model.LeaderboardPeriod
 import com.example.certamen.navigation.PersonKey
 import com.example.certamen.ui.components.Avatar
 import com.example.certamen.ui.components.RankBadge
+import com.example.certamen.ui.components.StateMessage
 import com.example.certamen.ui.theme.CertamenShapes
 import com.example.certamen.ui.theme.CertamenTheme
 import com.example.certamen.ui.theme.Dimens
@@ -128,6 +129,17 @@ fun LeaderboardContent(
         listState.scrollToItem(0)
     }
 
+    // for the search field
+    val fieldState = rememberTextFieldState(initialText = state.query)
+    // starts a coroutine
+    LaunchedEffect(fieldState) {
+        // stream that emits the current text whenever it changes
+        snapshotFlow { fieldState.text.toString() }
+            // filter out conscutive dupes and launch callback every time
+            .distinctUntilChanged()
+            .collect { onQueryChange(it) }
+    }
+
     Column(modifier.fillMaxSize()) {
         Column(
             Modifier.padding(horizontal = Dimens.l),
@@ -179,7 +191,7 @@ fun LeaderboardContent(
                         "updated " +
                             DateTimeFormatter.ofPattern("HH:mm")
                                 .withZone(ZoneId.systemDefault())
-                                .format(it)
+                                .format(it),
                     )
                 }
             }
@@ -226,7 +238,7 @@ fun LeaderboardContent(
                     text = {
                         Text(
                             "Hackatime API's public leaderboard does not give country data," +
-                                " so the app cannot filter by country. I tried."
+                                " so the app cannot filter by country. I tried.",
                         )
                     },
                     confirmButton = {
@@ -301,15 +313,6 @@ fun LeaderboardContent(
                 )
             }
             // search field
-            val fieldState = rememberTextFieldState(initialText = state.query)
-            // starts a coroutine
-            LaunchedEffect(fieldState) {
-                // stream that emits the current text whenever it changes
-                snapshotFlow { fieldState.text.toString() }
-                    // filter out conscutive dupes and launch callback every time
-                    .distinctUntilChanged()
-                    .collect { onQueryChange(it) }
-            }
             val focusManager = LocalFocusManager.current
             OutlinedTextField(
                 state = fieldState,
@@ -328,7 +331,7 @@ fun LeaderboardContent(
                                 onClick = {
                                     fieldState.clearText()
                                     onQueryChange("")
-                                }
+                                },
                             ) {
                                 Icon(
                                     Icons.Default.Clear,
@@ -362,7 +365,7 @@ fun LeaderboardContent(
             )
         }
         Column(
-            Modifier.weight(1f) // stretch to fill everything
+            Modifier.weight(1f), // stretch to fill everything
         ) {
             // loading indicator
             if (state.isRefreshing && state.entries.isNotEmpty()) {
@@ -397,7 +400,6 @@ fun LeaderboardContent(
                 )
             }
 
-            // the actual list
             if (state.isLoading && state.entries.isEmpty()) {
                 Column(
                     verticalArrangement = Arrangement.spacedBy(Dimens.m),
@@ -410,74 +412,106 @@ fun LeaderboardContent(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-            }
-            LazyColumn(modifier = Modifier.weight(1f).fillMaxWidth(), state = listState) {
-                items(
-                    items = state.entries,
-                    key = { it.user.id },
-                    contentType = { "board_row" },
-                ) { entry ->
-                    val isMe = entry.user.id.toString() == meId
-                    val isFriend = entry.user.id in state.friendIds
+            } else if (state.errorMessage != null && state.entries.isEmpty()) {
+                StateMessage(
+                    "Could not load board",
+                    state.errorMessage,
+                    actionLabel = "Retry",
+                    onAction = onRetry,
+                )
+            } else if (state.entries.isEmpty() && state.query.isNotBlank()) {
+                StateMessage(
+                    "No matches",
+                    "No one matches \"${state.query.trim()}\".",
+                    actionLabel = "Clear search",
+                    onAction = {
+                        fieldState.clearText()
+                        onQueryChange("")
+                    },
+                )
+            } else if (state.entries.isEmpty() && state.friendsOnly) {
+                StateMessage(
+                    "No friends on this board",
+                    "Open a person from the board and add them as a friend.",
+                    actionLabel = "Show all people",
+                    onAction = onToggleFriendsOnly,
+                )
+            } else if (state.entries.isEmpty()) {
+                StateMessage(
+                    "No one on this board yet",
+                    "Somehow there is nobody here. Maybe this board hasn't been published yet.",
+                    actionLabel = "Refresh",
+                    onAction = onRefresh,
+                )
+            } else {
+                LazyColumn(modifier = Modifier.weight(1f).fillMaxWidth(), state = listState) {
+                    items(
+                        items = state.entries,
+                        key = { it.user.id },
+                        contentType = { "board_row" },
+                    ) { entry ->
+                        val isMe = entry.user.id.toString() == meId
+                        val isFriend = entry.user.id in state.friendIds
 
-                    val rowColor =
-                        when {
-                            isMe -> MaterialTheme.colorScheme.primaryContainer
-                            isFriend -> MaterialTheme.colorScheme.secondaryContainer
-                            else -> Color.Transparent
-                        }
+                        val rowColor =
+                            when {
+                                isMe -> MaterialTheme.colorScheme.primaryContainer
+                                isFriend -> MaterialTheme.colorScheme.secondaryContainer
+                                else -> Color.Transparent
+                            }
 
-                    val textColor =
-                        when {
-                            isMe -> MaterialTheme.colorScheme.onPrimaryContainer
-                            isFriend -> MaterialTheme.colorScheme.onSecondaryContainer
-                            else -> MaterialTheme.colorScheme.onSurface
-                        }
+                        val textColor =
+                            when {
+                                isMe -> MaterialTheme.colorScheme.onPrimaryContainer
+                                isFriend -> MaterialTheme.colorScheme.onSecondaryContainer
+                                else -> MaterialTheme.colorScheme.onSurface
+                            }
 
-                    Row(
-                        modifier =
-                            Modifier.fillMaxWidth()
-                                .defaultMinSize(minHeight = 64.dp)
-                                .background(rowColor)
-                                .clickable(onClickLabel = "open person", role = Role.Button) {
-                                    onOpenPerson(
-                                        PersonKey(
-                                            userId = entry.user.id,
-                                            displayName = entry.user.username,
-                                            avatarUrl = entry.user.avatarUrl,
-                                            sourceRank = entry.rank,
-                                            sourcePeriodLabel = state.period.label,
+                        Row(
+                            modifier =
+                                Modifier.fillMaxWidth()
+                                    .defaultMinSize(minHeight = 64.dp)
+                                    .background(rowColor)
+                                    .clickable(onClickLabel = "open person", role = Role.Button) {
+                                        onOpenPerson(
+                                            PersonKey(
+                                                userId = entry.user.id,
+                                                displayName = entry.user.username,
+                                                avatarUrl = entry.user.avatarUrl,
+                                                sourceRank = entry.rank,
+                                                sourcePeriodLabel = state.period.label,
+                                            ),
                                         )
-                                    )
-                                }
-                                .padding(horizontal = Dimens.l, vertical = Dimens.s),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(Dimens.m),
-                    ) {
-                        RankBadge(rank = entry.rank)
-                        Avatar(
-                            id = entry.user.id.toString(),
-                            imageUrl = entry.user.avatarUrl,
-                            size = 45.dp,
-                        )
-                        // name
-                        Text(
-                            entry.user.username,
-                            modifier = Modifier.weight(1f), // always takes the space
-                            style = MaterialTheme.typography.name,
-                            color = textColor,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                        // time
-                        Text(
-                            formatDuration(entry.totalSeconds, compact = false),
-                            modifier = Modifier.width(100.dp),
-                            style = MaterialTheme.typography.time,
-                            color = textColor.copy(alpha = 0.85f),
-                            textAlign = TextAlign.End,
-                            maxLines = 1,
-                        )
+                                    }
+                                    .padding(horizontal = Dimens.l, vertical = Dimens.s),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(Dimens.m),
+                        ) {
+                            RankBadge(rank = entry.rank)
+                            Avatar(
+                                id = entry.user.id.toString(),
+                                imageUrl = entry.user.avatarUrl,
+                                size = 45.dp,
+                            )
+                            // name
+                            Text(
+                                entry.user.username,
+                                modifier = Modifier.weight(1f), // always takes the space
+                                style = MaterialTheme.typography.name,
+                                color = textColor,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            // time
+                            Text(
+                                formatDuration(entry.totalSeconds, compact = false),
+                                modifier = Modifier.width(100.dp),
+                                style = MaterialTheme.typography.time,
+                                color = textColor.copy(alpha = 0.85f),
+                                textAlign = TextAlign.End,
+                                maxLines = 1,
+                            )
+                        }
                     }
                 }
             }
