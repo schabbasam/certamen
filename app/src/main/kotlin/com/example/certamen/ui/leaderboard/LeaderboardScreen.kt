@@ -67,7 +67,9 @@ import com.example.certamen.navigation.PersonKey
 import com.example.certamen.ui.components.Avatar
 import com.example.certamen.ui.components.RankBadge
 import com.example.certamen.ui.theme.CertamenShapes
+import com.example.certamen.ui.theme.CertamenTheme
 import com.example.certamen.ui.theme.Dimens
+import com.example.certamen.ui.theme.body
 import com.example.certamen.ui.theme.button
 import com.example.certamen.ui.theme.label
 import com.example.certamen.ui.theme.name
@@ -385,6 +387,30 @@ fun LeaderboardContent(
                 }
             }
 
+            // offline banner
+            if (state.isOffline && state.entries.isNotEmpty()) {
+                Text(
+                    "Offline, showing saved board.",
+                    modifier = Modifier.padding(horizontal = Dimens.l, vertical = Dimens.s),
+                    style = MaterialTheme.typography.label,
+                    color = CertamenTheme.colors.warning,
+                )
+            }
+
+            // the actual list
+            if (state.isLoading && state.entries.isEmpty()) {
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(Dimens.m),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    CircularProgressIndicator(modifier = Modifier.size(64.dp))
+                    Text(
+                        "Loading board...",
+                        style = MaterialTheme.typography.body,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
             LazyColumn(modifier = Modifier.weight(1f).fillMaxWidth(), state = listState) {
                 items(
                     items = state.entries,
