@@ -6,6 +6,7 @@ import com.example.certamen.AppContainer
 import com.example.certamen.hackatime.domain.api.HackatimeResult
 import com.example.certamen.hackatime.domain.model.UserInfo
 import com.example.certamen.ui.toMessage
+import java.time.Instant
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -21,6 +22,43 @@ class ProfileViewModel(
 
     init {
         loadToday()
+
+        // widget snapshot
+        viewModelScope.launch {
+            localStore.widgetSnapshot.collect { snapshot ->
+                _uiState.update {
+                    if (snapshot != null) {
+                        it.copy(
+                            updatedAt = Instant.ofEpochMilli(snapshot.updatedAtEpochMillis),
+                            dayCount = snapshot.days.size,
+                            rank = snapshot.rank,
+                            knownProjects = snapshot.knownProjects,
+                        )
+                    } else {
+                        it.copy(
+                            updatedAt = null,
+                            dayCount = 0,
+                            rank = null,
+                            knownProjects = emptyList(),
+                        )
+                    }
+                }
+            }
+        }
+
+        // selected projects
+        viewModelScope.launch {
+            localStore.selectedProjects.collect { selected ->
+                _uiState.update { it.copy(selectedProjects = selected) }
+            }
+        }
+
+        // widget style
+        viewModelScope.launch {
+            localStore.widgetStyle.collect { style ->
+                _uiState.update { it.copy(style = style) }
+            }
+        }
     }
 
     private fun loadToday() {
