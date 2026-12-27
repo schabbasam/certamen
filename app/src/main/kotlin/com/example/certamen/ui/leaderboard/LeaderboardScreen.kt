@@ -81,7 +81,7 @@ import kotlinx.coroutines.launch
 fun LeaderboardScreen(
     container: AppContainer,
     meId: String,
-    onOpenScreen: (PersonKey) -> Unit,
+    onOpenPerson: (PersonKey) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val vm: LeaderboardViewModel = viewModel { LeaderboardViewModel(container, meId) }
@@ -98,6 +98,7 @@ fun LeaderboardScreen(
         vm::openCountryNotice,
         vm::dismissCountryNotice,
         vm::refresh,
+        onOpenPerson,
     )
 }
 
@@ -113,6 +114,7 @@ fun LeaderboardContent(
     onOpenCountryNotice: () -> Unit,
     onDismissCountryNotice: () -> Unit,
     onRetry: () -> Unit,
+    onOpenPerson: (PersonKey) -> Unit,
 ) {
 
     val listState = rememberLazyListState()
