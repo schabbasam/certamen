@@ -61,5 +61,28 @@ class PersonViewModel(
         }
     }
 
-    fun writeErrorMessage(error: HackatimeError) {}
+    fun writeErrorMessage(error: HackatimeError): String =
+        if (error is HackatimeError.Http) {
+            when (error.code) {
+                // there are only these two types
+                403 -> "This person has turned off public stats."
+                404 -> "This person could not be found."
+            }
+        } else {
+            error.toMessage()
+        }
+
+    fun retry() {
+        viewModelScope.launch {
+            _uiState.update {
+                if (stats == null) {
+                    isLoading = true
+                } else {
+                    isRefreshing = true
+                }
+                errorMessage = null
+                load()
+            }
+        }
+    }
 }
