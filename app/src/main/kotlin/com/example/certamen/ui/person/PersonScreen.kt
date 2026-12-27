@@ -2,12 +2,22 @@ package com.example.certamen.ui.person
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.unit.dp
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.runtime.getValue
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.ButtonKt.FilledTonalButton
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -19,6 +29,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.certamen.AppContainer
 import com.example.certamen.hackatime.domain.formatDuration
@@ -27,6 +38,9 @@ import com.example.certamen.ui.components.Avatar
 import com.example.certamen.ui.components.MetricCard
 import com.example.certamen.ui.components.StateMessage
 import com.example.certamen.ui.theme.Dimens
+import com.example.certamen.ui.theme.PillShape
+import com.example.certamen.ui.theme.body
+import com.example.certamen.ui.theme.label
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -86,7 +100,7 @@ fun PersonContent(
     ) {
         Avatar(
             id = state.person.userId.toString(),
-            avatarUrl = state.person.avatarUrl,
+            imageUrl = state.person.avatarUrl,
             size = 72.dp,
         )
 
@@ -115,7 +129,7 @@ fun PersonContent(
             )
         } else {
             FilledTonalButton(
-                onclick = onToggleFriend,
+                onClick = onToggleFriend,
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
                 Text(if (state.isFriend) "Remove friend" else "Add friend")
@@ -158,12 +172,12 @@ fun PersonContent(
             MetricCard(
                 modifier = Modifier.weight(1f),
                 label = "Last 24 hours",
-                value = formatDuration(stats.last24hSeconds),
+                value = formatDuration(state.stats.last24hSeconds),
             )
             MetricCard(
                 modifier = Modifier.weight(1f),
                 label = "Last 7 days",
-                value = formatDuration(stats.last7dSeconds),
+                value = formatDuration(state.stats.last7dSeconds),
             )
         }
     }
