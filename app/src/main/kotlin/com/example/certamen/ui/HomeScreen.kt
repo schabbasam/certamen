@@ -1,8 +1,6 @@
 package com.example.certamen.ui
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -16,7 +14,6 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -28,6 +25,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import com.example.certamen.AppContainer
 import com.example.certamen.hackatime.domain.model.UserInfo
 import com.example.certamen.navigation.PersonKey
+import com.example.certamen.ui.friends.FriendsScreen
 import com.example.certamen.ui.leaderboard.LeaderboardScreen
 import com.example.certamen.ui.profile.ProfileScreen
 import com.example.certamen.ui.theme.body
@@ -64,7 +62,7 @@ fun HomeScreen(
                     )
                 }
             }
-        }
+        },
     ) { inner ->
         when (selectedTab) {
             HomeTab.Board ->
@@ -74,36 +72,13 @@ fun HomeScreen(
                     onOpenPerson = onOpenPerson,
                     modifier = Modifier.fillMaxSize().padding(inner),
                 )
-            HomeTab.Friends -> {
-                Column(
-                    Modifier.fillMaxSize().padding(inner),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center,
-                ) {
-                    Text(
-                        "placeholder",
-                        style = MaterialTheme.typography.body,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    TextButton(
-                        onClick = {
-                            onOpenPerson(
-                                PersonKey(
-                                    userId = 1L,
-                                    displayName = "Test Person",
-                                    sourceRank = 3,
-                                )
-                            )
-                        }
-                    ) {
-                        Text(
-                            "Open test person",
-                            style = MaterialTheme.typography.label,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                    }
-                }
-            }
+            HomeTab.Friends ->
+                FriendsScreen(
+                    container = container,
+                    onOpenBoard = { selectedTab = HomeTab.Board },
+                    onOpenPerson = onOpenPerson,
+                    modifier = Modifier.fillMaxSize().padding(inner),
+                )
             HomeTab.Stats -> {
                 Box(
                     Modifier.fillMaxSize().padding(inner),

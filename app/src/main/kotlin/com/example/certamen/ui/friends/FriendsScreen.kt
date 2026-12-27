@@ -1,6 +1,8 @@
 package com.example.certamen.ui.friends
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -31,12 +33,14 @@ import com.example.certamen.ui.components.CertamenCard
 import com.example.certamen.ui.components.StateMessage
 import com.example.certamen.ui.theme.Dimens
 import com.example.certamen.ui.theme.body
+import com.example.certamen.ui.theme.name
 
 @Composable
 fun FriendsScreen(
     container: AppContainer,
     onOpenBoard: () -> Unit,
     modifier: Modifier = Modifier,
+    onOpenPerson: (PersonKey) -> Unit,
 ) {
     val vm: FriendsViewModel = viewModel { FriendsViewModel(container) }
     val state by vm.uiState.collectAsStateWithLifecycle()
@@ -48,6 +52,7 @@ fun FriendsScreen(
         vm::requestRemove,
         vm::cancelRemove,
         vm::confirmRemove,
+        onOpenPerson,
     )
 }
 
@@ -59,6 +64,7 @@ fun FriendsContent(
     onRequestRemove: (Friend) -> Unit,
     onCancelRemove: () -> Unit,
     onConfirmRemove: () -> Unit,
+    onOpenPerson: (PersonKey) -> Unit,
 ) {
 
     // confirmation dialog
@@ -67,7 +73,7 @@ fun FriendsContent(
             onDismissRequest = onCancelRemove,
             title = { Text("Remove friend?") },
             text = { Text("Do you want to remove ${friend.displayName} from your friends list?") },
-            confirmButton = { TextButton(onclick = onConfirmRemove) { Text("Remove") } },
+            confirmButton = { TextButton(onClick = onConfirmRemove) { Text("Remove") } },
             dismissButton = { TextButton(onClick = onCancelRemove) { Text("Cancel") } },
         )
     }
@@ -88,13 +94,17 @@ fun FriendsContent(
             )
         }
     } else if (state.friends.isEmpty()) {
-        StateMessage(
-            "No friends yet",
-            "Add people from the leaderboard.",
-            actionLabel = "Open Board",
-            onAction = onOpenBoard,
-            modifier = modifier.fillMaxSize(),
-        )
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center,
+        ) {
+            StateMessage(
+                "No friends yet",
+                "Add people from the leaderboard.",
+                actionLabel = "Open Board",
+                onAction = onOpenBoard,
+            )
+        }
     } else {
         LazyColumn(
             contentPadding = PaddingValues(Dimens.l),
@@ -111,7 +121,7 @@ fun FriendsContent(
                     Row(
                         modifier =
                             Modifier.fillMaxWidth().clickable(
-                                onclickLabel = "open person",
+                                onClickLabel = "open person",
                                 role = Role.Button,
                             ) {
                                 onOpenPerson(
