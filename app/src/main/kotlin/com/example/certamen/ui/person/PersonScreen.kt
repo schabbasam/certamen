@@ -1,21 +1,19 @@
 package com.example.certamen.ui.person
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.ui.unit.dp
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.runtime.getValue
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -26,9 +24,11 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.certamen.AppContainer
@@ -135,50 +135,50 @@ fun PersonContent(
                 Text(if (state.isFriend) "Remove friend" else "Add friend")
             }
         }
-    }
 
-    if (state.isLoading && state.stats == null) {
-        Column(
-            modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(Dimens.m, Alignment.CenterVertically),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            CircularProgressIndicator(
-                Modifier.size(40.dp),
-            )
-            Text(
-                "Loading stats...",
-                style = MaterialTheme.typography.body,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-    } else if (state.errorMessage != null && state.stats == null) {
-        Box(
-            modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center,
-        ) {
-            StateMessage(
-                "Could not load stats",
-                state.errorMessage,
-                actionLabel = "Retry",
-                onAction = onRetry,
-            )
-        }
-    } else if (state.stats != null) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(Dimens.m),
-        ) {
-            MetricCard(
-                modifier = Modifier.weight(1f),
-                label = "Last 24 hours",
-                value = formatDuration(state.stats.last24hSeconds),
-            )
-            MetricCard(
-                modifier = Modifier.weight(1f),
-                label = "Last 7 days",
-                value = formatDuration(state.stats.last7dSeconds),
-            )
+        if (state.isLoading && state.stats == null) {
+            Column(
+                modifier = Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.spacedBy(Dimens.m, Alignment.CenterVertically),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                CircularProgressIndicator(
+                    Modifier.size(40.dp),
+                )
+                Text(
+                    "Loading stats...",
+                    style = MaterialTheme.typography.body,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        } else if (state.errorMessage != null && state.stats == null) {
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center,
+            ) {
+                StateMessage(
+                    "Could not load stats",
+                    state.errorMessage,
+                    actionLabel = "Retry",
+                    onAction = onRetry,
+                )
+            }
+        } else if (state.stats != null) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(Dimens.m),
+            ) {
+                MetricCard(
+                    modifier = Modifier.weight(1f),
+                    label = "Last 24 hours",
+                    value = formatDuration(state.stats.last24hSeconds),
+                )
+                MetricCard(
+                    modifier = Modifier.weight(1f),
+                    label = "Last 7 days",
+                    value = formatDuration(state.stats.last7dSeconds),
+                )
+            }
         }
     }
 }
