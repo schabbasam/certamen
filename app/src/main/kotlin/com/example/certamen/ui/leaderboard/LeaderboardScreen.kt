@@ -26,6 +26,7 @@ import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
@@ -36,6 +37,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.runtime.Composable
@@ -54,6 +56,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.certamen.AppContainer
@@ -175,20 +178,28 @@ fun LeaderboardContent(
             }
                 .joinToString(" · ")
 
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(Dimens.s),
+                modifier = Modifier.fillMaxWidth().padding(start = Dimens.s),
+            ) {
                 Text(
                     info,
                     modifier = Modifier.weight(1f),
-                    style = MaterialTheme.typography.label,
+                    style = MaterialTheme.typography.label.copy(fontSize = 14.sp),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                IconButton(onOpenCountryNotice) {
+                IconButton(onOpenCountryNotice, modifier = Modifier.size(32.dp)) {
                     Icon(
                         Icons.Default.Info,
                         contentDescription = "country filter unavailable",
                     )
                 }
-                IconButton(onClick = onRefresh, enabled = !state.isRefreshing && !state.isLoading) {
+                IconButton(
+                    onClick = onRefresh,
+                    enabled = !state.isRefreshing && !state.isLoading,
+                    modifier = Modifier.size(32.dp),
+                ) {
                     if (state.isRefreshing) {
                         CircularProgressIndicator(
                             strokeWidth = 2.dp,
@@ -199,6 +210,22 @@ fun LeaderboardContent(
                     }
                 }
             }
+
+            // information popup
+            if (state.showCountryNotice)
+                AlertDialog(
+                    onDismissRequest = onDismissCountryNotice,
+                    title = { Text("Country filter") },
+                    text = {
+                        Text(
+                            "Hackatime API's public leaderboard does not give country data," +
+                                " so the app cannot filter by country. I tried."
+                        )
+                    },
+                    confirmButton = {
+                        TextButton(onClick = onDismissCountryNotice) { Text("OK") }
+                    },
+                )
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
