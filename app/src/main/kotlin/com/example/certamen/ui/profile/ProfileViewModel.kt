@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.certamen.AppContainer
 import com.example.certamen.data.WidgetRefreshOutcome
+import com.example.certamen.data.WidgetStyle
 import com.example.certamen.hackatime.domain.api.HackatimeResult
 import com.example.certamen.hackatime.domain.model.UserInfo
 import com.example.certamen.ui.toMessage
@@ -114,6 +115,13 @@ class ProfileViewModel(
             val next = if (name in latest) latest - name else latest + name
 
             localStore.setSelectedProjects(next)
+            container.widgetRefresher.refreshWidgets()
+        }
+    }
+
+    fun setWidgetStyle(style: WidgetStyle) {
+        viewModelScope.launch {
+            localStore.setWidgetStyle(style)
             container.widgetRefresher.refreshWidgets()
         }
     }
