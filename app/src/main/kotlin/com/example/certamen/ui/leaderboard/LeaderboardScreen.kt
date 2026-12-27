@@ -33,6 +33,7 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -361,6 +362,29 @@ fun LeaderboardContent(
         Column(
             Modifier.weight(1f) // stretch to fill everything
         ) {
+            // loading indicator
+            if (state.isRefreshing && state.entries.isNotEmpty()) {
+                LinearProgressIndicator(Modifier.fillMaxWidth())
+            }
+
+            // error banner
+            if (state.errorMessage != null && state.entries.isNotEmpty()) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.padding(horizontal = Dimens.l),
+                ) {
+                    Text(
+                        state.errorMessage,
+                        modifier = Modifier.weight(1f),
+                        style = MaterialTheme.typography.label,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                    TextButton(onClick = onRetry) {
+                        Text("Retry")
+                    }
+                }
+            }
+
             LazyColumn(modifier = Modifier.weight(1f).fillMaxWidth(), state = listState) {
                 items(
                     items = state.entries,
