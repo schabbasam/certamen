@@ -93,6 +93,8 @@ fun CachedBoard.toBoard(): LeaderboardBoard =
             },
     )
 
+// ---- friend ----
+
 @Serializable
 data class Friend(
     val id: Long,
@@ -108,3 +110,45 @@ fun addFriend(current: List<Friend>, friend: Friend): List<Friend> {
 }
 
 fun removeFriend(current: List<Friend>, id: Long): List<Friend> = current.filterNot { it.id == id }
+
+// ---- widgets ----
+
+@Serializable
+data class WidgetDay(
+    val date: String,
+    val totalSeconds: Long,
+)
+
+@Serializable
+data class WidgetProject(
+    val name: String,
+    val seconds: Long,
+)
+
+@Serializable
+data class WidgetSnapshot(
+    val updatedAtEpochMillis: Long,
+    val endDate: String,
+    val days: List<WidgetDay>,
+    val rank: Int? = null,
+    val boardDate: String? = null,
+    val todayTotalSeconds: Long = 0L,
+    val todayProjects: List<WidgetProject> = emptyList(),
+    val knownProjects: List<String> = emptyList(),
+)
+
+// this is the return type, just like HackatimeResult
+sealed interface WidgetRefreshOutcome {
+
+    // returned on success
+    data class Refreshed(
+        val dayCount: Int,
+        val rank: Int?,
+    ) : WidgetRefreshOutcome
+
+    data object NoKey : WidgetRefreshOutcome
+
+    data class Failure(
+        val message: String,
+    ) : WidgetRefreshOutcome
+}
