@@ -4,6 +4,7 @@ import android.content.Context
 import com.example.certamen.data.ApiKeyStore
 import com.example.certamen.data.CertamenRepository
 import com.example.certamen.data.LocalStore
+import com.example.certamen.data.WidgetRefresher
 import com.example.certamen.hackatime.domain.api.configureHackatime
 import io.ktor.client.*
 import io.ktor.client.engine.okhttp.OkHttp
@@ -16,4 +17,7 @@ class AppContainer(context: Context) {
     val apiKeyStore: ApiKeyStore by lazy { ApiKeyStore(appContext) }
     val localStore: LocalStore by lazy { LocalStore(appContext) }
     val repository: CertamenRepository by lazy { CertamenRepository(httpClient, apiKeyStore) }
+    val widgetRefresher: WidgetRefresher by lazy {
+        WidgetRefresher(appContext, repository, localStore, apiKeyStore)
+    }
 }
