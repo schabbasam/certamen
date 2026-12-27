@@ -112,4 +112,30 @@ class LocalStore(context: Context) {
             prefs.remove(WidgetSnapshotKey)
         }
     }
+
+    val widgetStyle: Flow<WidgetStyle> =
+        appContext.settingsDataStore.data
+            .map { prefs ->
+                val raw = prefs[WidgetStyleKey]
+                // the default style is expressive
+                WidgetStyle.entries.firstOrNull { it.name == raw } ?: WidgetStyle.Expressive
+            }
+            .distinctUntilChanged()
+
+    val selectedProjects: Flow<List<String>> =
+        appContext.settingsDataStore.data
+            .map { prefs ->
+                val raw = prefs[WidgetProjectsKey]
+                raw?.let {
+                    runCatching { HJ.decodeFromString<List<String>>(it) }.getOrNull()
+                } ?: emptyList()
+            }
+            .distinctUntilChanged()
+
+    suspend fun setSelectedProjects(names: List<String>) {
+        appContext.settingsDataStore.edit { prefs ->
+            // reminder: both are a List<String>
+            prefs[WidgetProjectsKey] = HJ.encodeToString(names)
+        }
+    }
 }
