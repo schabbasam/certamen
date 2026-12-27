@@ -3,6 +3,7 @@ package com.example.certamen.ui.profile
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.certamen.AppContainer
+import com.example.certamen.data.WidgetRefreshOutcome
 import com.example.certamen.hackatime.domain.api.HackatimeResult
 import com.example.certamen.hackatime.domain.model.UserInfo
 import com.example.certamen.ui.toMessage
@@ -81,4 +82,28 @@ class ProfileViewModel(
 
     // this is just for visibility
     fun retryToday() = loadToday()
+
+    fun refreshWidgets() {
+        // block double taps
+        if (_uiState.value.isRefreshing) return
+
+        _uiState.update { it.copy(isRefreshing = true, message = null) }
+
+        viewModelScope.launch {
+            try {
+                val outcome = container.widgetRefresher.refreshNow()
+                val m =
+                    when (outcome) {
+                        is WidgetRefreshOutcome.Refreshed -> "Widgets updated"
+                        is WidgetRefreshOutcome.NoKey -> "Sign in again to refresh widgets."
+                        is WidgetRefreshOutcome.Failure -> outcome.message
+                    }
+                _uiState.update { it.copy(message = m) }
+            } finally {
+                // using a try...finally block so the isRefreshing never gets stuck
+                // on true somehow, because then the function would never start
+                _uiState.update { it.copy(isRefreshing = false) }
+            }
+        }
+    }
 }
