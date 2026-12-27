@@ -1,6 +1,9 @@
 package com.example.certamen.data
 
 import android.content.Context
+import com.example.certamen.hackatime.domain.api.HackatimeResult
+import com.example.certamen.hackatime.domain.model.LeaderboardPeriod
+import com.example.certamen.hackatime.domain.model.fillDays
 import com.example.certamen.widget.updateAllWidgets
 import java.time.LocalDate
 import java.time.ZoneId
@@ -29,6 +32,8 @@ class WidgetRefresher(
             localStore.profile.first()
                 ?: return WidgetRefreshOutcome.Failure("Your profile is not saved yet.")
 
+        val previous = localStore.widgetSnapshot.first()
+
         // parse time zone, fallback is system default
         val zone = runCatching {
             ZoneId.of(profile.timezone)
@@ -37,7 +42,79 @@ class WidgetRefresher(
 
         val today = LocalDate.now(zone)
 
-        val weekStart = today.minusDays(today.dayOfWeek.value % 7L)
-        val start = weekStart.minusWeeks(7)
+        // week starts at monday
+        val weekStart = today.minusDays((today.dayOfWeek.value - 1).toLong())
+        // go back 7 weeks (widget will show 8 weeks)
+        val gridStart = weekStart.minusWeeks(7)
+
+        val filled =
+            when (val summaries = repository.summaries(gridStart, today)) {
+                is HackatimeResult.Success -> fillDays(summaries.days, gridStart, today)
+                is HackatimeResult.Failure ->
+                    return WidgetRefreshOutcome.Failure(summaries.error.toBackgroundMessage())
+            }
+
+        val knownProjects = projectsTotal(filled).take(10).map { it.name }
+
+        val todayTotalResult = repository.todayTotal()
+        val leaderboardResult = repository.leaderboard(LeaderboardPeriod.Daily, force = true)
+
+        val weekDays = filled.filter { !it.date.isBefore(weekStart) }
+        val weekProjects =
+            projectsTotal(weekDays).map {
+                WidgetProject(
+                    name = it.name,
+                    seconds = it.seconds,
+                )
+            }
+
+        val todayDay = filled.firstOrNull { it.date == today }
+        val todayProjects =
+            todayDay?.projects.orEmpty().map {
+                WidgetProject(
+                    name = it.name,
+                    seconds = it.seconds,
+                )
+            }
+
+        val todayTotal =
+            when (todayTotalResult) {
+                is HackatimeResult.Success -> todayTotalResult.value
+                is HackatimeResult.Failure -> todayDay?.totalSeconds ?: 0
+            }
+
+        val finalDays =
+            filled
+                .filterNot { it.date == today }
+                .plus(
+                    WidgetDay(
+                        date = today,
+                        totalSeconds = todayTotal,
+                    ),
+                )
+                .sortedBy { it.date }
+
+        val (rank, boardDate) =
+            when (leaderboardResult) {
+                is HackatimeResult.Success -> {
+                    val board = leaderboardResult.value
+                    val entry = board.entries.firstOrNull { it.user.id.toString() == profile.id }
+                    entry?.rank to board.startDate.toString()
+                }
+                is HackatimeResult.Failure -> previous?.rank to previous?.boardDate
+            }
+
+        val snapshot =
+            WidgetSnapshot(
+                updatedAtEpochMillis = System.currentTimeMillis(),
+                endDate = today.toString(),
+                days = finalDays,
+                rank = rank,
+                boardDate = boardDate,
+                todayTotalSeconds = todayTotal,
+                todayProjects = todayProjects,
+                knownProjects = knownProjects,
+                weekProjects = weekProjects,
+            )
     }
 }

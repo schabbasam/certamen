@@ -135,6 +135,7 @@ data class WidgetSnapshot(
     val todayTotalSeconds: Long = 0L,
     val todayProjects: List<WidgetProject> = emptyList(),
     val knownProjects: List<String> = emptyList(),
+    val weekProjects: List<WidgetProject> = emptyList(),
 )
 
 // this is the return type, just like HackatimeResult
