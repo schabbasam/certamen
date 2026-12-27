@@ -1,0 +1,65 @@
+package com.example.certamen.ui.person
+
+import androidx.lifecycle.ViewModel
+import com.example.certamen.AppContainer
+import com.example.certamen.hackatime.domain.api.HackatimeError
+import com.example.certamen.hackatime.domain.api.HackatimeResult
+import com.example.certamen.navigation.PersonKey
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+class PersonViewModel(
+    private val container: AppContainer,
+    private val personKey: PersonKey,
+    meId: String,
+) : ViewModel() {
+
+    val isYou = personKey.userId.toString() == meId
+
+    private val _uiState =
+        MutableStateFlow(
+            PersonUiState(person = personKey, isYou = isYou),
+        )
+    val uiState: StateFlow<PersonUiState> = _uiState.asStateFlow()
+
+    init {
+        // this coroutine keeps the isFriend attribute always updated
+        viewModelScope.launch {
+            container.localStore.friends.collect { list ->
+                _uiState.update {
+                    it.copy(isFriend = list.any { it.id == personKey.userId })
+                }
+            }
+        }
+        load()
+    }
+
+    fun load() {
+        viewModelScope.launch {
+            when (val result = container.repository.personStats(personKey.userId)) {
+                is HackatimeResult.Success ->
+                    _uiState.update {
+                        it.copy(
+                            stats = value,
+                            isLoading = false,
+                            isRefreshing = false,
+                            errorMessage = null,
+                        )
+                    }
+                is HackatimeResult.Failure ->
+                    _uiState.update {
+                        it.copy(
+                            isLoading = false,
+                            isRefreshing = false,
+                            errorMessage = writeErrorMessage(result.error),
+                        )
+                    }
+            }
+        }
+    }
+
+    fun writeErrorMessage(error: HackatimeError) {}
+}
