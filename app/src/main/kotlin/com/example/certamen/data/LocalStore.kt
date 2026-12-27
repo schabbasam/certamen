@@ -52,6 +52,7 @@ class LocalStore(context: Context) {
         }
     }
 
+    // ---- friends ----
     private val FriendsKey = stringPreferencesKey("friends_json")
 
     private fun decodeFriends(raw: String?): List<Friend> =
@@ -81,4 +82,22 @@ class LocalStore(context: Context) {
             prefs[FriendsKey] = HJ.encodeToString(next)
         }
     }
+
+    // ---- widgets ----
+
+    // keys
+    val WidgetSnapshotKey = stringPreferencesKey("widget_snapshot")
+    val WidgetStyleKey = stringPreferencesKey("widget_style")
+    val WidgetProjectsKey = stringPreferencesKey("widget_projects")
+
+    val widgetSnapshot: Flow<WidgetSnapshot?> =
+        appContext.settingsDataStore.data
+            .map { prefs ->
+                val raw = prefs[WidgetSnapshotKey] ?: return@map null
+                runCatching {
+                    HJ.decodeFromString<WidgetSnapshot>(raw)
+                }
+                    .getOrNull()
+            }
+            .distinctUntilChanged()
 }
