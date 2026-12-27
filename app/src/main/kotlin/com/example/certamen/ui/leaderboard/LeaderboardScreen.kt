@@ -402,7 +402,9 @@ fun LeaderboardContent(
 
             if (state.isLoading && state.entries.isEmpty()) {
                 Column(
-                    verticalArrangement = Arrangement.spacedBy(Dimens.m),
+                    modifier = Modifier.fillMaxSize(),
+                    verticalArrangement =
+                        Arrangement.spacedBy(Dimens.m, Alignment.CenterVertically),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     CircularProgressIndicator(modifier = Modifier.size(64.dp))
@@ -418,6 +420,7 @@ fun LeaderboardContent(
                     state.errorMessage,
                     actionLabel = "Retry",
                     onAction = onRetry,
+                    modifier = Modifier.fillMaxSize(),
                 )
             } else if (state.entries.isEmpty() && state.query.isNotBlank()) {
                 StateMessage(
@@ -428,6 +431,7 @@ fun LeaderboardContent(
                         fieldState.clearText()
                         onQueryChange("")
                     },
+                    modifier = Modifier.fillMaxSize(),
                 )
             } else if (state.entries.isEmpty() && state.friendsOnly) {
                 StateMessage(
@@ -435,6 +439,7 @@ fun LeaderboardContent(
                     "Open a person from the board and add them as a friend.",
                     actionLabel = "Show all people",
                     onAction = onToggleFriendsOnly,
+                    modifier = Modifier.fillMaxSize(),
                 )
             } else if (state.entries.isEmpty()) {
                 StateMessage(
@@ -442,6 +447,7 @@ fun LeaderboardContent(
                     "Somehow there is nobody here. Maybe this board hasn't been published yet.",
                     actionLabel = "Refresh",
                     onAction = onRefresh,
+                    modifier = Modifier.fillMaxSize(),
                 )
             } else {
                 LazyColumn(modifier = Modifier.weight(1f).fillMaxWidth(), state = listState) {
