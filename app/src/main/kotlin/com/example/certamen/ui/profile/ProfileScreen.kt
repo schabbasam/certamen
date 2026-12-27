@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.certamen.AppContainer
+import com.example.certamen.data.WidgetStyle
 import com.example.certamen.hackatime.domain.formatDuration
 import com.example.certamen.hackatime.domain.model.UserInfo
 import com.example.certamen.ui.components.Avatar
@@ -42,6 +43,9 @@ fun ProfileScreen(
     profile: UserInfo,
     container: AppContainer,
     onSignOut: () -> Unit,
+    onRefreshWidgets: () -> Unit,
+    onToggleProject: (String) -> Unit,
+    onSetWidgetStyle: (WidgetStyle) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val vm: ProfileViewModel = viewModel { ProfileViewModel(container, profile) }
@@ -52,6 +56,9 @@ fun ProfileScreen(
         state = state,
         onRetryToday = vm::retryToday,
         onSignOut = onSignOut,
+        onRefreshWidgets = onRefreshWidgets,
+        onToggleProject = onToggleProject,
+        onSetWidgetStyle = onSetWidgetStyle,
     )
 }
 
@@ -61,6 +68,9 @@ fun ProfileContent(
     state: ProfileUiState,
     onRetryToday: () -> Unit,
     onSignOut: () -> Unit,
+    onRefreshWidgets: () -> Unit,
+    onToggleProject: (String) -> Unit,
+    onSetWidgetStyle: (WidgetStyle) -> Unit,
 ) {
     var showDialog by rememberSaveable { mutableStateOf(false) }
 
@@ -136,6 +146,36 @@ fun ProfileContent(
             )
         }
 
+        CertamenCard {
+            Text(
+                "Widgets",
+                style = MaterialTheme.typography.section,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            val statusText =
+                if (state.widgets.updatedAt == null) "No widget data yet."
+                else
+                    buildList {
+                        add(
+                            "updated " +
+                                DateTimeFormatter.ofPattern("HH:mm")
+                                    .withZone(ZoneId.systemDefault())
+                                    .format(state.widgets.updatedAt),
+                        )
+                        add("${state.widget.dayCount} days")
+                        if (state.widgets.rank == null) {
+                            add("unranked")
+                        } else {
+                            add("rank ${state.widgets.rank}")
+                        }
+                    }
+            Text(
+                statusText,
+                style = MaterialTheme.typography.label,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+
         // sign out button
         OutlinedButton(
             onClick = { showDialog = true },
@@ -151,7 +191,7 @@ fun ProfileContent(
                 text = {
                     Text(
                         "This removes your API key, cached profile, and local data from this device. " +
-                            "Friends are cleared too."
+                            "Friends are cleared too.",
                     )
                 },
                 confirmButton = {
@@ -159,7 +199,7 @@ fun ProfileContent(
                         onClick = {
                             showDialog = false
                             onSignOut()
-                        }
+                        },
                     ) {
                         Text(
                             "Sign out",
@@ -171,7 +211,7 @@ fun ProfileContent(
                     TextButton(
                         onClick = {
                             showDialog = false
-                        }
+                        },
                     ) {
                         Text("Cancel")
                     }
