@@ -100,4 +100,16 @@ class LocalStore(context: Context) {
                     .getOrNull()
             }
             .distinctUntilChanged()
+
+    suspend fun saveWidgetSnapshot(snapshot: WidgetSnapshot) {
+        appContext.settingsDataStore.edit { prefs ->
+            prefs[WidgetSnapshotKey] = HJ.encodeToString(snapshot)
+        }
+    }
+
+    suspend fun clearWidgetSnapshot() {
+        appContext.settingsDataStore.edit { prefs ->
+            prefs.remove(WidgetSnapshotKey)
+        }
+    }
 }
