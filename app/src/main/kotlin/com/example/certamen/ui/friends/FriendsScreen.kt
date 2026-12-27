@@ -2,17 +2,26 @@ package com.example.certamen.ui.friends
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingKt.PaddingValues
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material.MaterialTheme
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.certamen.AppContainer
+import com.example.certamen.data.Friend
+import com.example.certamen.ui.components.Avatar
 import com.example.certamen.ui.components.StateMessage
 import com.example.certamen.ui.theme.Dimens
 import com.example.certamen.ui.theme.body
@@ -41,13 +50,13 @@ fun FriendsContent(
     modifier: Modifier,
     state: FriendsUiState,
     onOpenBoard: () -> Unit,
-    onRequestRemove: () -> Unit,
+    onRequestRemove: (Friend) -> Unit,
     onCancelRemove: () -> Unit,
     onConfirmRemove: () -> Unit,
 ) {
     if (state.isLoading) {
         Column(
-            modifier = Modifier.fillMaxSize(),
+            modifier = modifier.fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(Dimens.m, Alignment.CenterVertically),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
@@ -66,19 +75,42 @@ fun FriendsContent(
             "Add people from the leaderboard.",
             actionLabel = "Open Board",
             onAction = onOpenBoard,
-            modifier = Modifier.fillMaxSize(),
+            modifier = modifier.fillMaxSize(),
         )
     } else {
         LazyColumn(
             contentPadding = PaddingValues(Dimens.l),
             verticalArrangement = Arrangement.spacedBy(Dimens.s),
-            modifier = modifier.weight(1f).fillMaxSize(),
+            modifier = modifier.fillMaxSize(),
         ) {
             items(
                 items = state.friends,
                 key = { it.id },
-            ) { entry ->
-                // todo
+            ) { friend ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(Dimens.m),
+                ) {
+                    Avatar(
+                        id = friend.id.toString(),
+                        imageUrl = friend.avatarUrl,
+                        size = 48.dp,
+                    )
+                    Text(
+                        friend.displayName,
+                        style = MaterialTheme.typography.body,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                    TextButton(
+                        onClick = {
+                            onRequestRemove(friend)
+                        },
+                        modifier = Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp),
+                    ) {
+                        Text("Remove")
+                    }
+                }
             }
         }
     }
