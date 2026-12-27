@@ -19,7 +19,13 @@ class FriendsViewModel(private val container: AppContainer) : ViewModel() {
             container.localStore.friends.collect { list ->
                 _uiState.update {
                     it.copy(
-                        friends = list,
+                        friends =
+                            list.sortedWith(
+                                compareBy(
+                                    { it.displayName.lowercase() },
+                                    { it.id },
+                                ),
+                            ),
                         isLoading = false,
                     )
                 }
