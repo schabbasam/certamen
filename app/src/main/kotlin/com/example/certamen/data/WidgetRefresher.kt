@@ -52,7 +52,7 @@ class WidgetRefresher(
 
         val filled =
             when (val summaries = repository.summaries(gridStart, today)) {
-                is HackatimeResult.Success -> fillDays(summaries.days, gridStart, today)
+                is HackatimeResult.Success -> fillDays(summaries.value, gridStart, today)
                 is HackatimeResult.Failure ->
                     return WidgetRefreshOutcome.Failure(summaries.error.toBackgroundMessage())
             }

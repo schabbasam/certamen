@@ -3,7 +3,7 @@ package com.example.certamen.data
 fun heatLevel(seconds: Long): Int {
     // 3600s = 1 hours
     val step = 3600L
-    when {
+    return when {
         seconds <= 0L -> 0
         seconds < 1 * step -> 2
         seconds < 2 * step -> 3

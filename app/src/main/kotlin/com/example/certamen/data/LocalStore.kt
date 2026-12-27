@@ -9,6 +9,7 @@ import androidx.datastore.preferences.preferencesDataStore
 import com.example.certamen.hackatime.domain.api.HackatimeJson as HJ
 import com.example.certamen.hackatime.domain.model.LeaderboardPeriod
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
 // the one and only data store by this name
