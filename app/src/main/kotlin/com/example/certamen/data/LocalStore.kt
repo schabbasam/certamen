@@ -122,6 +122,13 @@ class LocalStore(context: Context) {
             }
             .distinctUntilChanged()
 
+    suspend fun setWidgetStyle(style: WidgetStyle) {
+        appContext.settingsDataStore.edit { prefs ->
+            // style.name is the string of the enum class value (builtin)
+            prefs[WidgetStyleKey] = style.name
+        }
+    }
+
     val selectedProjects: Flow<List<String>> =
         appContext.settingsDataStore.data
             .map { prefs ->
