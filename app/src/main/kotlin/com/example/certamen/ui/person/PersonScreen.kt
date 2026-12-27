@@ -21,8 +21,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.certamen.AppContainer
+import com.example.certamen.hackatime.domain.formatDuration
 import com.example.certamen.navigation.PersonKey
 import com.example.certamen.ui.components.Avatar
+import com.example.certamen.ui.components.MetricCard
+import com.example.certamen.ui.components.StateMessage
 import com.example.certamen.ui.theme.Dimens
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -133,6 +136,34 @@ fun PersonContent(
                 "Loading stats...",
                 style = MaterialTheme.typography.body,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    } else if (state.errorMessage != null && state.stats == null) {
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center,
+        ) {
+            StateMessage(
+                "Could not load stats",
+                state.errorMessage,
+                actionLabel = "Retry",
+                onAction = onRetry,
+            )
+        }
+    } else if (state.stats != null) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(Dimens.m),
+        ) {
+            MetricCard(
+                modifier = Modifier.weight(1f),
+                label = "Last 24 hours",
+                value = formatDuration(stats.last24hSeconds),
+            )
+            MetricCard(
+                modifier = Modifier.weight(1f),
+                label = "Last 7 days",
+                value = formatDuration(stats.last7dSeconds),
             )
         }
     }
