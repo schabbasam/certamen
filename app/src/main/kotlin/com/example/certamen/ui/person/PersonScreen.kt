@@ -15,6 +15,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.certamen.AppContainer
 import com.example.certamen.navigation.PersonKey
+import com.example.certamen.ui.components.Avatar
+import com.example.certamen.ui.theme.Dimens
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -63,4 +65,36 @@ fun PersonContent(
     onRetry: () -> Unit,
     onToggleFriend: () -> Unit,
     modifier: Modifier,
-) {}
+) {
+    Column(
+        modifier =
+            modifier
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = Dimens.l, vertical = Dimens.m),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(Dimens.l),
+    ) {
+        Avatar(
+            id = state.person.userId.toString(),
+            avatarUrl = state.person.avatarUrl,
+            size = 72.dp,
+        )
+
+        // a little pill with rank
+        val rank = state.person.sourceRank
+        val period = state.person.sourcePeriodLabel
+        if (rank != null && period != null) {
+            Surface(
+                shape = PillShape,
+                color = MaterialTheme.colorScheme.primaryContainer,
+            ) {
+                Text(
+                    "rank $rank on $period",
+                    modifier = Modifier.padding(horizontal = Dimens.m, vertical = Dimens.xs),
+                    style = MaterialTheme.typography.label,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+            }
+        }
+    }
+}
