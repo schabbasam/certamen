@@ -106,4 +106,15 @@ class ProfileViewModel(
             }
         }
     }
+
+    fun toggleProject(name: String) {
+        viewModelScope.launch {
+            val latest = localStore.selectedProjects.first()
+            // if name is in the currently selected, remove it, else add it
+            val next = if (name in latest) latest - name else latest + name
+
+            localStore.setSelectedProjects(next)
+            container.widgetRefresher.refreshWidgets()
+        }
+    }
 }
