@@ -42,7 +42,12 @@ class SessionViewModel(private val container: AppContainer) : ViewModel() {
             // read key and start fresh if empty
             val key = container.apiKeyStore.read()
             if (key == null) {
+                // clear user data
                 container.localStore.clearAllUserData()
+
+                container.widgetRefresher.refreshWidgets()
+                syncWork(false)
+
                 _state.value = SessionState.SignedOut()
                 return@launch
             }
@@ -53,11 +58,13 @@ class SessionViewModel(private val container: AppContainer) : ViewModel() {
             // even if it is still loading in the background
             if (cached != null) {
                 _state.value = SessionState.SignedIn(cached.toUserInfo())
+                syncWork(true)
 
                 when (val result = container.repository.currentUser()) {
                     is HackatimeResult.Success -> {
                         // save and update because profile may have changed
                         container.localStore.saveProfile(result.value.toCachedProfile())
+                        syncWork(true)
                         _state.value = SessionState.SignedIn(result.value)
                     }
                     is HackatimeResult.Failure -> {
@@ -65,9 +72,11 @@ class SessionViewModel(private val container: AppContainer) : ViewModel() {
                         if (result.error == HackatimeError.Unauthorized) {
                             container.apiKeyStore.clear()
                             container.localStore.clearAllUserData()
+                            container.widgetRefresher.refreshWidgets()
+                            syncWork(false)
                             _state.value =
                                 SessionState.SignedOut(
-                                    message = "Your key is no longer valid. Enter a new key."
+                                    message = "Your key is no longer valid. Enter a new key.",
                                 )
                         }
                         // doesn't to anything at other failures
@@ -82,21 +91,24 @@ class SessionViewModel(private val container: AppContainer) : ViewModel() {
                 is HackatimeResult.Success -> {
                     // key is good, save and continue
                     container.localStore.saveProfile(result.value.toCachedProfile())
+                    syncWork(true)
                     _state.value = SessionState.SignedIn(result.value)
                 }
                 is HackatimeResult.Failure -> {
                     if (result.error == HackatimeError.Unauthorized) {
                         container.apiKeyStore.clear()
                         container.localStore.clearAllUserData()
+                        container.widgetRefresher.refreshWidgets()
+                        syncWork(false)
                         _state.value =
                             SessionState.SignedOut(
-                                message = "Key doesn't work. Check it and try again."
+                                message = "Key doesn't work. Check it and try again.",
                             )
                     } else {
                         _state.value =
                             SessionState.SignedOut(
                                 message =
-                                    "Could not reach Hackatime. Check your connection and try again."
+                                    "Could not reach Hackatime. Check your connection and try again.",
                             )
                     }
                 }
@@ -123,6 +135,7 @@ class SessionViewModel(private val container: AppContainer) : ViewModel() {
                     try {
                         container.apiKeyStore.save(key)
                         container.localStore.saveProfile(result.value.toCachedProfile())
+                        syncWork(true)
                         _state.value = SessionState.SignedIn(result.value)
                     } catch (e: Exception) {
                         container.apiKeyStore.clear()
@@ -144,7 +157,7 @@ class SessionViewModel(private val container: AppContainer) : ViewModel() {
                                         "Hackatime sent data the app could not read. Try again."
                                     is HackatimeError.Http ->
                                         "Hackatime returned an error (${e.code}). Try again."
-                                }
+                                },
                         )
                 }
             }
@@ -155,7 +168,17 @@ class SessionViewModel(private val container: AppContainer) : ViewModel() {
         viewModelScope.launch {
             container.apiKeyStore.clear()
             container.localStore.clearAllUserData()
+            container.widgetRefresher.refreshWidgets()
+            syncWork(false)
             _state.value = SessionState.SignedOut()
+        }
+    }
+
+    private fun syncWork(signedIn: Boolean) {
+        if (signedIn) {
+            container.workScheduler.scheduleWidgetRefresh()
+        } else {
+            container.workScheduler.cancelWidgetRefresh()
         }
     }
 }
