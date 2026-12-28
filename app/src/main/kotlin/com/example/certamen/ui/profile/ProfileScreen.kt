@@ -164,19 +164,20 @@ fun ProfileContent(
                 if (state.widgets.updatedAt == null) "No widget data yet."
                 else
                     buildList {
-                        add(
-                            "updated " +
-                                DateTimeFormatter.ofPattern("HH:mm")
-                                    .withZone(ZoneId.systemDefault())
-                                    .format(state.widgets.updatedAt),
-                        )
-                        add("${state.widget.dayCount} days")
-                        if (state.widgets.rank == null) {
-                            add("unranked")
-                        } else {
-                            add("rank ${state.widgets.rank}")
+                            add(
+                                "updated " +
+                                    DateTimeFormatter.ofPattern("HH:mm")
+                                        .withZone(ZoneId.systemDefault())
+                                        .format(state.widgets.updatedAt),
+                            )
+                            add("${state.widgets.dayCount} days")
+                            if (state.widgets.rank == null) {
+                                add("unranked")
+                            } else {
+                                add("rank ${state.widgets.rank}")
+                            }
                         }
-                    }
+                        .joinToString(" · ")
             Text(
                 statusText,
                 style = MaterialTheme.typography.label,
@@ -202,7 +203,7 @@ fun ProfileContent(
                                 index = index,
                                 count = WidgetStyle.entries.size,
                             ),
-                        label = { Text(style.label) },
+                        label = { Text(style.name) },
                     )
                 }
             }
@@ -227,7 +228,7 @@ fun ProfileContent(
                     horizontalArrangement = Arrangement.spacedBy(Dimens.s),
                     verticalArrangement = Arrangement.spacedBy(Dimens.s),
                 ) {
-                    projects.foreEach { name ->
+                    projects.forEach { name ->
                         FilterChip(
                             selected = name in state.widgets.selectedProjects,
                             onClick = { onToggleProject(name) },
@@ -235,7 +236,7 @@ fun ProfileContent(
                             colors =
                                 FilterChipDefaults.filterChipColors(
                                     containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                                    labelColor = MaterialTheme.colorScheme.onSurfaceVaraint,
+                                    labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
                                     selectedContainerColor =
                                         MaterialTheme.colorScheme.primaryContainer,
                                     selectedLabelColor =
@@ -254,7 +255,7 @@ fun ProfileContent(
             ) {
                 Row(
                     horizontalArrangement =
-                        Arrangement.spacedBy(Dimens.s, Alignment.centerHorizontally),
+                        Arrangement.spacedBy(Dimens.s, Alignment.CenterHorizontally),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     if (state.widgets.isRefreshing) {
@@ -265,6 +266,14 @@ fun ProfileContent(
                     }
                     Text("Refresh widget data")
                 }
+            }
+
+            state.widgets.message?.let {
+                Text(
+                    it,
+                    style = MaterialTheme.typography.body,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
 
