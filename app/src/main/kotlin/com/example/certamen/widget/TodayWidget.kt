@@ -10,6 +10,7 @@ import androidx.glance.action.actionStartActivity
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.appWidgetBackground
+import androidx.glance.appwidget.provideContent
 import androidx.glance.background
 import androidx.glance.color.ColorProvider
 import androidx.glance.layout.Alignment
@@ -25,6 +26,10 @@ import com.example.certamen.CertamenApp
 import com.example.certamen.MainActivity
 import com.example.certamen.data.WidgetSnapshot
 import com.example.certamen.data.WidgetStyle
+import com.example.certamen.hackatime.domain.formatDuration
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
@@ -34,8 +39,7 @@ class TodayWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val container = (context.applicationContext as CertamenApp).container
 
-        // the triple has no special meaning, just wanted to do it in one withContext
-        val (snapshot, style, selection) =
+        val (snapshot, style, selected) =
             withContext(Dispatchers.IO) {
                 Triple(
                     container.localStore.widgetSnapshot.first(),
@@ -44,25 +48,24 @@ class TodayWidget : GlanceAppWidget() {
                 )
             }
 
-        provideContext { TodayContent(snapshot, style, selection) }
+        provideContent { TodayContent(snapshot, style, selected) }
     }
 }
 
 @androidx.glance.GlanceComposable
-fun TodayContent(
+private fun TodayContent(
     snapshot: WidgetSnapshot?,
     style: WidgetStyle,
-    selection: List<String>,
+    selected: List<String>,
 ) {
     val palette = paletteFor(style)
 
-    // this modifier will be used multiple times, thats why it is in a variable
     val rootModifier =
         GlanceModifier.fillMaxSize()
             .appWidgetBackground()
             .background(Color(palette.card))
             .cornerRadius(palette.cardCorner)
-            .padding(Dimens.m)
+            .padding(14.dp)
             .clickable(actionStartActivity<MainActivity>())
 
     if (snapshot == null || snapshot.updatedAtEpochMillis == 0L) {
@@ -72,7 +75,7 @@ fun TodayContent(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                "open certamen",
+                text = "Open certamen",
                 style =
                     TextStyle(
                         color = ColorProvider(Color(palette.text)),
@@ -82,7 +85,7 @@ fun TodayContent(
             )
             Spacer(GlanceModifier.height(2.dp))
             Text(
-                "set up Hackatime",
+                text = "Set up Hackatime",
                 style =
                     TextStyle(
                         color = ColorProvider(Color(palette.muted)),
@@ -90,8 +93,65 @@ fun TodayContent(
                     ),
             )
         }
-
-        // if it isn't set up yet, skip the entire rest of the file
         return
+    }
+
+    val projectSeconds =
+        if (selected.isEmpty()) {
+            snapshot.todayTotalSeconds
+        } else {
+            snapshot.todayProjects.filter { it.name in selected }.sumOf { it.seconds }
+        }
+
+    val topLabel =
+        if (selected.isEmpty()) {
+            "TODAY · ALL PROJECTS"
+        } else {
+            "TODAY · " + selected.joinToString(" + ")
+        }
+
+    val subLine =
+        if (selected.isEmpty()) {
+            val time =
+                DateTimeFormatter.ofPattern("HH:mm")
+                    .withZone(ZoneId.systemDefault())
+                    .format(Instant.ofEpochMilli(snapshot.updatedAtEpochMillis))
+            "Updated $time"
+        } else {
+            "All today ${formatDuration(snapshot.todayTotalSeconds)}"
+        }
+
+    Column(modifier = rootModifier) {
+        Text(
+            text = topLabel,
+            maxLines = 1,
+            style =
+                TextStyle(
+                    color = ColorProvider(Color(palette.muted)),
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Medium,
+                ),
+        )
+        Spacer(GlanceModifier.height(6.dp))
+        Text(
+            text = formatDuration(projectSeconds),
+            maxLines = 1,
+            style =
+                TextStyle(
+                    color = ColorProvider(Color(palette.text)),
+                    fontSize = 34.sp,
+                    fontWeight = FontWeight.Bold,
+                ),
+        )
+        Spacer(GlanceModifier.height(2.dp))
+        Text(
+            text = subLine,
+            maxLines = 1,
+            style =
+                TextStyle(
+                    color = ColorProvider(Color(palette.muted)),
+                    fontSize = 12.sp,
+                ),
+        )
     }
 }
