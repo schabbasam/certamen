@@ -14,6 +14,9 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SegmentedButtonKt.SegmentedButton
+import androidx.compose.material3.SegmentedButtonKt.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -37,6 +40,7 @@ import com.example.certamen.ui.theme.Dimens
 import com.example.certamen.ui.theme.body
 import com.example.certamen.ui.theme.label
 import com.example.certamen.ui.theme.title
+import kotlin.collections.forEachIndexed
 
 @Composable
 fun ProfileScreen(
@@ -174,6 +178,30 @@ fun ProfileContent(
                 style = MaterialTheme.typography.label,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+
+            Text(
+                "Widget style",
+                style = MaterialTheme.typography.label,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            SingleChoiceSegmentedButtonRow(
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                WidgetStyle.entries.forEachIndexed { index, style ->
+                    SegmentedButton(
+                        selected = (style == state.widgets.style),
+                        onClick = {
+                            onSetWidgetStyle(style)
+                        },
+                        shape =
+                            SegmentedButtonDefaults.itemShape(
+                                index = index,
+                                count = WidgetStyle.entries.size,
+                            ),
+                        label = { Text(style.label) },
+                    )
+                }
+            }
         }
 
         // sign out button
