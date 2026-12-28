@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowLayoutKt.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.SpacerKt.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -44,6 +45,8 @@ import com.example.certamen.ui.theme.Dimens
 import com.example.certamen.ui.theme.body
 import com.example.certamen.ui.theme.label
 import com.example.certamen.ui.theme.title
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 import kotlin.collections.forEachIndexed
 
 @Composable
@@ -160,6 +163,7 @@ fun ProfileContent(
                 style = MaterialTheme.typography.section,
                 color = MaterialTheme.colorScheme.onSurface,
             )
+            Spacer(Dimens.xs)
             val statusText =
                 if (state.widgets.updatedAt == null) "No widget data yet."
                 else
@@ -184,11 +188,14 @@ fun ProfileContent(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
+            Spacer(Dimens.s)
+
             Text(
                 "Widget style",
                 style = MaterialTheme.typography.label,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            Spacer(Dimens.xs)
             SingleChoiceSegmentedButtonRow(
                 modifier = Modifier.fillMaxWidth(),
             ) {
@@ -207,13 +214,14 @@ fun ProfileContent(
                     )
                 }
             }
+            Spacer(Dimens.s)
 
             Text(
                 "Today widget projects",
                 style = MaterialTheme.typography.label,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-
+            Spacer(Dimens.xs)
             // reminder: these are just List<Strings> with names
             val projects = (state.widgets.knownProjects + state.widgets.selectedProjects).distinct()
             if (projects.isEmpty()) {
@@ -246,7 +254,7 @@ fun ProfileContent(
                     }
                 }
             }
-
+            Spacer(Dimens.s)
             // refresh button
             OutlinedButton(
                 onClick = onRefreshWidgets,
@@ -267,7 +275,7 @@ fun ProfileContent(
                     Text("Refresh widget data")
                 }
             }
-
+            Spacer(Dimens.xs)
             state.widgets.message?.let {
                 Text(
                     it,
