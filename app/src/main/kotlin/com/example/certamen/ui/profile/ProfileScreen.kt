@@ -17,6 +17,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.ProgressIndicatorKt.CircularProgressIndicator
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SegmentedButtonKt.SegmentedButton
 import androidx.compose.material3.SegmentedButtonKt.SingleChoiceSegmentedButtonRow
@@ -242,6 +243,27 @@ fun ProfileContent(
                                 ),
                         )
                     }
+                }
+            }
+
+            // refresh button
+            OutlinedButton(
+                onClick = onRefreshWidgets,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                enabled = !state.widgets.isRefreshing,
+            ) {
+                Row(
+                    horizontalArrangement =
+                        Arrangement.spacedBy(Dimens.s, Alignment.centerHorizontally),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (state.widgets.isRefreshing) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(18.dp),
+                            strokeWidth = 2.dp,
+                        )
+                    }
+                    Text("Refresh widget data")
                 }
             }
         }
