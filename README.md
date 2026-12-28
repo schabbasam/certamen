@@ -3,8 +3,7 @@
 An Android app and small command line tool for Hackatime.
 
 <p align="center">
-  <img src="screenshot.png" alt="cli tool screenshot" width="60%">
-  <img src="screenshot_phone.png" alt="phone app screenshot" width="25%">
+  <img src="screenshots/banner.png" alt="certamen Android app screenshots" width="100%">
 </p>
 
 ## Features
@@ -14,12 +13,20 @@ Actually it is just meant to be a test for the :hackatime module.
 - `today`: shows your tracked time for today
 - `board`: shows today's leaderboard and your position (add a user id to compare with a friend)
 
+<p align="center">
+  <img src="screenshots/cli.png" alt="certamen command line tool" width="60%">
+</p>
+
 **Android app**
 This is the main part of the project. There are 4 main features:
 - Board: daily and weekly leaderboard, with search and friends-only filter
 - Friends: add friends to compare their time with yours
 - Profile and persons: quick overview of your or someone else's stats
 - Today widget: a home screen widget
+
+<p align="center">
+  <img src="screenshots/widgets.png" alt="certamen home screen widget" width="30%">
+</p>
 
 ## Requirements
 
