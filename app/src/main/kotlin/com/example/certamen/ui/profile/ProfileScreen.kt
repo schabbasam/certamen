@@ -2,6 +2,7 @@ package com.example.certamen.ui.profile
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowLayoutKt.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -11,7 +12,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ChipKt.FilterChip
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -200,6 +203,45 @@ fun ProfileContent(
                             ),
                         label = { Text(style.label) },
                     )
+                }
+            }
+
+            Text(
+                "Today widget projects",
+                style = MaterialTheme.typography.label,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+
+            // reminder: these are just List<Strings> with names
+            val projects = (state.widgets.knownProjects + state.widgets.selectedProjects).distinct()
+            if (projects.isEmpty()) {
+                Text(
+                    "No projects yet. Refresh after you track time.",
+                    style = MaterialTheme.typography.body,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            } else {
+                // scrollable row with little selectors like friendsOnly chip
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(Dimens.s),
+                    verticalArrangement = Arrangement.spacedBy(Dimens.s),
+                ) {
+                    projects.foreEach { name ->
+                        FilterChip(
+                            selected = name in state.widgets.selectedProjects,
+                            onClick = { onToggleProject(name) },
+                            label = { Text(name, maxLines = 1) },
+                            colors =
+                                FilterChipDefaults.filterChipColors(
+                                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                    labelColor = MaterialTheme.colorScheme.onSurfaceVaraint,
+                                    selectedContainerColor =
+                                        MaterialTheme.colorScheme.primaryContainer,
+                                    selectedLabelColor =
+                                        MaterialTheme.colorScheme.onPrimaryContainer,
+                                ),
+                        )
+                    }
                 }
             }
         }
