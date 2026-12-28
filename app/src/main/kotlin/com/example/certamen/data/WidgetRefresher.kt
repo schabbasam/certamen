@@ -122,6 +122,13 @@ class WidgetRefresher(
                 is HackatimeResult.Failure -> previous?.rank to previous?.boardDate
             }
 
+        // keep saved friends' names and avatars up to date
+        when (leaderboardResult) {
+            is HackatimeResult.Success ->
+                localStore.syncFriendsFromBoard(leaderboardResult.value.entries)
+            is HackatimeResult.Failure -> Unit
+        }
+
         val snapshot =
             WidgetSnapshot(
                 updatedAtEpochMillis = System.currentTimeMillis(),

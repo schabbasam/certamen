@@ -85,6 +85,8 @@ class LeaderboardViewModel(
 
         // save a copy for offline use
         container.localStore.saveCachedBoard(board.toCachedBoard(System.currentTimeMillis()))
+        // keep saved friends' names and avatars up to date
+        container.localStore.syncFriendsFromBoard(board.entries)
     }
 
     private suspend fun loadFailed(period: LeaderboardPeriod, error: HackatimeError) {

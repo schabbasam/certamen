@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.example.certamen.hackatime.domain.api.HackatimeJson as HJ
+import com.example.certamen.hackatime.domain.model.LeaderboardEntry
 import com.example.certamen.hackatime.domain.model.LeaderboardPeriod
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -81,6 +82,16 @@ class LocalStore(context: Context) {
         appContext.settingsDataStore.edit { prefs ->
             val next = removeFriend(decodeFriends(prefs[FriendsKey]), id)
             prefs[FriendsKey] = HJ.encodeToString(next)
+        }
+    }
+
+    suspend fun syncFriendsFromBoard(entries: List<LeaderboardEntry>) {
+        appContext.settingsDataStore.edit { prefs ->
+            val current = decodeFriends(prefs[FriendsKey])
+            val next = syncFriends(current, entries)
+            if (next != current) {
+                prefs[FriendsKey] = HJ.encodeToString(next)
+            }
         }
     }
 

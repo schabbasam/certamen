@@ -52,12 +52,15 @@ fun PersonScreen(
     myId: String,
     onBack: () -> Unit,
 ) {
+    val vm: PersonViewModel = viewModel { PersonViewModel(container, key, myId) }
+    val state by vm.uiState.collectAsStateWithLifecycle()
+
     Scaffold(
         topBar = {
             TopAppBar(
                 title = {
                     Text(
-                        key.displayName,
+                        state.person.displayName,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -73,9 +76,6 @@ fun PersonScreen(
             )
         },
     ) { inner ->
-        val vm: PersonViewModel = viewModel { PersonViewModel(container, key, myId) }
-        val state by vm.uiState.collectAsStateWithLifecycle()
-
         PersonContent(
             state,
             vm::retry,

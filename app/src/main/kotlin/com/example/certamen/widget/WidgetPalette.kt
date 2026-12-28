@@ -38,9 +38,9 @@ private val ExpressivePalette =
 
 private val NothingPalette =
     WidgetPalette(
-        card = 0xFF000000,
+        card = 0xFF1B1B1B,
         text = 0xFFFFFFFF,
-        muted = 0xFF9A9A9A,
+        muted = 0xFFB1B3B3,
         heat =
             listOf(
                 0xFF1C1C1C, // level 0
@@ -54,7 +54,7 @@ private val NothingPalette =
                 0xFFD2D2D2, // level 8
                 0xFFFFFFFF, // level 9
             ),
-        cardCorner = 28.dp,
+        cardCorner = 24.dp,
         cellCorner = 6.dp,
     )
 

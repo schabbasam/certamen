@@ -4,6 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.certamen.AppContainer
 import com.example.certamen.data.Friend
+import com.example.certamen.hackatime.domain.api.HackatimeResult
+import com.example.certamen.hackatime.domain.model.LeaderboardPeriod
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -28,6 +30,16 @@ class FriendsViewModel(private val container: AppContainer) : ViewModel() {
                             ),
                         isLoading = false,
                     )
+                }
+            }
+        }
+        // refresh saved friends from the daily and weekly boards
+        viewModelScope.launch {
+            for (period in LeaderboardPeriod.entries) {
+                when (val result = container.repository.leaderboard(period, force = true)) {
+                    is HackatimeResult.Success ->
+                        container.localStore.syncFriendsFromBoard(result.value.entries)
+                    is HackatimeResult.Failure -> Unit
                 }
             }
         }

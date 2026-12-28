@@ -3,11 +3,11 @@ package com.example.certamen.ui.person
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.certamen.AppContainer
-import com.example.certamen.ui.toMessage
 import com.example.certamen.data.Friend
 import com.example.certamen.hackatime.domain.api.HackatimeError
 import com.example.certamen.hackatime.domain.api.HackatimeResult
 import com.example.certamen.navigation.PersonKey
+import com.example.certamen.ui.toMessage
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -30,11 +30,23 @@ class PersonViewModel(
     val uiState: StateFlow<PersonUiState> = _uiState.asStateFlow()
 
     init {
-        // this coroutine keeps the isFriend attribute always updated
+        // keeps isFriend and the saved name/avatar up to date
         viewModelScope.launch {
             container.localStore.friends.collect { list ->
-                _uiState.update {
-                    it.copy(isFriend = list.any { it.id == personKey.userId })
+                val friend = list.firstOrNull { it.id == personKey.userId }
+                _uiState.update { current ->
+                    current.copy(
+                        isFriend = friend != null,
+                        person =
+                            if (friend == null) {
+                                current.person
+                            } else {
+                                current.person.copy(
+                                    displayName = friend.displayName,
+                                    avatarUrl = friend.avatarUrl ?: current.person.avatarUrl,
+                                )
+                            },
+                    )
                 }
             }
         }

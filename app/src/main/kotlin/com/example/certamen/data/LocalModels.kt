@@ -111,6 +111,25 @@ fun addFriend(current: List<Friend>, friend: Friend): List<Friend> {
 
 fun removeFriend(current: List<Friend>, id: Long): List<Friend> = current.filterNot { it.id == id }
 
+// update saved friends with fresh leaderboard names and avatars
+fun syncFriends(current: List<Friend>, entries: List<LeaderboardEntry>): List<Friend> {
+    if (current.isEmpty()) {
+        return current
+    }
+    val byId = entries.associateBy { it.user.id }
+    return current.map { friend ->
+        val entry = byId[friend.id]
+        if (entry == null) {
+            friend
+        } else {
+            friend.copy(
+                displayName = entry.user.username.ifBlank { friend.displayName },
+                avatarUrl = entry.user.avatarUrl ?: friend.avatarUrl,
+            )
+        }
+    }
+}
+
 // ---- widgets ----
 
 @Serializable

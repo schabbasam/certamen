@@ -217,7 +217,7 @@ fun ProfileContent(
             Spacer(Modifier.height(Dimens.s))
 
             Text(
-                "Today widget projects",
+                "Widget projects",
                 style = MaterialTheme.typography.label,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

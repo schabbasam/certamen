@@ -23,8 +23,8 @@
         </activity>
                     <receiver
             android:name=".widget.TodayWidgetReceiver"
-            android:exported="true"
-            android:label="certamen · Today">
+                    android:exported="true"
+                    android:label="certamen · this week"
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
