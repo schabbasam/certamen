@@ -11,6 +11,7 @@ import com.example.certamen.ui.toMessage
 import java.time.Instant
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -18,6 +19,8 @@ class ProfileViewModel(
     private val container: AppContainer,
     val profile: UserInfo,
 ) : ViewModel() {
+
+    private val localStore = container.localStore
 
     private val _uiState = MutableStateFlow(ProfileUiState(profile))
     val uiState = _uiState.asStateFlow()
@@ -31,17 +34,23 @@ class ProfileViewModel(
                 _uiState.update {
                     if (snapshot != null) {
                         it.copy(
-                            updatedAt = Instant.ofEpochMilli(snapshot.updatedAtEpochMillis),
-                            dayCount = snapshot.days.size,
-                            rank = snapshot.rank,
-                            knownProjects = snapshot.knownProjects,
+                            widgets =
+                                it.widgets.copy(
+                                    updatedAt = Instant.ofEpochMilli(snapshot.updatedAtEpochMillis),
+                                    dayCount = snapshot.days.size,
+                                    rank = snapshot.rank,
+                                    knownProjects = snapshot.knownProjects,
+                                ),
                         )
                     } else {
                         it.copy(
-                            updatedAt = null,
-                            dayCount = 0,
-                            rank = null,
-                            knownProjects = emptyList(),
+                            widgets =
+                                it.widgets.copy(
+                                    updatedAt = null,
+                                    dayCount = 0,
+                                    rank = null,
+                                    knownProjects = emptyList(),
+                                ),
                         )
                     }
                 }
@@ -51,14 +60,14 @@ class ProfileViewModel(
         // selected projects
         viewModelScope.launch {
             localStore.selectedProjects.collect { selected ->
-                _uiState.update { it.copy(selectedProjects = selected) }
+                _uiState.update { it.copy(widgets = it.widgets.copy(selectedProjects = selected)) }
             }
         }
 
         // widget style
         viewModelScope.launch {
             localStore.widgetStyle.collect { style ->
-                _uiState.update { it.copy(style = style) }
+                _uiState.update { it.copy(widgets = it.widgets.copy(style = style)) }
             }
         }
     }
@@ -66,7 +75,6 @@ class ProfileViewModel(
     private fun loadToday() {
         _uiState.update { it.copy(isTodayLoading = true, todayError = null) }
 
-        // start a coroutine scope (because todayTotal is a suspend function)
         viewModelScope.launch {
             when (val result = container.repository.todayTotal()) {
                 is HackatimeResult.Success ->
@@ -81,14 +89,12 @@ class ProfileViewModel(
         }
     }
 
-    // this is just for visibility
     fun retryToday() = loadToday()
 
     fun refreshWidgets() {
-        // block double taps
-        if (_uiState.value.isRefreshing) return
+        if (_uiState.value.widgets.isRefreshing) return
 
-        _uiState.update { it.copy(isRefreshing = true, message = null) }
+        _uiState.update { it.copy(widgets = it.widgets.copy(isRefreshing = true, message = null)) }
 
         viewModelScope.launch {
             try {
@@ -99,11 +105,9 @@ class ProfileViewModel(
                         is WidgetRefreshOutcome.NoKey -> "Sign in again to refresh widgets."
                         is WidgetRefreshOutcome.Failure -> outcome.message
                     }
-                _uiState.update { it.copy(message = m) }
+                _uiState.update { it.copy(widgets = it.widgets.copy(message = m)) }
             } finally {
-                // using a try...finally block so the isRefreshing never gets stuck
-                // on true somehow, because then the function would never start
-                _uiState.update { it.copy(isRefreshing = false) }
+                _uiState.update { it.copy(widgets = it.widgets.copy(isRefreshing = false)) }
             }
         }
     }
@@ -111,7 +115,6 @@ class ProfileViewModel(
     fun toggleProject(name: String) {
         viewModelScope.launch {
             val latest = localStore.selectedProjects.first()
-            // if name is in the currently selected, remove it, else add it
             val next = if (name in latest) latest - name else latest + name
 
             localStore.setSelectedProjects(next)

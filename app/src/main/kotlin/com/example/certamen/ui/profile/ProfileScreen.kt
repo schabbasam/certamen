@@ -2,26 +2,27 @@ package com.example.certamen.ui.profile
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowLayoutKt.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.SpacerKt.Spacer
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ChipKt.FilterChip
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.ProgressIndicatorKt.CircularProgressIndicator
+import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SegmentedButtonKt.SegmentedButton
-import androidx.compose.material3.SegmentedButtonKt.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -44,6 +45,7 @@ import com.example.certamen.ui.components.MetricCard
 import com.example.certamen.ui.theme.Dimens
 import com.example.certamen.ui.theme.body
 import com.example.certamen.ui.theme.label
+import com.example.certamen.ui.theme.section
 import com.example.certamen.ui.theme.title
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -54,9 +56,6 @@ fun ProfileScreen(
     profile: UserInfo,
     container: AppContainer,
     onSignOut: () -> Unit,
-    onRefreshWidgets: () -> Unit,
-    onToggleProject: (String) -> Unit,
-    onSetWidgetStyle: (WidgetStyle) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val vm: ProfileViewModel = viewModel { ProfileViewModel(container, profile) }
@@ -67,12 +66,13 @@ fun ProfileScreen(
         state = state,
         onRetryToday = vm::retryToday,
         onSignOut = onSignOut,
-        onRefreshWidgets = onRefreshWidgets,
-        onToggleProject = onToggleProject,
-        onSetWidgetStyle = onSetWidgetStyle,
+        onRefreshWidgets = vm::refreshWidgets,
+        onToggleProject = vm::toggleProject,
+        onSetWidgetStyle = vm::setWidgetStyle,
     )
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ProfileContent(
     modifier: Modifier = Modifier,
@@ -163,7 +163,7 @@ fun ProfileContent(
                 style = MaterialTheme.typography.section,
                 color = MaterialTheme.colorScheme.onSurface,
             )
-            Spacer(Dimens.xs)
+            Spacer(Modifier.height(Dimens.xs))
             val statusText =
                 if (state.widgets.updatedAt == null) "No widget data yet."
                 else
@@ -188,14 +188,14 @@ fun ProfileContent(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
-            Spacer(Dimens.s)
+            Spacer(Modifier.height(Dimens.s))
 
             Text(
                 "Widget style",
                 style = MaterialTheme.typography.label,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Spacer(Dimens.xs)
+            Spacer(Modifier.height(Dimens.xs))
             SingleChoiceSegmentedButtonRow(
                 modifier = Modifier.fillMaxWidth(),
             ) {
@@ -214,14 +214,14 @@ fun ProfileContent(
                     )
                 }
             }
-            Spacer(Dimens.s)
+            Spacer(Modifier.height(Dimens.s))
 
             Text(
                 "Today widget projects",
                 style = MaterialTheme.typography.label,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Spacer(Dimens.xs)
+            Spacer(Modifier.height(Dimens.xs))
             // reminder: these are just List<Strings> with names
             val projects = (state.widgets.knownProjects + state.widgets.selectedProjects).distinct()
             if (projects.isEmpty()) {
@@ -254,7 +254,7 @@ fun ProfileContent(
                     }
                 }
             }
-            Spacer(Dimens.s)
+            Spacer(Modifier.height(Dimens.s))
             // refresh button
             OutlinedButton(
                 onClick = onRefreshWidgets,
@@ -275,7 +275,7 @@ fun ProfileContent(
                     Text("Refresh widget data")
                 }
             }
-            Spacer(Dimens.xs)
+            Spacer(Modifier.height(Dimens.xs))
             state.widgets.message?.let {
                 Text(
                     it,
