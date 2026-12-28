@@ -6,6 +6,7 @@ import com.example.certamen.data.CertamenRepository
 import com.example.certamen.data.LocalStore
 import com.example.certamen.data.WidgetRefresher
 import com.example.certamen.hackatime.domain.api.configureHackatime
+import com.example.certamen.work.WorkScheduler
 import io.ktor.client.*
 import io.ktor.client.engine.okhttp.OkHttp
 
@@ -20,4 +21,5 @@ class AppContainer(context: Context) {
     val widgetRefresher: WidgetRefresher by lazy {
         WidgetRefresher(appContext, repository, localStore, apiKeyStore)
     }
+    val workScheduler: WorkScheduler by lazy { WorkScheduler(appContext) }
 }
