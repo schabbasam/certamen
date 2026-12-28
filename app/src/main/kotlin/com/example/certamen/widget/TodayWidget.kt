@@ -1,6 +1,7 @@
 package com.example.certamen.widget
 
 import android.content.Context
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -10,9 +11,9 @@ import androidx.glance.action.actionStartActivity
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.appWidgetBackground
+import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
 import androidx.glance.background
-import androidx.glance.color.ColorProvider
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Column
 import androidx.glance.layout.Spacer
@@ -22,6 +23,7 @@ import androidx.glance.layout.padding
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
+import androidx.glance.unit.ColorProvider
 import com.example.certamen.CertamenApp
 import com.example.certamen.MainActivity
 import com.example.certamen.data.WidgetSnapshot
@@ -52,7 +54,7 @@ class TodayWidget : GlanceAppWidget() {
     }
 }
 
-@androidx.glance.GlanceComposable
+@Composable
 private fun TodayContent(
     snapshot: WidgetSnapshot?,
     style: WidgetStyle,
