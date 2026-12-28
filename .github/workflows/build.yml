@@ -15,14 +15,20 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
-    name: build (${{ matrix.os }})
+  cli:
+    name: cli (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        os: [ ubuntu-latest, macos-latest, windows-latest ]
+        include:
+          - os: ubuntu-latest
+            asset: linux
+          - os: macos-latest
+            asset: macos
+          - os: windows-latest
+            asset: windows
 
     steps:
       - name: Checkout
@@ -52,13 +58,45 @@ jobs:
       - name: Upload CLI
         uses: actions/upload-artifact@v4
         with:
-          name: cli-${{ matrix.os }}
+          name: certamen-${{ matrix.asset }}
           path: cli/build/install/cli
           if-no-files-found: error
-          retention-days: 30
+
+  android:
+    name: android apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      # ubuntu-latest already has the Android SDK and accepted licenses.
+      # Gradle downloads any missing platform or build-tools automatically.
+      - name: Build debug APK
+        run: ./gradlew :app:assembleDebug --stacktrace
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: certamen-android-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
 
   release:
-    needs: build
+    needs: [ cli, android ]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -69,15 +107,19 @@ jobs:
       - name: Download artifacts
         uses: actions/download-artifact@v4
         with:
-          pattern: cli-*
           path: dist
 
-      - name: Zip each platform
+      - name: Prepare release files
         run: |
-          cd dist
-          for d in */; do d=${d%/}; (cd "$d" && zip -qr "../$d.zip" .); done
+          mkdir -p assets
+          for d in dist/certamen-linux dist/certamen-macos dist/certamen-windows; do
+            name="$(basename "$d")"
+            (cd "$d" && zip -qr "../../assets/$name.zip" .)
+          done
+          cp dist/certamen-android-apk/app-debug.apk assets/certamen-android.apk
+
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --notes "Linux, macOS and Windows builds."
+        run: gh release create "$GITHUB_REF_NAME" assets/* --title "certamen $GITHUB_REF_NAME" --notes "CLI builds for Linux, macOS and Windows, plus the Android APK."
